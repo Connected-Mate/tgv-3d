@@ -190,7 +190,7 @@ export class Objectif{
       }
     }
     u.uNuit.value=Number(options.soir);u.uPerspective.value=Number(!vue.entier)
-    u.uSalle.value=Number(vue.salle);u.uStudio.value=Number(!vue.salle)
+    u.uSalle.value=Number(vue.salle);u.uStudio.value=Number(!vue.salle&&!modele.detourer)
     u.uLoin.value=Math.log2(1+camera.far)
     u.uPlage.value.set(camera.near,camera.far)
     u.uOuverture.value.set(1/camera.projectionMatrix.elements[0],1/camera.projectionMatrix.elements[5])

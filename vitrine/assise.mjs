@@ -112,6 +112,13 @@ const fragment=`
     float abriRail=1.-.52*portance.r;
     ciel=mix(ciel,abriRail,.61);
   #endif
+  #ifdef PLEIN_AIR
+    // Sous le carénage en porte-à-faux, la traverse ne voit plus qu’une
+    // fraction du ciel. Le décroché du premier bogie est déjà dans portance.
+    float nez=smoothstep(-1.06,1.64,railP.x)*(1.-smoothstep(2.89,5.74,railP.x));
+    float masque=1.-smoothstep(.59,1.68+.46*hauteur,ecart);
+    ciel*=1.-.56*masque*nez;
+  #endif
   outgoingLight*=vec3(ciel,ciel,ciel+(1.-ciel)*.036)*contactRoue;
 
   // Débord sous les deux axes optiques. L’ouverture angulaire et la
@@ -140,7 +147,7 @@ const fragment=`
     #endif
   }
 `
-export function assise(voie,rame){
+export function assise(voie,rame,pleinAir=false){
   const textures=new Set()
   const u={value:densites(rame)}
   const phares={get value(){return pharesDeVoie(rame)}}
@@ -154,13 +161,13 @@ export function assise(voie,rame){
     const type=['LGV_Epaule','LGV_Roulement'].includes(m.name)?'CHAMPIGNON':
       m.name==='LGV_Flanc'?'AME_OXYDEE':m.name==='LGV_Ressort'?'AGRAFE':'TRAVERSE'
     if(type==='AME_OXYDEE')m.metalness=.29
-    m.customProgramCacheKey=()=>cle+'-voie-ao-'+type
+    m.customProgramCacheKey=()=>cle+'-voie-ao-'+type+(pleinAir?'-jour':'')
     m.onBeforeCompile=function(code,r){
       ancien.call(this,code,r)
       code.uniforms.railOmbre=u
       code.uniforms.pharesRail=phares
       if(type==='CHAMPIGNON')code.uniforms.railSatin={value:surface()}
-      code.fragmentShader='#define '+type+'\nuniform sampler2D railOmbre,railSatin;\nuniform vec3 pharesRail[3];\n'+code.fragmentShader
+      code.fragmentShader=(pleinAir?'#define PLEIN_AIR\n':'')+'#define '+type+'\nuniform sampler2D railOmbre,railSatin;\nuniform vec3 pharesRail[3];\n'+code.fragmentShader
         .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n'+matiere)
         .replace('#include <opaque_fragment>',fragment+'\n#include <opaque_fragment>')
     }
@@ -174,3 +181,4 @@ export function assise(voie,rame){
     u.value=densites(r)
   }
 }
+

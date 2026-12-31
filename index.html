@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-revision="447147920ce9fb1f7e75a8a0d27c948ff788ad7e">
+<html lang="fr" data-revision="3b5e346fb41f23f0108398071ec70b8159b0e14d">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,6 +11,7 @@
   <meta name="description" content="TGV M, Duplex, Océane, Réseau et Atlantique en 3D. Téléchargez les modèles pour Blender, en GLB ou USDZ. Projet et dépôt indépendants, sans affiliation avec le groupe SNCF.">
   <meta property="og:title" content="TGV 3D · Explorez cinq rames, du TGV Atlantique au TGV M">
   <meta property="og:description" content="Choisissez votre TGV et changez de décor, du studio à la forêt et aux Alpes. Projet et dépôt indépendants, sans affiliation avec le groupe SNCF.">
+  <meta property="og:site_name" content="TGV 3D">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:url" content="https://connected-mate.github.io/tgv-3d/">
@@ -43,7 +44,17 @@
   </script>
   <link rel="stylesheet" href="vitrine/studio/studio.css">
   <script type="module" src="vitrine/entree.mjs"></script>
-  <noscript><style>#contenu,#navigation,.en-tete-droite{display:none}#rames{display:flex;flex-wrap:wrap;height:auto;margin-block:1.75rem}#entete{height:60px;padding-bottom:0}</style></noscript>
+  <noscript><style>
+    #contenu,#navigation,.en-tete-droite,.acces{display:none!important}
+    #entete{height:60px;padding-bottom:0}
+    body #rames{display:flex!important;flex-wrap:wrap;height:auto;gap:10px;justify-content:center;padding-bottom:32px;border:0}
+    #rames a{display:flex;align-items:center;padding:11px 18px;font-size:15px;font-weight:650;min-height:44px;background:#edf2f6;border-radius:26px}
+    #rames a:hover{color:white;background:#202c37}
+    .sans-script{text-align:center}
+    .sans-script img{display:block;width:min(100%,1080px);height:auto;max-height:51vh;object-fit:cover;object-position:center;border-radius:14px;margin:0 auto 24px}
+    .sans-script h1{font:800 clamp(28px,4vw,48px)/1.1 var(--titre);letter-spacing:-.05em}
+    .sans-script p{font-size:clamp(16px,1.3vw,20px);line-height:1.55;max-width:62ch;margin:12px auto}
+  </style></noscript>
 </head>
 <body>
   <main id="studio" aria-label="Studio TGV 3D">
@@ -80,7 +91,8 @@
     </div>
     <div id="st-wait" role="status">
       <div><span class="st-phase">Ouverture du studio</span><span class="st-taux"></span></div>
-      <progress max="1" value=".03" aria-label="Chargement des trois rames"></progress>
+      <progress max="1" value=".03" aria-label="Chargement du studio"></progress>
+      <button id="st-sans-attente" type="button" hidden>Filmer avec ce décor</button>
     </div>
     <section id="st-bas" class="st-affichage" aria-label="Personnaliser la scène">
       <div class="st-info">
@@ -116,6 +128,12 @@
     </div>
     <div id="st-toast" role="status" hidden></div>
     <button type="button" id="st-prise" data-s="stop" aria-label="Arrêter la prise et voir la vidéo" hidden><span></span><time>0:10</time>Arrêter</button>
+    <div id="st-mixage" role="group" aria-label="Changer le décor pendant la prise" hidden>
+      <button type="button" data-plan="studio" aria-keyshortcuts="1" aria-pressed="false">Studio</button>
+      <button type="button" data-plan="foret" aria-keyshortcuts="2" aria-pressed="false">Forêt</button>
+      <button type="button" data-plan="alpes" aria-keyshortcuts="3" aria-pressed="false">Alpes</button>
+      <button type="button" id="st-auto" aria-pressed="false" aria-label="Enchaîner les décors automatiquement" title="Enchaîner les décors automatiquement">Auto</button>
+    </div>
     <dialog id="st-clip" aria-labelledby="st-titre-clip">
       <div>
         <header><h2 id="st-titre-clip">Votre travelling</h2><button class="st-fermer" data-s="quitter" aria-label="Fermer la vidéo"><i data-st="fermer"></i></button></header>
@@ -131,13 +149,15 @@
       <dl>
         <dt>Regarder autour de la rame</dt><dd>Faites glisser un doigt ou la souris. Pincez ou utilisez la molette pour vous rapprocher. Avec deux doigts ou le bouton droit, déplacez le point de vue.</dd>
         <dt>Monter à bord</dt><dd>Choisissez une rame, puis À bord. La visite complète permet d’ouvrir les portes et d’examiner l’intérieur.</dd>
-        <dt>Filmer</dt><dd>Espace lance un travelling. H masque les commandes et Échap les rétablit. Si votre navigateur le permet, le bouton Filmer enregistre dix secondes depuis votre point de vue. La vidéo reste sur votre appareil.</dd>
+        <dt>Filmer</dt><dd>Espace lance un travelling. H masque les commandes et Échap les rétablit. Si votre navigateur le permet, Filmer enregistre dix secondes depuis votre point de vue. La vidéo reste sur votre appareil.</dd>
+        <dt>Changer de décor en filmant</dt><dd>Sélectionnez une seule rame, puis Filmer. Pendant la prise, touchez Studio, Forêt ou Alpes, ou utilisez les touches 1, 2 et 3. Auto enchaîne les décors et revient au premier. Seule la scène est enregistrée.</dd>
         <dt>Revenir au début</dt><dd>R recentre la caméra. Le bouton Trio réunit les trois rames.</dd>
       </dl>
       <nav class="st-fiches" aria-label="Fiches des rames">
         <a href="rames/tgv-m/">TGV M</a><a href="rames/tgv-duplex/">Duplex</a>
         <a href="rames/tgv-atlantique/">Atlantique</a><a href="rames/tgv-oceane/">Océane</a>
         <a href="rames/tgv-reseau/">Réseau</a>
+        <a href="https://github.com/Connected-Mate/tgv-3d" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </dialog>
   </main>
@@ -236,6 +256,13 @@
     <section id="film" hidden aria-label="Le film des cinq TGV"></section>
     <section id="fichiers" hidden aria-label="Maquettes et modules"></section>
   </main>
+  <noscript>
+    <main class="sans-script">
+      <img width="1920" height="1080" src="vitrine/studio/affiches/trio.webp" alt="Duplex, TGV M et Atlantique dans le studio">
+      <h1>TGV 3D</h1>
+      <p>Retrouvez les <a href="rames/">cinq modèles de TGV</a>, leurs photos et leurs fichiers pour Blender, en GLB et en USDZ. Activez JavaScript pour entrer dans le studio, changer de décor et filmer.</p>
+    </main>
+  </noscript>
   <nav id="rames" aria-label="Choisir une rame">
     <a href="rames/tgv-m/">TGV M</a><a href="rames/tgv-duplex/">TGV Duplex</a>
     <a href="rames/tgv-oceane/">TGV Océane</a><a href="rames/tgv-reseau/">TGV Réseau</a>
@@ -257,6 +284,5 @@
     <div id="aide-fiches"><h3>Fiches et téléchargements</h3></div>
   </dialog>
   <div id="message" hidden role="status"></div>
-  <noscript><div class="sans-script"><h2>TGV 3D</h2><p>Consultez les <a href="rames/">cinq modèles de TGV</a> et téléchargez leurs fichiers GLB, USDZ ou Blender. Activez JavaScript pour les manipuler ici.</p></div></noscript>
-</body>
+  </body>
 </html>

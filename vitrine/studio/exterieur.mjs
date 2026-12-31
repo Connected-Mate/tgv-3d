@@ -5,29 +5,16 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {HDRLoader} from 'three/addons/loaders/HDRLoader.js'
 import {talus as bordure} from '../talus.mjs'
 import {talus,hauteur} from './terrain/accotements.mjs'
+import {lireCiel,fondDeStudio} from './plateau.mjs'
 import {assise} from '../assise.mjs'
 import {coupon} from '../volume.mjs'
 
 const vec=(x=0,y=0,z=0)=>new T.Vector3(x,y,z)
 const chemin=(nom)=>new URL(nom,import.meta.url).href
 const parametres={
-  foret:{origine:.156,soleil:.6002,angle:39.4,brume:0x4d6352,lumiere:2.08,eclat:1.04,indirect:.86},
+  foret:{origine:.156,soleil:.6002,angle:39.4,brume:0x4d6352,lumiere:1.56,eclat:1.015,indirect:.91},
   alpes:{origine:.442,soleil:.6005,angle:42.1,brume:0xbbc5c6,lumiere:2.18,eclat:.986,indirect:1.07}
 }
-
-const lireCiel=`
-      uniform sampler2D image;
-      uniform float uDepart,taux,hauteur,attaque;
-      vec3 paysage(vec3 dir){
-        float u=atan(dir.z,dir.x)/6.283185307+uDepart;
-        float v=asin(clamp(dir.y,-1.,1.))/3.14159265+.5;
-        v+=hauteur*(1.-smoothstep(.47,.86,v));
-        vec3 c=texture2D(image,vec2(u,clamp(v,.0,1.))).rgb;
-        c*=taux;
-        c=mix(c,vec3(dot(c,vec3(.2126,.7152,.0722))),attaque);
-        return c;
-      }
-`
 
 // Projeter le même rayon sur la photographie et sur l’extrémité du
 // maillage. Seule la prairie lointaine se fond dans l’image à 360°.
@@ -35,10 +22,10 @@ function lisiere(terrain,ciel,nom){
   const traites=new Set()
   terrain.traverse(o=>{
     const m=o.material
-    if(m?.name!=='Accotement'||traites.has(m))return
+    if(!['Accotement','Graminées et sous-bois'].includes(m?.name)||traites.has(m))return
     traites.add(m)
     const base=m.onBeforeCompile,cle=m.customProgramCacheKey()
-    const bord=nom==='foret'?'8.2,21.':'7.9,27.'
+    const bord=nom==='foret'?'12.9,27.8':'5.3,17.4'
     m.customProgramCacheKey=()=>cle+'-lisiere-'+nom
     m.onBeforeCompile=function(code,r){
       base.call(this,code,r)
@@ -48,7 +35,15 @@ function lisiere(terrain,ciel,nom){
         vec3 rayonCiel=-vViewPosition*mat3(viewMatrix);
         vec3 pointSol=rayonCiel+cameraPosition;
         vec3 paysageAuLoin=paysage(normalize(rayonCiel));
-        float versHorizon=max(smoothstep(${bord},abs(pointSol.z)),smoothstep(42.,98.,abs(pointSol.x)));
+        // Les creux du talus disparaissent avant les bosses. Le sol et les
+        // brins reçoivent le même mélange, sans liseré sombre à l’horizon.
+        vec2 xpTalus=pointSol.xz;
+        float relief=1.04*sin(.38*xpTalus.x+.47*xpTalus.y)+.65*cos(.17*xpTalus.x-.791*xpTalus.y);
+        float pres=abs(xpTalus.y)+relief;
+        float longueur=abs(xpTalus.x)+1.2*relief;
+        float horizon=smoothstep(${bord},pres);
+        float profondeur=smoothstep(18.,68.,longueur);
+        float versHorizon=1.-(1.-horizon)*(1.-profondeur);
         gl_FragColor.rgb=mix(gl_FragColor.rgb,linearToOutputTexel(vec4(paysageAuLoin,1.)).rgb,versHorizon);
       `)
     }
@@ -120,14 +115,16 @@ function assemblerVoie(source,lit){
 function boisement(gltf){
   const g=new T.Group()
   const plant=[
-    [-14,-20,2.38,2.1],[-6,-26,2.26,.6],[2.5,-27,2.76,3.8],[10.1,-22.3,2.72,1.03],
-    [17.1,-14.5,2.12,4.2],[26.5,-10.5,2.58,5.1],[37,-11.6,1.91,2.2],
-    [46.2,-11,2.23,.22],[56.3,-14,2,1.7],[64,-10,1.19,2.9],
-    [-13.4,26.,2.52,1.1],[-5.7,26.8,2.46,5.2],[3,27.6,2.68,.48],
-    [12.7,22.6,2.71,2.2],[20.7,16.9,2.07,5.6],[27.6,9.85,1.66,4.13],[37,12,2.15,3.2],
-    [47.1,10.1,1.31,2.35],[55.2,12.6,2.2,3.4],[62.4,11.3,1.54,1.08]
+    [-11.3,-22,2.38,2.1],[-5.7,-23.8,2.7,.6],[2.5,-25,2.76,3.8],
+    [10.1,-21.5,2.87,1.03],[14.5,-16.4,1.44,.58],[17.4,-12.5,2.22,4.2],
+    [20.3,-19.9,3.28,2.36],[26.5,-10.5,2.49,5.1],[28.6,-14,1.91,2.2],
+    [39.2,-12,2.48,.22],[43.9,-14,2.87,1.7],[64,-10,1.55,2.9],
+    [-12.4,24.3,2.82,1.1],[-7.7,22.9,2.19,5.2],[3,25.8,2.92,.48],
+    [12.7,22.6,2.71,2.2],[18.6,16.9,2.8,5.6],[23.6,11.45,1.58,4.13],
+    [28.8,14,2.76,3.2],[29.5,11,1.73,2.35],[36.2,12.6,2.13,3.4],
+    [48.4,14.6,2.74,2.46],[53.6,11.3,1.36,1.08],[58.7,16.5,2.98,5.71]
   ]
-  const axe=vec(0,1,0),q=new T.Quaternion(),m=new T.Matrix4()
+  const inclinaison=new T.Euler(0,0,0,'YXZ'),q=new T.Quaternion(),m=new T.Matrix4()
   gltf.scene.updateMatrixWorld(true)
   gltf.scene.traverse(o=>{
     if(!o.isMesh)return
@@ -136,18 +133,23 @@ function boisement(gltf){
     mat.side=T.DoubleSide
     if(mat.map)mat.map.anisotropy=4
     if(feuillage){mat.alphaToCoverage=false;mat.color.multiplyScalar(.94)}
-    for(let k=0;k<plant.length;k+=5){
-      const tiges=plant.slice(k,k+5)
+    for(let k=0;k<plant.length;k+=3){
+      const tiges=plant.slice(k,k+3)
       const inst=new T.InstancedMesh(o.geometry,mat,tiges.length)
       for(const [j,[x,z,e,rot]]of tiges.entries()){
         // La base des grands arbres doit passer derrière le sous-bois,
         // là où le terrain se fond dans l’image du lointain.
         const etage=T.MathUtils.smoothstep(Math.abs(z),9,26)
-        const pied=hauteur('foret',x,z)-.24-1.91*etage
-        m.compose(vec(x,pied,z),q.setFromAxisAngle(axe,rot),vec(e,e*(1.01+.2*Math.sin(rot))+.42*etage,e))
+        const pied=hauteur('foret',x,z)-.42-2.37*etage
+        const largeur=e*(1.19+.23*Math.cos(2.5*rot))
+        const longueur=e*(1.07+.14*Math.sin(x))
+        const h=e*(1.09+.244*Math.sin(rot))+.88*etage
+        inclinaison.set(.078*Math.sin(x),rot,.12*Math.cos(x+z))
+        m.compose(vec(x,pied,z),q.setFromEuler(inclinaison),vec(largeur,h,longueur))
         m.multiply(o.matrixWorld)
         inst.setMatrixAt(j,m)
-        inst.setColorAt(j,new T.Color(1,.95+.045*Math.cos(x),.87+.09*Math.sin(z)))
+        const penombre=(.87-.295*etage)*(.855+.135*Math.sin(z*1.41))
+        inst.setColorAt(j,new T.Color(1+.085*Math.sin(x),.96+.045*Math.cos(x),.92+.113*Math.sin(z)).multiplyScalar(penombre))
       }
       inst.computeBoundingSphere()
       inst.castShadow=true;inst.receiveShadow=true
@@ -158,7 +160,8 @@ function boisement(gltf){
 }
 
 export class Exterieur{
-  constructor(scene,rendu,tactile){
+  constructor(scene,rendu,tactile,lointain){
+    this.lointain=lointain
     this.scene=scene;this.rendu=rendu;this.tactile=tactile
     this.commun=new T.Group()
     this.commun.visible=false
@@ -224,22 +227,26 @@ export class Exterieur{
   }
   activer(nom,fiche){
     if(this.appuis)this.appuis(fiche)
-    else this.appuis=assise(this.voie,fiche)
+    else {
+      this.appuis=assise(this.voie,fiche,true)
+      fondDeStudio(this.commun,this.lointain)
+    }
     this.cacher()
-    const {monde,env}=this.lieux.get(nom)
+    const {monde,env,ciel}=this.lieux.get(nom)
+    for(const [k,u] of Object.entries(ciel.material.uniforms))this.lointain[k].value=u.value
     this.commun.visible=monde.visible=true
     this.nom=nom
     const cfg=parametres[nom],foret=nom==='foret'
     const a=2*Math.PI*(cfg.soleil-cfg.origine),h=cfg.angle*Math.PI/180
     this.direct.position.set(Math.cos(a)*Math.cos(h),Math.sin(h),Math.sin(a)*Math.cos(h)).multiplyScalar(59).add(this.direct.target.position)
     this.direct.intensity=cfg.lumiere
-    this.retour.intensity=foret?.54:.49
+    this.retour.intensity=foret?.32:.49
     this.hemisphere.intensity=foret?.79:.69
     this.scene.environment=env.texture
     this.scene.environmentRotation.set(0,2*Math.PI*(cfg.origine-.5),0)
     this.scene.environmentIntensity=cfg.indirect
     this.scene.background=null
-    this.scene.fog=new T.Fog(new T.Color(cfg.brume),foret?34:38,foret?132:174)
+    this.scene.fog=new T.Fog(new T.Color(cfg.brume),foret?26:49,foret?117:197)
     this.rendu.toneMappingExposure=cfg.eclat
   }
   actualiser(camera){
@@ -250,4 +257,5 @@ export class Exterieur{
     for(const {monde} of this.lieux.values())monde.visible=false
   }
 }
+
 

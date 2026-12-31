@@ -1,4 +1,4 @@
-import {enregistreur} from './clip.mjs'
+import {enregistreur,mixage} from './clip.mjs'
 import {pointDeVue,travelling as trajectoire} from './travelling.mjs'
 import {dessin} from '../icones.mjs'
 import {SceneStudio,cadrage} from './scene.mjs'
@@ -25,7 +25,7 @@ export async function lancer(root,echec){
   const aide=$('#st-aide'),charge=$('#st-wait'),raccord=$('#st-raccord')
   const boutons=tous('[data-choix]'),decors=tous('[data-monde]')
   const params=new URLSearchParams(location.search)
-  let numero=0,modele='',decor='',film=false,depart,finToast,regard=false,enCours='',animer
+  let numero=0,modele='',decor='',film=false,preparation=false,depart,finToast,regard=false,enCours='',animer
   const entree=liste.includes(params.get('modele'))?params.get('modele'):'trio'
   const parc=mondes.includes(params.get('decor'))?params.get('decor'):'studio'
   for(const i of tous('[data-st]'))i.innerHTML=ico(i.dataset.st,['lecture','retour','fleche'].includes(i.dataset.st)?17:20)
@@ -45,10 +45,14 @@ export async function lancer(root,echec){
     toast('')
   }
   function arreter(){
-    prise.terminer()
+    const enPrise=scene.prise
+    if(preparation){preparation=false;numero++}
+    prise.terminer();mixeur.fermer()
     const etait=film
-    if(film){
-      film=false;scene.film=null;scene.orbite.enabled=true;scene.manuel=true;scene.demande()
+    if(film||enPrise){
+      film=false;scene.film=null;scene.orbite.enabled=true;scene.manuel=true
+      if(enPrise){scene.prise=false;scene.taille();afficher()}
+      scene.demande()
     }
     if(regard)masquer(false)
     return etait
@@ -77,6 +81,11 @@ export async function lancer(root,echec){
   }
   const scene=new SceneStudio($('#st-scene'),info,changement)
   const prise=enregistreur(root,scene,arreter,toast)
+  const mixeur=mixage(root,scene,nom=>{
+    decor=nom
+    root.dataset.decor=nom
+    prise.lieu(nom)
+  })
   const prochain=pas=>liste[(liste.indexOf(modele)+pas+liste.length)%liste.length]
   function afficher(){
     const trio=modele==='trio', r=trio?info.m:info[modele]
@@ -148,18 +157,35 @@ export async function lancer(root,echec){
       if(numero===n){charge.hidden=true;enCours=''}
     }
   }
-  function travelling(filmer=false){
-    if(film){arreter();return}
+  async function travelling(filmer=false){
+    if(film||preparation){arreter();return}
     if(!modele||enCours)return
-    if(filmer&&!prise.debut())return
+    if(filmer){
+      const n=++numero
+      preparation=true;scene.prise=true
+      scene.orbite.enabled=false;masquer(true)
+      animer?.cancel();raccord.hidden=true
+      raccord.width=1;raccord.height=1
+      const plusieurs=await mixeur.preparer()
+      if(n!==numero||!preparation)return
+      preparation=false
+      if(document.hidden||scene.perte||!prise.debut()){arreter();return}
+      if(plusieurs)mixeur.ouvrir()
+      $('#st-prise').focus({preventScroll:true})
+    }
     film=true;masquer(true);scene.orbite.enabled=false
     const origine=pointDeVue(scene)
     scene.manuel=true
     let t0
-    scene.film=t=>{
+    scene.film=()=>{
+      // Le navigateur peut dater le premier rendu d’avant la préparation des décors
+      // sur un appareil lent. Démarrer l’horloge lors de la première image.
+      const t=performance.now()
       t0??=t
+      const secondes=(t-t0)/1000
+      if(filmer)mixeur.avancer(secondes)
+      scene.cadrer(trajectoire(origine,modele==='trio',scene.camera.aspect,secondes))
       if(filmer)prise.avancer(t)
-      scene.cadrer(trajectoire(origine,modele==='trio',scene.camera.aspect,(t-t0)/1000))
     }
     scene.demande()
   }
@@ -187,6 +213,7 @@ export async function lancer(root,echec){
   })
   const canvas=scene.canvas
   canvas.addEventListener('pointerdown',e=>{
+    if(scene.prise){depart=null;return}
     depart=[e.clientX,e.clientY,performance.now(),regard]
     // Arrêter avant que les contrôles ne lisent l'événement. On peut ainsi
     // reprendre la caméra dans le même geste, y compris avec deux doigts.
@@ -194,7 +221,7 @@ export async function lancer(root,echec){
     if(!e.isPrimary)depart=null
   },true)
   canvas.addEventListener('pointercancel',()=>{depart=null})
-  canvas.addEventListener('wheel',()=>{if(film)arreter()},{capture:true,passive:true})
+  canvas.addEventListener('wheel',()=>{if(film&&!scene.prise)arreter()},{capture:true,passive:true})
   canvas.addEventListener('pointerup',e=>{
     if(!e.isPrimary||!depart||Math.hypot(e.clientX-depart[0],e.clientY-depart[1])>5||performance.now()-depart[2]>610)return
     if(e.button!==0)return
@@ -210,15 +237,22 @@ export async function lancer(root,echec){
     if((e.key===' '||e.key==='Enter')&&e.target.closest?.('button,a'))return
     const touche=e.key.toLowerCase(),action=({arrowleft:'avant',arrowright:'apres',r:'recentrer',h:'discret',' ':'tour','?':'aide'})[touche]
     if(e.key==='Escape'){arreter();return}
-    if(prise.actif&&touche!==' ')return
+    if(preparation)return
+    if(prise.actif&&touche!==' '){
+      if(['1','2','3'].includes(touche)){
+        e.preventDefault();mixeur.changer(mondes[Number(touche)-1])
+      }
+      return
+    }
     if(action){e.preventDefault();actu(action)}
     else if(['1','2','3'].includes(touche))choisir(modele,mondes[Number(touche)-1])
   })
   window.addEventListener('pageshow',()=>scene.demande())
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)scene.demande()})
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)scene.demande();else if(preparation)arreter()})
   await choisir(entree,parc,true)
   if(location.hostname==='127.0.0.1'&&params.has('regie')){
     window.regie={scene,choisir,masquer,arreter,cadrage,afficher}
   }
 }
+
 
