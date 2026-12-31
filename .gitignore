@@ -1,0 +1,7 @@
+# Téléchargement séparé de la version complète de la flotte.
+/usdz/flotte.usdz
+/Collection TGV.app/
+.DS_Store
+__pycache__/
+*.blend[0-9]
+*.pyc

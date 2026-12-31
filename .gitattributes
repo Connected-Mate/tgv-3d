@@ -1,0 +1,18 @@
+* text=auto
+*.mjs text eol=lf
+*.css text eol=lf
+*.json text eol=lf
+*.py text eol=lf
+*.zsh text eol=lf
+*.swift text eol=lf
+*.md text eol=lf
+*.usda text eol=lf
+*.blend binary
+*.glb binary
+*.usdz binary
+*.hdr binary
+*.jpg binary
+*.png binary
+*.webp binary
+*.woff2 binary
+*.mp4 binary

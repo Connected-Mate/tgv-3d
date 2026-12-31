@@ -1,0 +1,28 @@
+# Licences et crédits
+
+**Alexandre Cormeraie · TGV en 3D**
+
+Projet et dépôt indépendants, sans affiliation avec le groupe SNCF. Les licences du projet couvrent uniquement les contributions originales d’Alexandre Cormeraie.
+
+## Code et documentation technique
+
+Le code original de la vitrine, les scripts de fabrication, les tests et leur documentation sont sous [licence MIT](LICENSE). Conservez la mention de copyright et le texte de la licence dans les copies ou les extraits substantiels du logiciel.
+
+## Maquettes et rendus
+
+Les maquettes originales au format Blender, GLB ou USDZ, leurs animations, les textures créées pour le projet et les rendus de synthèse sont sous [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/deed.fr) ([texte intégral](https://creativecommons.org/licenses/by/4.0/legalcode.fr)). Vous pouvez les partager et les adapter, y compris à des fins commerciales. Lors de la diffusion, créditez l’auteur, conservez les liens vers la source et la licence et indiquez les modifications éventuelles.
+
+Pour une adaptation de la voie, vous pouvez par exemple reprendre ce crédit en précisant vos propres modifications.
+
+> [Alexandre Cormeraie · TGV en 3D](https://github.com/Connected-Mate/tgv-en-3d), © 2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modification du ballast et de la longueur de voie.
+
+## Ressources tierces
+
+- Les **34 photographies de comparaison** de Wikimedia Commons et leurs miniatures conservent leurs conditions respectives. Le [tableau des crédits](forge/PHOTOGRAPHIES.md) indique pour chaque cliché son auteur, l’original, la licence et les transformations effectuées. Dans `vitrine/etudes/`, les fichiers dont le nom contient `-etude-` sont les rendus 3D.
+- Les panoramas et textures de [Poly Haven](https://polyhaven.com/license) sont sous [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Les ciels utilisent [Kloppenheim 03](https://polyhaven.com/a/kloppenheim_03) de Greg Zaal, [Sunset in the Chalk Quarry](https://polyhaven.com/a/sunset_in_the_chalk_quarry) de Sergej Majboroda et un extrait de [Farm Field](https://polyhaven.com/a/farm_field) de Dimitrios Savva et Jarod Guest. Les matériaux intérieurs comprennent [Ash Veneer](https://polyhaven.com/a/ash_veneer) de Jenelle van Heerden et [Poly Wool Herringbone](https://polyhaven.com/a/poly_wool_herringbone) de colormass et Rico Cilliers.
+- [Three.js](https://github.com/mrdoob/three.js/tree/r180) et ses modules conservent leur [licence MIT](vitrine/three/LICENSE), © 2010–2025 Three.js Authors.
+- [DM Sans](vitrine/dm-OFL.txt), © 2014 The DM Sans Project Authors, et [Manrope](vitrine/manrope-OFL.txt), © 2019 The Manrope Project Authors, sont distribuées sous SIL Open Font License 1.1.
+
+## Marques et dessins industriels
+
+Les licences du projet n’accordent aucun droit sur les marques, logos, livrées, dessins et modèles industriels des tiers, y compris lorsqu’ils apparaissent dans les maquettes ou les rendus. Les marquages s’appuient notamment sur le [logotype SNCF](https://www.sncf-voyageurs.com/medias-publics/2023-07/logo-sncv.svg) et sur une adaptation monochrome du [logotype TGV INOUI de la SNCF, mis en ligne sur Wikimedia Commons par Jackdude101](https://commons.wikimedia.org/wiki/File:TGV_inOui_logo_RDT.svg). Vérifiez les autorisations nécessaires à votre usage auprès des titulaires concernés.
