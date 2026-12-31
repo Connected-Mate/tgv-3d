@@ -1,4 +1,5 @@
-import {duree,pointDeVue,travelling as trajectoire} from './travelling.mjs'
+import {enregistreur} from './clip.mjs'
+import {pointDeVue,travelling as trajectoire} from './travelling.mjs'
 import {dessin} from '../icones.mjs'
 import {SceneStudio,cadrage} from './scene.mjs'
 
@@ -44,6 +45,7 @@ export async function lancer(root,echec){
     toast('')
   }
   function arreter(){
+    prise.terminer()
     const etait=film
     if(film){
       film=false;scene.film=null;scene.orbite.enabled=true;scene.manuel=true;scene.demande()
@@ -71,9 +73,10 @@ export async function lancer(root,echec){
   function changement(quoi){
     if(quoi==='image')repere()
     if(quoi==='toucher'&&film)arreter()
-    if(quoi==='perte')echec(new Error('Le contexte WebGL a été perdu'))
+    if(quoi==='perte'){arreter();echec(new Error('Le contexte WebGL a été perdu'))}
   }
   const scene=new SceneStudio($('#st-scene'),info,changement)
+  const prise=enregistreur(root,scene,arreter,toast)
   const prochain=pas=>liste[(liste.indexOf(modele)+pas+liste.length)%liste.length]
   function afficher(){
     const trio=modele==='trio', r=trio?info.m:info[modele]
@@ -145,24 +148,28 @@ export async function lancer(root,echec){
       if(numero===n){charge.hidden=true;enCours=''}
     }
   }
-  function travelling(){
+  function travelling(filmer=false){
     if(film){arreter();return}
     if(!modele||enCours)return
+    if(filmer&&!prise.debut())return
     film=true;masquer(true);scene.orbite.enabled=false
     const origine=pointDeVue(scene)
+    scene.manuel=true
     let t0
     scene.film=t=>{
       t0??=t
+      if(filmer)prise.avancer(t)
       scene.cadrer(trajectoire(origine,modele==='trio',scene.camera.aspect,(t-t0)/1000))
     }
     scene.demande()
   }
   function actu(action){
+    if(action==='quitter')return prise.lecture.close()
     if(action==='fermer')return aide.close()
     if(action==='aide')return aide.showModal()
     if(!modele)return
     if(action==='discret')return masquer(!regard)
-    if(action==='tour')return travelling()
+    if(action==='tour'||action==='filmer')return travelling(action==='filmer')
     arreter()
     if(action==='recentrer')return scene.recentrer()
     if(action==='retour')return choisir('trio','studio')
@@ -173,7 +180,7 @@ export async function lancer(root,echec){
   }
   root.addEventListener('click',ev=>{
     const b=ev.target.closest('button')
-    if(!b)return
+    if(!b||(!b.dataset.s&&!b.dataset.choix&&!b.dataset.monde))return
     if(b.dataset.monde)choisir(modele,b.dataset.monde)
     else if(b.dataset.choix)choisir(b.dataset.choix,decor)
     else actu(b.dataset.s)
@@ -199,10 +206,11 @@ export async function lancer(root,echec){
   })
   root.addEventListener('keydown',e=>{if(e.key==='Escape'&&aide.open)e.stopPropagation()})
   window.addEventListener('keydown',e=>{
-    if(e.metaKey||e.ctrlKey||e.altKey||a(e.target)||aide.open)return
+    if(e.metaKey||e.ctrlKey||e.altKey||a(e.target)||aide.open||prise.lecture.open)return
     if((e.key===' '||e.key==='Enter')&&e.target.closest?.('button,a'))return
     const touche=e.key.toLowerCase(),action=({arrowleft:'avant',arrowright:'apres',r:'recentrer',h:'discret',' ':'tour','?':'aide'})[touche]
     if(e.key==='Escape'){arreter();return}
+    if(prise.actif&&touche!==' ')return
     if(action){e.preventDefault();actu(action)}
     else if(['1','2','3'].includes(touche))choisir(modele,mondes[Number(touche)-1])
   })

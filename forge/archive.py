@@ -36,7 +36,7 @@ STUDIO = (
     | {f"vitrine/studio/terrain/{carte}.webp" for carte in ("chemin", "chemin-n", "pre", "pre-n", "herbier")}
     | {f"vitrine/studio/panoramas/{decor}.{ext}" for decor in ("foret", "alpes") for ext in ("hdr", "webp")}
     | {f"vitrine/studio/affiches/{nom}.webp" for nom in ("studio", "foret", "alpes", "trio", "trio-mobile")}
-    | {f"vitrine/studio/{nom}.mjs" for nom in ("index", "scene", "plateau", "exterieur", "travelling", "lointain", "terrain/accotements")}
+    | {f"vitrine/studio/{nom}.mjs" for nom in ("index", "scene", "plateau", "exterieur", "travelling", "lointain", "clip", "prise", "terrain/accotements")}
     | {"vitrine/studio/studio.css"}
 )
 REQUIS = (RACINE | CINEMA | STUDIO
