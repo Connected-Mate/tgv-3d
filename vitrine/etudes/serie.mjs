@@ -3,7 +3,7 @@ export const etudes = {
     {
       "id": "m-1",
       "titre": "Deux générations à quai",
-      "note": "À Marseille, la 1011 côtoie le Duplex 226, tandis que la maquette montre la 1005 seule.",
+      "note": "À Marseille, la maquette place la 1005 et le Duplex 215 aux emplacements de la 1011 et du Duplex 226.",
       "title": "La rame 1011 et le Duplex 226 à Marseille Saint-Charles",
       "author": "Trainsandstations",
       "source": "https://commons.wikimedia.org/wiki/File:TGV_M_Nouvelle_G%C3%A9n%C3%A9ration_1011_et_TGV_Duplex_226_%C3%A0_Marseille_Saint-Charles.jpg",
@@ -13,7 +13,7 @@ export const etudes = {
     {
       "id": "m-2",
       "titre": "La rame sous les fils",
-      "note": "Sur la maquette de la 1005, on suit les deux rangées de fenêtres sans les poteaux au premier plan.",
+      "note": "Près de La Rochelle, observez les deux rangées de baies de la 1005 entre les poteaux de caténaire.",
       "title": "La rame 1005 près de La Rochelle",
       "author": "Patrycja Rosa (ptrcnull)",
       "source": "https://commons.wikimedia.org/wiki/File:2025-08-01,_TGV_M_1005_near_La_Rochelle.jpg",
@@ -23,7 +23,7 @@ export const etudes = {
     {
       "id": "m-3",
       "titre": "En diagonale à travers les champs",
-      "note": "La maquette de la 1005 reprend le point de vue en hauteur sur la 1011 à Pasilly.",
+      "note": "À Pasilly, la 1005 reprend la place de la 1011. Regardez la ligne du toit au-dessus des deux niveaux de baies.",
       "title": "La rame 1011 à Pasilly le jour de son voyage inaugural",
       "author": "Eurofederalistlondon",
       "source": "https://commons.wikimedia.org/wiki/File:SNCF_Voyageurs_TGV-M_at_Pasilly.jpg",
@@ -33,7 +33,7 @@ export const etudes = {
     {
       "id": "m-4",
       "titre": "La courbe vue d’en haut",
-      "note": "La maquette fait suivre à la 1005 la courbe que dessine la 1008 sur les voies parisiennes.",
+      "note": "À Paris, la 1005 suit la courbe de la 1008. Repérez le pivot des voitures dans les intervalles entre les toitures.",
       "title": "La rame 1008 vue du dessus à Paris",
       "author": "Chabe01",
       "source": "https://commons.wikimedia.org/wiki/File:Rame_TGV_M_1008_Ligne_Ferroviaire_Paris_Lyon_Marseille_Saint_Charles_-_Paris_XII_(FR75)_-_2026-01-11_-_3.jpg",
@@ -45,7 +45,7 @@ export const etudes = {
     {
       "id": "reseau-1",
       "titre": "Face au soleil à Avignon",
-      "note": "Sur la 543, comparez le reflet du ciel sur le nez sombre et celui des lumières du studio.",
+      "note": "Rapprochez-vous des optiques de la 543 pour distinguer les points lumineux derrière la vitre.",
       "title": "Rame 543 en gare d’Avignon TGV",
       "author": "Florianol45",
       "source": "https://commons.wikimedia.org/wiki/File:TGV_R%C3%A9seau_Carmillon_InOui_543_26-05-2022.jpg",
@@ -55,7 +55,7 @@ export const etudes = {
     {
       "id": "reseau-2",
       "titre": "Dans la courbe de Boyer",
-      "note": "Le fond uni permet de suivre le virage de la 543 jusqu’aux dernières voitures.",
+      "note": "Suivez la ligne du toit de la 543 jusqu’au pont. Les feux rouges signalent la queue du train.",
       "title": "Rame 543 dans la courbe de Boyer",
       "author": "Nelso Silva",
       "source": "https://commons.wikimedia.org/wiki/File:SNCF_TGV-R_543_(53806494885).jpg",
@@ -65,7 +65,7 @@ export const etudes = {
     {
       "id": "reseau-3",
       "titre": "Deux rames en pleine campagne",
-      "note": "La maquette montre une seule rame, la 543, à la place des deux rames 549 et 507.",
+      "note": "Les rames 549 et 507 passent à Ebersheim. La scène 3D reprend leur longueur en réunissant deux exemplaires de la 543.",
       "title": "Rames 549 et 507 à Ebersheim",
       "author": "Rob Dammers",
       "source": "https://commons.wikimedia.org/wiki/File:Ebersheim_SNCF_TGV-inOui_549-507_(train_5_521)_Strasbourg-Montpellier_Saint-Roch.jpg",
@@ -107,7 +107,7 @@ export const etudes = {
     {
       "id": "atlantique-1",
       "titre": "Sous la passerelle de Nantes",
-      "note": "Sur la 361, le bandeau vert marque la jonction de la motrice 24122 avec la voiture 10.",
+      "note": "À Nantes, suivez le raccord du toit entre la motrice 24122 de la 361 et la voiture 10, repérable à son bandeau vert.",
       "title": "Rame 361 en gare de Nantes",
       "author": "Neimedia_",
       "source": "https://commons.wikimedia.org/wiki/File:TGV_Atlantique_n361_en_gare_de_Nantes.jpg",
@@ -117,7 +117,7 @@ export const etudes = {
     {
       "id": "atlantique-2",
       "titre": "Deux Atlantique à la tombée du jour",
-      "note": "La maquette isole la 361, photographiée aux côtés de la 372 sous la verrière.",
+      "note": "Les 361 et 372 partagent la verrière de Tours. Au fond à gauche, un Duplex remplace le train régional.",
       "title": "Rames 361 et 372 sous la verrière de Tours",
       "author": "Florian Pépellin",
       "source": "https://commons.wikimedia.org/wiki/File:Rames_TGV_Atlantique_en_gare_de_Tours_en_soir%C3%A9e_(juin_2023).JPG",
@@ -127,7 +127,7 @@ export const etudes = {
     {
       "id": "atlantique-3",
       "titre": "À la sortie du tunnel",
-      "note": "À la place de la 343 qui sort du tunnel, la maquette montre la 361 sur fond uni.",
+      "note": "À Cesson-Sévigné, la 361 sort du tunnel à la place de la 343. Comparez les angles du pare-brise et du capot.",
       "title": "Rame 343 à Cesson-Sévigné, direction Rennes",
       "author": "RAIL P (RAIL.PHOTOGRAPHY)",
       "source": "https://commons.wikimedia.org/wiki/File:TGV_Atlantique_343,_Cesson-S%C3%A9vign%C3%A9.jpg",
@@ -169,7 +169,7 @@ export const etudes = {
     {
       "id": "duplex-1",
       "titre": "Feux rouges sous la verrière",
-      "note": "Sur la 215, la lumière du hall se reflète dans le pare-brise juste au-dessus des feux rouges.",
+      "note": "À Paris-Nord, la verrière se reflète dans le pare-brise de la 215, juste au-dessus des feux rouges.",
       "title": "Duplex 215 à Paris-Nord",
       "author": "Florianol45",
       "source": "https://commons.wikimedia.org/wiki/File:TGV_Duplex_Carmillon_InOui_215_15-01-2022.jpg",
@@ -178,8 +178,8 @@ export const etudes = {
     },
     {
       "id": "duplex-2",
-      "titre": "Le Duplex et son voisin bleu",
-      "note": "La maquette montre le 215 seul à la place du Duplex 202 et de l’OUIGO 790.",
+      "titre": "Côte à côte à Paris-Gare-de-Lyon",
+      "note": "À Paris-Gare-de-Lyon, le Duplex 215 et l’Océane 857 occupent les voies du Duplex 202 et de l’OUIGO 790.",
       "title": "Duplex 202 et OUIGO 790 à Paris-Gare-de-Lyon",
       "author": "Florianol45",
       "source": "https://commons.wikimedia.org/wiki/File:TGV_Duplex_Carmillon_InOui_202_et_Ouigo_790_12-12-2021.jpg",
@@ -189,7 +189,7 @@ export const etudes = {
     {
       "id": "duplex-3",
       "titre": "Le nez du Duplex le long du quai",
-      "note": "Sous la vitre latérale, le numéro 201 du Duplex photographié devient 215 sur la maquette.",
+      "note": "À Lyon-Saint-Exupéry, le numéro 201 sous la vitre latérale devient 215. Comparez les reflets dans le pare-brise.",
       "title": "Duplex 201 à Lyon-Saint-Exupéry TGV",
       "author": "Florianol45",
       "source": "https://commons.wikimedia.org/wiki/File:TGV_Duplex_Carmillon_InOui_201_16-10-2021.jpg",
@@ -199,7 +199,7 @@ export const etudes = {
     {
       "id": "duplex-4",
       "titre": "Sur les voies de Juvisy",
-      "note": "La maquette reprend avec le Duplex 215 la vue de trois quarts du 207 à Juvisy.",
+      "note": "À Juvisy, le Duplex 215 reprend la pose du 207. Suivez le fil de contact jusqu’à l’archet du pantographe.",
       "title": "Duplex 207 à Juvisy",
       "author": "Florianol45",
       "source": "https://commons.wikimedia.org/wiki/File:TGV_Duplex_Carmillon_InOui_207_24-10-2020.jpg",
@@ -251,7 +251,7 @@ export const etudes = {
     {
       "id": "oceane-1",
       "titre": "Au bout du quai à Montparnasse",
-      "note": "Le numéro inscrit entre le nez et le logo passe de 841 sur la photo à 857 sur la maquette.",
+      "note": "À Montparnasse, la 857 remplace la 841. Le numéro de rame se lit sous la vitre latérale de la cabine.",
       "title": "Océane 841 à Paris-Montparnasse",
       "author": "Kilyann Le Hen",
       "source": "https://commons.wikimedia.org/wiki/File:TGV_2N2_Euroduplex_Oc%C3%A9ane,_Rame_n%C2%B0841,_Gare_Montparnasse.jpg",
@@ -261,7 +261,7 @@ export const etudes = {
     {
       "id": "oceane-4",
       "titre": "La porte rose de la voiture 8",
-      "note": "La porte de la 857 est ouverte à Valence et fermée sur la maquette.",
+      "note": "À Valence, la porte de la voiture 8 de la 857 est ouverte. Repérez la marche sortie au-dessus du quai.",
       "title": "Voiture 8 de l’Océane 857 à Valence TGV",
       "author": "Remontees",
       "source": "https://commons.wikimedia.org/wiki/File:TGV_2N2_Nice-Lyon_en_gare_de_Valence_TGV_voie_4_(1).jpg",
@@ -271,7 +271,7 @@ export const etudes = {
     {
       "id": "oceane-2",
       "titre": "La cabine en gros plan",
-      "note": "La maquette montre la 857 à la place de la 891 et dégage la vue sur les roues sous la cabine.",
+      "note": "À Montparnasse, la 857 prend la place de la 891. Observez le bas de caisse au-dessus du bogie moteur.",
       "title": "Océane 891 à Paris-Montparnasse",
       "author": "Kilyann Le Hen",
       "source": "https://commons.wikimedia.org/wiki/File:TGV_2N2_Euroduplex_Oc%C3%A9ane,_Rame_n%C2%B0891,_Gare_Montparnasse.jpg",
@@ -281,7 +281,7 @@ export const etudes = {
     {
       "id": "oceane-5",
       "titre": "Les grilles de la motrice",
-      "note": "Sur la motrice 310314, les fines lames verticales de la grille apparaissent plus nettes en 3D.",
+      "note": "À Valence, les fines lames verticales de la grille rythment le flanc de la motrice 310314.",
       "title": "Motrice 310314 de l’Océane 857 à Valence TGV",
       "author": "Remontees",
       "source": "https://commons.wikimedia.org/wiki/File:Motrice_de_TGV_2N2_%C3%A0_quai_voie_4_en_gare_de_Valence_TGV.jpg",
@@ -291,7 +291,7 @@ export const etudes = {
     {
       "id": "oceane-3",
       "titre": "Deux nez attelés de nuit",
-      "note": "La 826 est identifiable sur la photo, et la maquette lui attelle la 857 pour cette vue.",
+      "note": "À Rennes, la 826 est identifiable sur la photo. La maquette lui attelle la 857, capots ouverts.",
       "title": "Attelage de l’Océane 826 à Rennes",
       "author": "Kilyann Le Hen",
       "source": "https://commons.wikimedia.org/wiki/File:TGV_2N2_Euroduplex_Oc%C3%A9ane,_Rame_n%C2%B0826,_Gare_de_Rennes.jpg",
@@ -301,7 +301,7 @@ export const etudes = {
     {
       "id": "oceane-6",
       "titre": "Entre ombre et soleil à Toulon",
-      "note": "L’ombre de l’abri coupe en deux le nez de la 857, que le studio éclaire en entier.",
+      "note": "À Toulon, l’ombre de l’abri traverse le nez de la 857. Suivez sa limite sur la vitre et le carénage.",
       "title": "Océane 857 en gare de Toulon, voie A",
       "author": "Remontees",
       "source": "https://commons.wikimedia.org/wiki/File:TGV_Oc%C3%A9ane_voie_A_en_gare_de_Toulon.jpg",
