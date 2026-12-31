@@ -1,0 +1,80 @@
+"""Vérifier l’édition GitHub Pages sans la construire ni la publier."""
+
+import json
+from pathlib import Path
+import sys
+import unittest
+
+RACINE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RACINE / "forge"))
+import pages
+
+REVISION = "ab12" * 10
+
+
+class Pages(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.collection = json.loads((RACINE / "vitrine/collection.json").read_bytes())
+        cls.noms = {p.name for p in RACINE.iterdir() if p.is_file()}
+        for dossier in ("vitrine", "glb", "planches", "rames", "usdz", "blender"):
+            cls.noms.update(p.relative_to(RACINE).as_posix() for p in (RACINE / dossier).rglob("*")
+                            if p.is_file() and not p.name.startswith("."))
+
+    def test_structure(self):
+        inclus = pages.choisir(self.noms, self.collection)
+        locales, distantes = pages.gerer_vues(self.collection)
+        planches = {n for n in self.noms if n.startswith("planches/")}
+        self.assertEqual((len(locales), len(distantes)), (410, 710))
+        self.assertEqual(locales | distantes, planches)
+        suffixes = ("-mini.webp", "-motrice.webp", "-motrice-tel.webp", "-raccord.png", "-longueur.webp")
+        self.assertEqual(inclus & planches, {n for n in planches if n.endswith(suffixes)})
+        self.assertEqual(sum(n.endswith(".glb") for n in inclus), 43)
+        self.assertEqual(sum(n.endswith(".html") for n in inclus), 7)
+        self.assertTrue({"index.html", "sitemap.xml", "rames/catalogue.css",
+                         "vitrine/collection.json", "vitrine/fichiers.json"} <= inclus)
+        self.assertNotIn("rames/textes.json", inclus)
+        self.assertFalse(any(n.startswith(("usdz/", "blender/")) for n in inclus))
+
+    def test_fichier_absent(self):
+        for nom in ("planches/m-studio-fond-face-mini.webp", "planches/m-studio-fond-face-tel.webp",
+                    "planches/m-studio-fond-motrice.webp", "rames/tgv-m/index.html", "sitemap.xml"):
+            with self.subTest(nom=nom):
+                self.assertIn(nom, self.noms)
+                with self.assertRaises(ValueError):
+                    pages.choisir(self.noms - {nom}, self.collection)
+
+    def test_catalogue_incomplet_ou_en_double(self):
+        rame = self.collection["m"]
+        vues = rame["images"]
+        for images in (vues[:-1], vues[:-1] + vues[:1]):
+            with self.subTest(nombre=len(images)), self.assertRaises(ValueError):
+                pages.gerer_vues({**self.collection, "m": {**rame, "images": images}})
+
+    def test_accueil(self):
+        source = (RACINE / "index.html").read_text(encoding="utf-8")
+        html = pages.adapter_html("index.html", source, REVISION)
+        self.assertEqual(html.count(f'data-revision="{REVISION}"'), 1)
+        with self.assertRaises(ValueError):
+            pages.adapter_html("index.html", html, REVISION)
+        with self.assertRaises(ValueError):
+            pages.adapter_html("index.html", source, "main")
+
+    def test_liens_des_fiches(self):
+        for rame in self.collection:
+            with self.subTest(rame=rame):
+                nom = f"rames/tgv-{rame}/index.html"
+                source = (RACINE / nom).read_text(encoding="utf-8")
+                html = pages.adapter_html(nom, source, REVISION)
+                self.assertIn(f'href="../../glb/{rame}.glb" download', html)
+                for fichier in (f"usdz/{rame}.usdz", f"blender/{rame}.blend"):
+                    url = f"{pages.ORIGINE}{REVISION}/{fichier}"
+                    self.assertIn(f'href="{url}" target="_blank" rel="noopener"', html)
+                    self.assertIn(f'"contentUrl":"{url}"', html)
+                sans_usdz = source.replace(f'href="../../usdz/{rame}.usdz" download', "")
+                with self.assertRaises(ValueError):
+                    pages.adapter_html(nom, sans_usdz, REVISION)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,6 +1,6 @@
 # Licences et crédits
 
-**Alexandre Cormeraie · TGV en 3D**
+**Alexandre Cormeraie · TGV 3D**
 
 Projet et dépôt indépendants, sans affiliation avec le groupe SNCF. Les licences du projet couvrent uniquement les contributions originales d’Alexandre Cormeraie.
 
@@ -14,7 +14,7 @@ Les maquettes originales au format Blender, GLB ou USDZ, leurs animations, les t
 
 Pour une adaptation de la voie, vous pouvez par exemple reprendre ce crédit en précisant vos propres modifications.
 
-> [Alexandre Cormeraie · TGV en 3D](https://github.com/Connected-Mate/tgv-en-3d), © 2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modification du ballast et de la longueur de voie.
+> [Alexandre Cormeraie · TGV 3D](https://github.com/Connected-Mate/tgv-3d), © 2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modification du ballast et de la longueur de voie.
 
 ## Ressources tierces
 

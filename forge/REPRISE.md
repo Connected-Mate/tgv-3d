@@ -1,0 +1,62 @@
+# Placer une rame dans une autre scène
+
+Pour une rame animée, emporter un seul fichier, par exemple `glb/m.glb`, `usdz/m.usdz` ou `blender/m.blend`. Les textures sont intégrées. Les variantes `-poste`, `-salon`, `-bar` et `-fauteuil` sont des scènes de détail avec leur propre origine. Pour le poste du TGV M, importer toute la scène GLB, qui comporte 57 objets racines.
+
+## Poser le TGV M sur 240 m de voie
+
+1. Importer la rame à l’origine en conservant ses transformations. Une unité vaut un mètre. Le nez de tête est près de X = 0 et la rame s’étend vers +X.
+2. Ajouter `voie` et `catenaire` du même format. Placer cinq exemplaires de chaque module aux abscisses **−1,20 · 46,80 · 94,80 · 142,80 · 190,80 m**, les deux autres coordonnées à zéro.
+3. Vérifier le contact des roues et de l’archet. Le dessus des rails est à la hauteur zéro et le dessous du fil à 5,56 m. **Désactiver la pose automatique au sol.** Les boudins des roues descendent de 26 mm sous le dessus des rails. Le ballast descend de 72 cm.
+
+Pour centrer le TGV M sur l’origine, décaler ensemble le train, la voie et la caténaire de **−100,948 m en X**, soit la moitié de la longueur nominale de la rame vers −X.
+
+## Déplacer le train avec ses portes
+
+Déplacer la racine de la rame entière. Dans le GLB, la carrosserie et `Acces_voyageurs` sont deux branches sœurs. Déplacer la carrosserie seule laisse les portes et les marches sur place.
+
+| Dans le repère du fichier | Verticale | Quai G à 3 s | Quai D à 9 s |
+| --- | --- | --- | --- |
+| GLB et USDZ | +Y | +Z | −Z |
+| Blender | +Z | −Y | +Y |
+
+Ces côtés se mesurent depuis l’axe de chaque rame. À 25 images/s, vérifier les images 75 et 225 pour les portes ouvertes, puis 0, 150 et 300 pour les deux côtés fermés.
+
+## Réutiliser une motrice ou une voiture
+
+Dans la vitrine, sélectionner l’élément sur le schéma de la rame, puis ouvrir **Fichiers**. La sélection reste active. L’export GLB conserve les matériaux, les textures et les animations du véhicule. Les deux bogies suivent la voiture, même lorsqu’elle partage l’un d’eux avec sa voisine. Ce fichier est adapté à une présentation de la voiture seule.
+
+Pour extraire la première remorque de l’Atlantique depuis la racine du dépôt avec Node.js, choisir un nom de sortie libre.
+
+```sh
+node forge/prelever.mjs atlantique R01 ../atlantique-R01.glb
+```
+
+Le nom de la rame est `m`, `duplex`, `oceane`, `atlantique` ou `reseau`. Les deux motrices s’appellent `M1` et `M2`. Les remorques vont de `R01` à `R08`, `R09` pour le TGV M ou `R10` pour l’Atlantique.
+
+### Reconstruire la rame entière
+
+Choisir le mode `serie` et donner le nom d’un nouveau dossier. Les bogies et soufflets partagés apparaissent alors une seule fois dans la rame.
+
+```sh
+node forge/prelever.mjs m serie ../elements-m
+```
+
+Ouvrir `../elements-m/assemblage.json`. Pour chaque entrée de `elements`, charger le GLB indiqué par `fichier` et déplacer sa racine selon le vecteur `translation` en mètres. L’axe X suit la voie. Garder la même échelle sur les onze éléments. Dans un logiciel qui convertit les axes à l’import, appliquer la même conversion au vecteur de translation.
+
+Pour animer la rame remontée, démarrer à la même image tous les clips de 12 secondes. Les motrices et les voitures sans accès extérieur restent fixes. La série reprend le niveau de détail visible depuis le quai. Les salons et les cabines à visiter sont des fichiers séparés.
+
+## Reprendre la flotte
+
+Les voies et les caténaires de `blender/flotte.blend` sont masquées à l’ouverture. `usdz/flotte.usdz` contient les cinq trains seuls. Pour compléter un clone, récupérer la [flotte USDZ de la version 1.3](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.3/flotte.usdz).
+
+À partir de la version 1.2, chaque rame est sur la même voie dans les deux fichiers. Le changement de verticale inverse le signe de la coordonnée latérale. En reprenant une scène USDZ plus ancienne, vérifier la position des modèles autres que le TGV M avant de réutiliser les caméras.
+
+| Rame | Y dans flotte.blend | Z dans flotte.usdz |
+| --- | ---: | ---: |
+| M | +10 m | −10 m |
+| Duplex | +5 m | −5 m |
+| Océane | 0 m | 0 m |
+| Atlantique | −5 m | +5 m |
+| Réseau | −10 m | +10 m |
+
+Pour en savoir plus, consulter [les collections Blender](COLLECTION.md) et [les modules de voie](VOIE.md).

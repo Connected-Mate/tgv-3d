@@ -1,0 +1,194 @@
+"""Lancer python3 -B tests/test_archive.py depuis la racine."""
+
+import hashlib
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+import zipfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "forge"))
+import archive
+import inventaire
+
+
+class Archive(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.racine = Path(tmp.name).resolve() / "source"
+        self.zip = self.racine.parent / "test.zip"
+        seuil = patch.object(inventaire, "SEUIL", 100)
+        seuil.start()
+        self.addCleanup(seuil.stop)
+        for nom in archive.REQUIS | archive.PUBLICATION | archive.PAGES | {"forge/pages.py", "forge/fiches.py"}:
+            self.ajouter(nom)
+        self.catalogue = {}
+        for rame in ("m", "oceane", "duplex", "reseau", "atlantique"):
+            images = []
+            for i in range(74):
+                cle = f"vue-{i}" if i else "motrice"
+                nom = f"{rame}-studio-fond-{cle}"
+                images.append({"file": nom, "amb": "fond", "cle": cle})
+                for variante in ("", "-tel", "-mini"):
+                    self.ajouter(f"planches/{nom}{variante}.webp")
+            self.catalogue[rame] = {"id": rame, "images": images}
+            self.ajouter(f"planches/{rame}-longueur.webp")
+            self.ajouter(f"planches/{rame}-raccord.png")
+        self.ajouter(archive.CATALOGUE, json.dumps(self.catalogue).encode())
+        for dossier, ext in (("glb", ".glb"), ("usdz", ".usdz"), ("blender", ".blend")):
+            for i in range(inventaire.ATTENDUS[ext] - int(ext == ".usdz")):
+                self.ajouter(f"{dossier}/{i}{ext}")
+        self.ajouter(archive.FLOTTE, b"x" * 101)
+        self.arbre = {}
+        self.actualiser_manifeste()
+        for p in self.racine.rglob("*"):
+            nom = p.relative_to(self.racine).as_posix()
+            if p.is_file() and nom != archive.FLOTTE:
+                self.indexer(nom)
+
+        def reponse(_, *args):
+            if args[0] == "ls-tree":
+                return b"".join(self.arbre.values())
+            return {"--show-toplevel": bytes(self.racine), "HEAD": b"a" * 40}[args[-1]]
+
+        faux_git = patch.object(archive, "git", side_effect=reponse)
+        faux_git.start()
+        self.addCleanup(faux_git.stop)
+
+    def ajouter(self, nom, data=b"abc"):
+        p = self.racine / nom
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(data)
+
+    def indexer(self, nom):
+        data = (self.racine / nom).read_bytes()
+        oid = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+        self.arbre[nom] = f"100644 blob {oid}\t{nom}\0".encode()
+
+    def actualiser_manifeste(self):
+        donnees = {k: inventaire.empreinte(v) for k, v in inventaire.recenser(self.racine).items()}
+        self.ajouter(archive.MANIFESTE, inventaire.encoder(donnees))
+        self.indexer(archive.MANIFESTE)
+
+    def retirer(self, noms):
+        for nom in noms:
+            del self.arbre[nom]
+            (self.racine / nom).unlink()
+
+    def test_zip(self):
+        self.ajouter(".env")
+        self.ajouter("planches/.DS_Store")
+        archive.construire(self.racine, self.zip)
+        with zipfile.ZipFile(self.zip) as z:
+            self.assertIsNone(z.testzip())
+            self.assertTrue(all(k.startswith(archive.PREFIXE) and "/." not in k for k in z.namelist()))
+            self.assertEqual(z.read(archive.PREFIXE + archive.FLOTTE), b"x" * 101)
+            self.assertEqual(z.getinfo(archive.PREFIXE + "glb/0.glb").compress_type, zipfile.ZIP_DEFLATED)
+            self.assertEqual(sum("/planches/" in nom for nom in z.namelist()), 1120)
+            self.assertEqual(sum(nom.endswith(".mp4") for nom in z.namelist()), 2)
+        with self.assertRaises(FileExistsError):
+            archive.construire(self.racine, self.zip)
+
+    def test_sans_film(self):
+        self.retirer(archive.CINEMA)
+        self.actualiser_manifeste()
+        with self.assertRaisesRegex(ValueError, "films/flotte.mp4"):
+            archive.plan(self.racine)
+        archive.construire(self.racine, self.zip, sans_film=True)
+        with zipfile.ZipFile(self.zip) as z:
+            noms = {k.removeprefix(archive.PREFIXE) for k in z.namelist()}
+            self.assertEqual(sum(bool(inventaire.ACTIF.fullmatch(k)) for k in noms), 100)
+            self.assertFalse(any(k.startswith("films/") for k in noms))
+            self.assertEqual(sum(k.startswith("planches/") for k in noms), 1120)
+            self.assertTrue(archive.PUBLICATION | archive.PAGES | archive.RACINE <= noms)
+            self.assertEqual(sum(k.startswith("rames/") and k.endswith(".html") for k in noms), 6)
+        self.ajouter("glb/0.glb", b"xyz")
+        self.indexer("glb/0.glb")
+        with self.assertRaisesRegex(ValueError, "Manifeste périmé"):
+            archive.construire(self.racine, sans_film=True)
+
+    def test_sans_film_reste_strict(self):
+        with self.assertRaisesRegex(ValueError, "affiche"):
+            archive.plan(self.racine, sans_film=True)
+        self.retirer(archive.FILMS)
+        with self.assertRaisesRegex(ValueError, "affiche"):
+            archive.plan(self.racine, sans_film=True)
+        self.retirer(archive.CINEMA - archive.FILMS)
+        with self.assertRaisesRegex(ValueError, "aucun film"):
+            archive.plan(self.racine, sans_film=True)
+        self.actualiser_manifeste()
+        self.ajouter("films/flotte.mp4")
+        with self.assertRaisesRegex(ValueError, "diffèrent"):
+            archive.plan(self.racine, sans_film=True)
+        (self.racine / "films/flotte.mp4").unlink()
+        self.retirer({"glb/0.glb"})
+        self.actualiser_manifeste()
+        with self.assertRaisesRegex(ValueError, "100 modèles"):
+            archive.plan(self.racine, sans_film=True)
+
+    def test_absent_de_head_meme_si_present_sur_disque(self):
+        for nom in ("vitrine/collection.json", "planches/m-studio-fond-motrice.webp",
+                    "planches/atlantique-studio-fond-vue-73-tel.webp",
+                    "planches/reseau-studio-fond-vue-1-mini.webp",
+                    "planches/oceane-raccord.png", "planches/duplex-longueur.webp",
+                    "rames/tgv-m/index.html", "rames/catalogue.css",
+                    "films/flotte.jpg", "films/flotte-mobile.jpg",
+                    "films/flotte.mp4", "films/flotte-mobile.mp4"):
+            with self.subTest(nom=nom):
+                entree = self.arbre.pop(nom)
+                try:
+                    with self.assertRaisesRegex(ValueError, nom):
+                        archive.plan(self.racine)
+                finally:
+                    self.arbre[nom] = entree
+
+    def test_catalogue(self):
+        images = self.catalogue["reseau"]["images"]
+        for liste, motif in ((images[:42], "74 vues"), (images[:-1] + images[:1], "double"),
+                             (images[:-1] + [self.catalogue["m"]["images"][1]], "Référence")):
+            with self.subTest(motif=motif):
+                self.catalogue["reseau"]["images"] = liste
+                self.ajouter(archive.CATALOGUE, json.dumps(self.catalogue).encode())
+                with self.assertRaisesRegex(ValueError, motif):
+                    archive.plan(self.racine)
+        self.retirer(archive.CINEMA)
+        self.catalogue["reseau"]["images"] = images[:42]
+        self.ajouter(archive.CATALOGUE, json.dumps(self.catalogue).encode())
+        with self.assertRaisesRegex(ValueError, "74 vues"):
+            archive.plan(self.racine, sans_film=True)
+
+    def test_film_perime(self):
+        nom = "films/flotte-mobile.mp4"
+        self.ajouter(nom, b"xyz")
+        self.indexer(nom)
+        with self.assertRaisesRegex(ValueError, "Manifeste périmé pour " + nom):
+            archive.construire(self.racine, self.zip)
+        self.assertFalse(self.zip.exists())
+
+    def test_refus(self):
+        for nom in ("forge/notes.txt", "tests/.env", "forge/secret.json", "../f", "vitrine/../f.js",
+                    "rames/tgv-autre/index.html", "rames/.DS_Store", "rames/._index.html",
+                    "__MACOSX/README.md", "notes.md"):
+            with self.assertRaises(ValueError):
+                archive.autoriser(nom)
+        for nom, data, motif in (("README.md", b"/Users/" + b"test/doc", "local"),
+                                 ("README.md", b"xyz", "HEAD"),
+                                 (archive.FLOTTE, b"y" * 101, "Manifeste")):
+            p = self.racine / nom
+            avant = p.read_bytes()
+            p.write_bytes(data)
+            with self.assertRaisesRegex(ValueError, motif):
+                archive.construire(self.racine, self.zip)
+            self.assertFalse(self.zip.exists())
+            p.write_bytes(avant)
+        (self.racine / "README.md").unlink()
+        (self.racine / "README.md").symlink_to("index.html")
+        with self.assertRaisesRegex(ValueError, "lié"):
+            archive.construire(self.racine, self.zip)
+
+
+if __name__ == "__main__":
+    unittest.main()

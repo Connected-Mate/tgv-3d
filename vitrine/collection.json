@@ -1,0 +1,3331 @@
+{
+ "m": {
+  "id": "m",
+  "name": "TGV M",
+  "decks": 2,
+  "number": "1005",
+  "series": "Avelia Horizon",
+  "cars": 9,
+  "length": 201.896,
+  "power": 17.92,
+  "caisses": [
+   {
+    "n": 1,
+    "x": 17.92,
+    "center": 28.424,
+    "length": 21.008,
+    "porte": 34.898
+   },
+   {
+    "n": 2,
+    "x": 38.928,
+    "center": 47.788,
+    "length": 17.72,
+    "porte": 52.618
+   },
+   {
+    "n": 3,
+    "x": 56.647999999999996,
+    "center": 65.508,
+    "length": 17.72,
+    "porte": 60.678
+   },
+   {
+    "n": 4,
+    "x": 74.368,
+    "center": 83.228,
+    "length": 17.72,
+    "porte": 78.398
+   },
+   {
+    "n": 5,
+    "x": 92.088,
+    "center": 100.948,
+    "length": 17.72,
+    "porte": 96.118
+   },
+   {
+    "n": 6,
+    "x": 109.80799999999999,
+    "center": 118.66799999999999,
+    "length": 17.72,
+    "porte": 113.838
+   },
+   {
+    "n": 7,
+    "x": 127.52799999999999,
+    "center": 136.38799999999998,
+    "length": 17.72,
+    "porte": 131.558
+   },
+   {
+    "n": 8,
+    "x": 145.248,
+    "center": 154.108,
+    "length": 17.72,
+    "porte": 149.278
+   },
+   {
+    "n": 9,
+    "x": 162.968,
+    "center": 173.47199999999998,
+    "length": 21.008,
+    "porte": 166.998
+   }
+  ],
+  "images": [
+   {
+    "cle": "motrice",
+    "titre": "La motrice",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "m-studio-jour-motrice"
+   },
+   {
+    "cle": "motrice",
+    "titre": "La motrice",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "m-studio-soir-motrice"
+   },
+   {
+    "cle": "motrice",
+    "titre": "La motrice",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "m-studio-fond-motrice"
+   },
+   {
+    "cle": "face",
+    "titre": "De face",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "m-studio-jour-face"
+   },
+   {
+    "cle": "face",
+    "titre": "De face",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "m-studio-soir-face"
+   },
+   {
+    "cle": "face",
+    "titre": "De face",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "m-studio-fond-face"
+   },
+   {
+    "cle": "feux",
+    "titre": "Les projecteurs",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "m-studio-jour-feux"
+   },
+   {
+    "cle": "feux",
+    "titre": "Les projecteurs",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "m-studio-soir-feux"
+   },
+   {
+    "cle": "feux",
+    "titre": "Les projecteurs",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "m-studio-fond-feux"
+   },
+   {
+    "cle": "cabine",
+    "titre": "Le poste de conduite",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "m-studio-jour-cabine"
+   },
+   {
+    "cle": "cabine",
+    "titre": "Le poste de conduite",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "m-studio-soir-cabine"
+   },
+   {
+    "cle": "cabine",
+    "titre": "Le poste de conduite",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "m-studio-fond-cabine"
+   },
+   {
+    "cle": "livree",
+    "titre": "La livrée",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "m-studio-jour-livree"
+   },
+   {
+    "cle": "livree",
+    "titre": "La livrée",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "m-studio-soir-livree"
+   },
+   {
+    "cle": "livree",
+    "titre": "La livrée",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "m-studio-fond-livree"
+   },
+   {
+    "cle": "bogie",
+    "titre": "La suspension",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "m-studio-jour-bogie"
+   },
+   {
+    "cle": "bogie",
+    "titre": "La suspension",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "m-studio-soir-bogie"
+   },
+   {
+    "cle": "bogie",
+    "titre": "La suspension",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "m-studio-fond-bogie"
+   },
+   {
+    "cle": "captage",
+    "titre": "Le pantographe",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "m-studio-jour-captage"
+   },
+   {
+    "cle": "captage",
+    "titre": "Le pantographe",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "m-studio-soir-captage"
+   },
+   {
+    "cle": "captage",
+    "titre": "Le pantographe",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "m-studio-fond-captage"
+   },
+   {
+    "cle": "voitures",
+    "titre": "Les voitures",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "m-studio-jour-voitures"
+   },
+   {
+    "cle": "voitures",
+    "titre": "Les voitures",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "m-studio-soir-voitures"
+   },
+   {
+    "cle": "voitures",
+    "titre": "Les voitures",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "m-studio-fond-voitures"
+   },
+   {
+    "cle": "baies",
+    "titre": "Les vitrages",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "m-studio-jour-baies"
+   },
+   {
+    "cle": "baies",
+    "titre": "Les vitrages",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "m-studio-soir-baies"
+   },
+   {
+    "cle": "baies",
+    "titre": "Les vitrages",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "m-studio-fond-baies"
+   },
+   {
+    "cle": "porte",
+    "titre": "Le seuil de porte",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "m-studio-jour-porte"
+   },
+   {
+    "cle": "porte",
+    "titre": "Le seuil de porte",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "m-studio-soir-porte"
+   },
+   {
+    "cle": "porte",
+    "titre": "Le seuil de porte",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "m-studio-fond-porte"
+   },
+   {
+    "cle": "articulation",
+    "titre": "Entre deux voitures",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "m-studio-jour-articulation"
+   },
+   {
+    "cle": "articulation",
+    "titre": "Entre deux voitures",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "m-studio-soir-articulation"
+   },
+   {
+    "cle": "articulation",
+    "titre": "Entre deux voitures",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "m-studio-fond-articulation"
+   },
+   {
+    "cle": "parebrise",
+    "titre": "Le pare-brise",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "m-studio-jour-parebrise"
+   },
+   {
+    "cle": "parebrise",
+    "titre": "Le pare-brise",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "m-studio-soir-parebrise"
+   },
+   {
+    "cle": "parebrise",
+    "titre": "Le pare-brise",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "m-studio-fond-parebrise"
+   },
+   {
+    "cle": "toiture",
+    "titre": "La ligne de toiture",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "m-studio-jour-toiture"
+   },
+   {
+    "cle": "toiture",
+    "titre": "La ligne de toiture",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "m-studio-soir-toiture"
+   },
+   {
+    "cle": "toiture",
+    "titre": "La ligne de toiture",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "m-studio-fond-toiture"
+   },
+   {
+    "cle": "retour",
+    "titre": "La motrice arrière",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "m-studio-jour-retour"
+   },
+   {
+    "cle": "retour",
+    "titre": "La motrice arrière",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "m-studio-soir-retour"
+   },
+   {
+    "cle": "retour",
+    "titre": "La motrice arrière",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "m-studio-fond-retour"
+   },
+   {
+    "cle": "arriere",
+    "titre": "Les feux rouges",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "m-studio-jour-arriere"
+   },
+   {
+    "cle": "arriere",
+    "titre": "Les feux rouges",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "m-studio-soir-arriere"
+   },
+   {
+    "cle": "arriere",
+    "titre": "Les feux rouges",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "m-studio-fond-arriere"
+   },
+   {
+    "cle": "profil",
+    "titre": "La rame à quai",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "m-studio-jour-profil"
+   },
+   {
+    "cle": "profil",
+    "titre": "La rame à quai",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "m-studio-soir-profil"
+   },
+   {
+    "cle": "profil",
+    "titre": "La rame à quai",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "m-studio-fond-profil"
+   },
+   {
+    "cle": "bord-premiere",
+    "titre": "L’allée de première",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "m-studio-jour-bord-premiere"
+   },
+   {
+    "cle": "bord-premiere",
+    "titre": "L’allée de première",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "m-studio-soir-bord-premiere"
+   },
+   {
+    "cle": "bord-carre",
+    "titre": "Le carré de première",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "m-studio-jour-bord-carre"
+   },
+   {
+    "cle": "bord-carre",
+    "titre": "Le carré de première",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "m-studio-soir-bord-carre"
+   },
+   {
+    "cle": "bord-fenetre",
+    "titre": "Côté fenêtre",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "m-studio-jour-bord-fenetre"
+   },
+   {
+    "cle": "bord-fenetre",
+    "titre": "Côté fenêtre",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "m-studio-soir-bord-fenetre"
+   },
+   {
+    "cle": "bord-seconde",
+    "titre": "L’allée de seconde",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "m-studio-jour-bord-seconde"
+   },
+   {
+    "cle": "bord-seconde",
+    "titre": "L’allée de seconde",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "m-studio-soir-bord-seconde"
+   },
+   {
+    "cle": "bord-table",
+    "titre": "Le carré de seconde",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "m-studio-jour-bord-table"
+   },
+   {
+    "cle": "bord-table",
+    "titre": "Le carré de seconde",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "m-studio-soir-bord-table"
+   },
+   {
+    "cle": "bord-bagages",
+    "titre": "Les rangements",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "m-studio-jour-bord-bagages"
+   },
+   {
+    "cle": "bord-bagages",
+    "titre": "Les rangements",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "m-studio-soir-bord-bagages"
+   },
+   {
+    "cle": "bord-porte",
+    "titre": "Vers la plateforme",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "m-studio-jour-bord-porte"
+   },
+   {
+    "cle": "bord-porte",
+    "titre": "Vers la plateforme",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "m-studio-soir-bord-porte"
+   },
+   {
+    "cle": "bord-bar",
+    "titre": "Le Bistro panoramique",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "m-studio-jour-bord-bar"
+   },
+   {
+    "cle": "bord-bar",
+    "titre": "Le Bistro panoramique",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "m-studio-soir-bord-bar"
+   },
+   {
+    "cle": "bord-comptoir",
+    "titre": "Le libre-service",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "m-studio-jour-bord-comptoir"
+   },
+   {
+    "cle": "bord-comptoir",
+    "titre": "Le libre-service",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "m-studio-soir-bord-comptoir"
+   },
+   {
+    "cle": "bord-cafe",
+    "titre": "La pause café",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "m-studio-jour-bord-cafe"
+   },
+   {
+    "cle": "bord-cafe",
+    "titre": "La pause café",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "m-studio-soir-bord-cafe"
+   },
+   {
+    "cle": "bord-pause",
+    "titre": "La banquette du Bistro",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "m-studio-jour-bord-pause"
+   },
+   {
+    "cle": "bord-pause",
+    "titre": "La banquette du Bistro",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "m-studio-soir-bord-pause"
+   },
+   {
+    "cle": "bord-conduite",
+    "titre": "La vue du conducteur",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "m-studio-jour-bord-conduite"
+   },
+   {
+    "cle": "bord-conduite",
+    "titre": "La vue du conducteur",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "m-studio-soir-bord-conduite"
+   },
+   {
+    "cle": "bord-poste",
+    "titre": "Depuis le seuil",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "m-studio-jour-bord-poste"
+   },
+   {
+    "cle": "bord-poste",
+    "titre": "Depuis le seuil",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "m-studio-soir-bord-poste"
+   }
+  ]
+ },
+ "oceane": {
+  "id": "oceane",
+  "name": "Océane",
+  "decks": 2,
+  "number": "857",
+  "series": "Euroduplex 3UFC",
+  "cars": 8,
+  "length": 200.19,
+  "power": 22.15,
+  "caisses": [
+   {
+    "n": 1,
+    "x": 22.15,
+    "center": 33.0725,
+    "length": 21.845,
+    "porte": 40.18
+   },
+   {
+    "n": 2,
+    "x": 43.995,
+    "center": 53.345,
+    "length": 18.7,
+    "porte": 58.88
+   },
+   {
+    "n": 3,
+    "x": 62.69499999999999,
+    "center": 72.04499999999999,
+    "length": 18.7,
+    "porte": 77.58
+   },
+   {
+    "n": 4,
+    "x": 81.395,
+    "center": 90.74499999999999,
+    "length": 18.7
+   },
+   {
+    "n": 5,
+    "x": 100.095,
+    "center": 109.445,
+    "length": 18.7,
+    "porte": 103.91
+   },
+   {
+    "n": 6,
+    "x": 118.795,
+    "center": 128.145,
+    "length": 18.7,
+    "porte": 122.61
+   },
+   {
+    "n": 7,
+    "x": 137.495,
+    "center": 146.845,
+    "length": 18.7,
+    "porte": 141.31
+   },
+   {
+    "n": 8,
+    "x": 156.195,
+    "center": 167.1175,
+    "length": 21.845,
+    "porte": 160.01
+   }
+  ],
+  "images": [
+   {
+    "cle": "motrice",
+    "titre": "La motrice",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "oceane-studio-jour-motrice"
+   },
+   {
+    "cle": "motrice",
+    "titre": "La motrice",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "oceane-studio-soir-motrice"
+   },
+   {
+    "cle": "motrice",
+    "titre": "La motrice",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "oceane-studio-fond-motrice"
+   },
+   {
+    "cle": "face",
+    "titre": "De face",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "oceane-studio-jour-face"
+   },
+   {
+    "cle": "face",
+    "titre": "De face",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "oceane-studio-soir-face"
+   },
+   {
+    "cle": "face",
+    "titre": "De face",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "oceane-studio-fond-face"
+   },
+   {
+    "cle": "feux",
+    "titre": "Les projecteurs",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "oceane-studio-jour-feux"
+   },
+   {
+    "cle": "feux",
+    "titre": "Les projecteurs",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "oceane-studio-soir-feux"
+   },
+   {
+    "cle": "feux",
+    "titre": "Les projecteurs",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "oceane-studio-fond-feux"
+   },
+   {
+    "cle": "cabine",
+    "titre": "Le poste de conduite",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "oceane-studio-jour-cabine"
+   },
+   {
+    "cle": "cabine",
+    "titre": "Le poste de conduite",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "oceane-studio-soir-cabine"
+   },
+   {
+    "cle": "cabine",
+    "titre": "Le poste de conduite",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "oceane-studio-fond-cabine"
+   },
+   {
+    "cle": "livree",
+    "titre": "La livrée",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "oceane-studio-jour-livree"
+   },
+   {
+    "cle": "livree",
+    "titre": "La livrée",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "oceane-studio-soir-livree"
+   },
+   {
+    "cle": "livree",
+    "titre": "La livrée",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "oceane-studio-fond-livree"
+   },
+   {
+    "cle": "bogie",
+    "titre": "La suspension",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "oceane-studio-jour-bogie"
+   },
+   {
+    "cle": "bogie",
+    "titre": "La suspension",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "oceane-studio-soir-bogie"
+   },
+   {
+    "cle": "bogie",
+    "titre": "La suspension",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "oceane-studio-fond-bogie"
+   },
+   {
+    "cle": "captage",
+    "titre": "Le pantographe",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "oceane-studio-jour-captage"
+   },
+   {
+    "cle": "captage",
+    "titre": "Le pantographe",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "oceane-studio-soir-captage"
+   },
+   {
+    "cle": "captage",
+    "titre": "Le pantographe",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "oceane-studio-fond-captage"
+   },
+   {
+    "cle": "voitures",
+    "titre": "Les voitures",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "oceane-studio-jour-voitures"
+   },
+   {
+    "cle": "voitures",
+    "titre": "Les voitures",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "oceane-studio-soir-voitures"
+   },
+   {
+    "cle": "voitures",
+    "titre": "Les voitures",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "oceane-studio-fond-voitures"
+   },
+   {
+    "cle": "baies",
+    "titre": "Les vitrages",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "oceane-studio-jour-baies"
+   },
+   {
+    "cle": "baies",
+    "titre": "Les vitrages",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "oceane-studio-soir-baies"
+   },
+   {
+    "cle": "baies",
+    "titre": "Les vitrages",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "oceane-studio-fond-baies"
+   },
+   {
+    "cle": "porte",
+    "titre": "Le seuil de porte",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "oceane-studio-jour-porte"
+   },
+   {
+    "cle": "porte",
+    "titre": "Le seuil de porte",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "oceane-studio-soir-porte"
+   },
+   {
+    "cle": "porte",
+    "titre": "Le seuil de porte",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "oceane-studio-fond-porte"
+   },
+   {
+    "cle": "articulation",
+    "titre": "Entre deux voitures",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "oceane-studio-jour-articulation"
+   },
+   {
+    "cle": "articulation",
+    "titre": "Entre deux voitures",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "oceane-studio-soir-articulation"
+   },
+   {
+    "cle": "articulation",
+    "titre": "Entre deux voitures",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "oceane-studio-fond-articulation"
+   },
+   {
+    "cle": "parebrise",
+    "titre": "Le pare-brise",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "oceane-studio-jour-parebrise"
+   },
+   {
+    "cle": "parebrise",
+    "titre": "Le pare-brise",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "oceane-studio-soir-parebrise"
+   },
+   {
+    "cle": "parebrise",
+    "titre": "Le pare-brise",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "oceane-studio-fond-parebrise"
+   },
+   {
+    "cle": "toiture",
+    "titre": "La ligne de toiture",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "oceane-studio-jour-toiture"
+   },
+   {
+    "cle": "toiture",
+    "titre": "La ligne de toiture",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "oceane-studio-soir-toiture"
+   },
+   {
+    "cle": "toiture",
+    "titre": "La ligne de toiture",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "oceane-studio-fond-toiture"
+   },
+   {
+    "cle": "retour",
+    "titre": "La motrice arrière",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "oceane-studio-jour-retour"
+   },
+   {
+    "cle": "retour",
+    "titre": "La motrice arrière",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "oceane-studio-soir-retour"
+   },
+   {
+    "cle": "retour",
+    "titre": "La motrice arrière",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "oceane-studio-fond-retour"
+   },
+   {
+    "cle": "arriere",
+    "titre": "Les feux rouges",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "oceane-studio-jour-arriere"
+   },
+   {
+    "cle": "arriere",
+    "titre": "Les feux rouges",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "oceane-studio-soir-arriere"
+   },
+   {
+    "cle": "arriere",
+    "titre": "Les feux rouges",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "oceane-studio-fond-arriere"
+   },
+   {
+    "cle": "profil",
+    "titre": "La rame à quai",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "oceane-studio-jour-profil"
+   },
+   {
+    "cle": "profil",
+    "titre": "La rame à quai",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "oceane-studio-soir-profil"
+   },
+   {
+    "cle": "profil",
+    "titre": "La rame à quai",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "oceane-studio-fond-profil"
+   },
+   {
+    "cle": "bord-premiere",
+    "titre": "L’allée de première",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "oceane-studio-jour-bord-premiere"
+   },
+   {
+    "cle": "bord-premiere",
+    "titre": "L’allée de première",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "oceane-studio-soir-bord-premiere"
+   },
+   {
+    "cle": "bord-carre",
+    "titre": "Le carré de première",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "oceane-studio-jour-bord-carre"
+   },
+   {
+    "cle": "bord-carre",
+    "titre": "Le carré de première",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "oceane-studio-soir-bord-carre"
+   },
+   {
+    "cle": "bord-fenetre",
+    "titre": "Côté fenêtre",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "oceane-studio-jour-bord-fenetre"
+   },
+   {
+    "cle": "bord-fenetre",
+    "titre": "Côté fenêtre",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "oceane-studio-soir-bord-fenetre"
+   },
+   {
+    "cle": "bord-seconde",
+    "titre": "L’allée de seconde",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "oceane-studio-jour-bord-seconde"
+   },
+   {
+    "cle": "bord-seconde",
+    "titre": "L’allée de seconde",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "oceane-studio-soir-bord-seconde"
+   },
+   {
+    "cle": "bord-table",
+    "titre": "Le carré de seconde",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "oceane-studio-jour-bord-table"
+   },
+   {
+    "cle": "bord-table",
+    "titre": "Le carré de seconde",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "oceane-studio-soir-bord-table"
+   },
+   {
+    "cle": "bord-bagages",
+    "titre": "Les rangements",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "oceane-studio-jour-bord-bagages"
+   },
+   {
+    "cle": "bord-bagages",
+    "titre": "Les rangements",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "oceane-studio-soir-bord-bagages"
+   },
+   {
+    "cle": "bord-porte",
+    "titre": "Vers la plateforme",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "oceane-studio-jour-bord-porte"
+   },
+   {
+    "cle": "bord-porte",
+    "titre": "Vers la plateforme",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "oceane-studio-soir-bord-porte"
+   },
+   {
+    "cle": "bord-bar",
+    "titre": "La voiture-bar",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "oceane-studio-jour-bord-bar"
+   },
+   {
+    "cle": "bord-bar",
+    "titre": "La voiture-bar",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "oceane-studio-soir-bord-bar"
+   },
+   {
+    "cle": "bord-comptoir",
+    "titre": "Le comptoir",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "oceane-studio-jour-bord-comptoir"
+   },
+   {
+    "cle": "bord-comptoir",
+    "titre": "Le comptoir",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "oceane-studio-soir-bord-comptoir"
+   },
+   {
+    "cle": "bord-cafe",
+    "titre": "La pause café",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "oceane-studio-jour-bord-cafe"
+   },
+   {
+    "cle": "bord-cafe",
+    "titre": "La pause café",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "oceane-studio-soir-bord-cafe"
+   },
+   {
+    "cle": "bord-pause",
+    "titre": "Une table à deux",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "oceane-studio-jour-bord-pause"
+   },
+   {
+    "cle": "bord-pause",
+    "titre": "Une table à deux",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "oceane-studio-soir-bord-pause"
+   },
+   {
+    "cle": "bord-conduite",
+    "titre": "La vue du conducteur",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "oceane-studio-jour-bord-conduite"
+   },
+   {
+    "cle": "bord-conduite",
+    "titre": "La vue du conducteur",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "oceane-studio-soir-bord-conduite"
+   },
+   {
+    "cle": "bord-poste",
+    "titre": "Dans la cabine",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "oceane-studio-jour-bord-poste"
+   },
+   {
+    "cle": "bord-poste",
+    "titre": "Dans la cabine",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "oceane-studio-soir-bord-poste"
+   }
+  ]
+ },
+ "duplex": {
+  "id": "duplex",
+  "name": "Duplex",
+  "decks": 2,
+  "number": "215",
+  "series": "Duplex série 200",
+  "cars": 8,
+  "length": 200.19,
+  "power": 22.15,
+  "caisses": [
+   {
+    "n": 1,
+    "x": 22.15,
+    "center": 33.0725,
+    "length": 21.845,
+    "porte": 40.18
+   },
+   {
+    "n": 2,
+    "x": 43.995,
+    "center": 53.345,
+    "length": 18.7,
+    "porte": 58.88
+   },
+   {
+    "n": 3,
+    "x": 62.69499999999999,
+    "center": 72.04499999999999,
+    "length": 18.7,
+    "porte": 77.58
+   },
+   {
+    "n": 4,
+    "x": 81.395,
+    "center": 90.74499999999999,
+    "length": 18.7
+   },
+   {
+    "n": 5,
+    "x": 100.095,
+    "center": 109.445,
+    "length": 18.7,
+    "porte": 103.91
+   },
+   {
+    "n": 6,
+    "x": 118.795,
+    "center": 128.145,
+    "length": 18.7,
+    "porte": 122.61
+   },
+   {
+    "n": 7,
+    "x": 137.495,
+    "center": 146.845,
+    "length": 18.7,
+    "porte": 141.31
+   },
+   {
+    "n": 8,
+    "x": 156.195,
+    "center": 167.1175,
+    "length": 21.845,
+    "porte": 160.01
+   }
+  ],
+  "images": [
+   {
+    "cle": "motrice",
+    "titre": "La motrice",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "duplex-studio-jour-motrice"
+   },
+   {
+    "cle": "motrice",
+    "titre": "La motrice",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "duplex-studio-soir-motrice"
+   },
+   {
+    "cle": "motrice",
+    "titre": "La motrice",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "duplex-studio-fond-motrice"
+   },
+   {
+    "cle": "face",
+    "titre": "De face",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "duplex-studio-jour-face"
+   },
+   {
+    "cle": "face",
+    "titre": "De face",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "duplex-studio-soir-face"
+   },
+   {
+    "cle": "face",
+    "titre": "De face",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "duplex-studio-fond-face"
+   },
+   {
+    "cle": "feux",
+    "titre": "Les projecteurs",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "duplex-studio-jour-feux"
+   },
+   {
+    "cle": "feux",
+    "titre": "Les projecteurs",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "duplex-studio-soir-feux"
+   },
+   {
+    "cle": "feux",
+    "titre": "Les projecteurs",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "duplex-studio-fond-feux"
+   },
+   {
+    "cle": "cabine",
+    "titre": "Le poste de conduite",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "duplex-studio-jour-cabine"
+   },
+   {
+    "cle": "cabine",
+    "titre": "Le poste de conduite",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "duplex-studio-soir-cabine"
+   },
+   {
+    "cle": "cabine",
+    "titre": "Le poste de conduite",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "duplex-studio-fond-cabine"
+   },
+   {
+    "cle": "livree",
+    "titre": "La livrée",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "duplex-studio-jour-livree"
+   },
+   {
+    "cle": "livree",
+    "titre": "La livrée",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "duplex-studio-soir-livree"
+   },
+   {
+    "cle": "livree",
+    "titre": "La livrée",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "duplex-studio-fond-livree"
+   },
+   {
+    "cle": "bogie",
+    "titre": "La suspension",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "duplex-studio-jour-bogie"
+   },
+   {
+    "cle": "bogie",
+    "titre": "La suspension",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "duplex-studio-soir-bogie"
+   },
+   {
+    "cle": "bogie",
+    "titre": "La suspension",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "duplex-studio-fond-bogie"
+   },
+   {
+    "cle": "captage",
+    "titre": "Le pantographe",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "duplex-studio-jour-captage"
+   },
+   {
+    "cle": "captage",
+    "titre": "Le pantographe",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "duplex-studio-soir-captage"
+   },
+   {
+    "cle": "captage",
+    "titre": "Le pantographe",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "duplex-studio-fond-captage"
+   },
+   {
+    "cle": "voitures",
+    "titre": "Les voitures",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "duplex-studio-jour-voitures"
+   },
+   {
+    "cle": "voitures",
+    "titre": "Les voitures",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "duplex-studio-soir-voitures"
+   },
+   {
+    "cle": "voitures",
+    "titre": "Les voitures",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "duplex-studio-fond-voitures"
+   },
+   {
+    "cle": "baies",
+    "titre": "Les vitrages",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "duplex-studio-jour-baies"
+   },
+   {
+    "cle": "baies",
+    "titre": "Les vitrages",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "duplex-studio-soir-baies"
+   },
+   {
+    "cle": "baies",
+    "titre": "Les vitrages",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "duplex-studio-fond-baies"
+   },
+   {
+    "cle": "porte",
+    "titre": "Le seuil de porte",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "duplex-studio-jour-porte"
+   },
+   {
+    "cle": "porte",
+    "titre": "Le seuil de porte",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "duplex-studio-soir-porte"
+   },
+   {
+    "cle": "porte",
+    "titre": "Le seuil de porte",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "duplex-studio-fond-porte"
+   },
+   {
+    "cle": "articulation",
+    "titre": "Entre deux voitures",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "duplex-studio-jour-articulation"
+   },
+   {
+    "cle": "articulation",
+    "titre": "Entre deux voitures",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "duplex-studio-soir-articulation"
+   },
+   {
+    "cle": "articulation",
+    "titre": "Entre deux voitures",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "duplex-studio-fond-articulation"
+   },
+   {
+    "cle": "parebrise",
+    "titre": "Le pare-brise",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "duplex-studio-jour-parebrise"
+   },
+   {
+    "cle": "parebrise",
+    "titre": "Le pare-brise",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "duplex-studio-soir-parebrise"
+   },
+   {
+    "cle": "parebrise",
+    "titre": "Le pare-brise",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "duplex-studio-fond-parebrise"
+   },
+   {
+    "cle": "toiture",
+    "titre": "La ligne de toiture",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "duplex-studio-jour-toiture"
+   },
+   {
+    "cle": "toiture",
+    "titre": "La ligne de toiture",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "duplex-studio-soir-toiture"
+   },
+   {
+    "cle": "toiture",
+    "titre": "La ligne de toiture",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "duplex-studio-fond-toiture"
+   },
+   {
+    "cle": "retour",
+    "titre": "La motrice arrière",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "duplex-studio-jour-retour"
+   },
+   {
+    "cle": "retour",
+    "titre": "La motrice arrière",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "duplex-studio-soir-retour"
+   },
+   {
+    "cle": "retour",
+    "titre": "La motrice arrière",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "duplex-studio-fond-retour"
+   },
+   {
+    "cle": "arriere",
+    "titre": "Les feux rouges",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "duplex-studio-jour-arriere"
+   },
+   {
+    "cle": "arriere",
+    "titre": "Les feux rouges",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "duplex-studio-soir-arriere"
+   },
+   {
+    "cle": "arriere",
+    "titre": "Les feux rouges",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "duplex-studio-fond-arriere"
+   },
+   {
+    "cle": "profil",
+    "titre": "La rame à quai",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "duplex-studio-jour-profil"
+   },
+   {
+    "cle": "profil",
+    "titre": "La rame à quai",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "duplex-studio-soir-profil"
+   },
+   {
+    "cle": "profil",
+    "titre": "La rame à quai",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "duplex-studio-fond-profil"
+   },
+   {
+    "cle": "bord-premiere",
+    "titre": "L’allée de première",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "duplex-studio-jour-bord-premiere"
+   },
+   {
+    "cle": "bord-premiere",
+    "titre": "L’allée de première",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "duplex-studio-soir-bord-premiere"
+   },
+   {
+    "cle": "bord-carre",
+    "titre": "Le carré de première",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "duplex-studio-jour-bord-carre"
+   },
+   {
+    "cle": "bord-carre",
+    "titre": "Le carré de première",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "duplex-studio-soir-bord-carre"
+   },
+   {
+    "cle": "bord-fenetre",
+    "titre": "Côté fenêtre",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "duplex-studio-jour-bord-fenetre"
+   },
+   {
+    "cle": "bord-fenetre",
+    "titre": "Côté fenêtre",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "duplex-studio-soir-bord-fenetre"
+   },
+   {
+    "cle": "bord-seconde",
+    "titre": "L’allée de seconde",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "duplex-studio-jour-bord-seconde"
+   },
+   {
+    "cle": "bord-seconde",
+    "titre": "L’allée de seconde",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "duplex-studio-soir-bord-seconde"
+   },
+   {
+    "cle": "bord-table",
+    "titre": "Le carré de seconde",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "duplex-studio-jour-bord-table"
+   },
+   {
+    "cle": "bord-table",
+    "titre": "Le carré de seconde",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "duplex-studio-soir-bord-table"
+   },
+   {
+    "cle": "bord-bagages",
+    "titre": "Les rangements",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "duplex-studio-jour-bord-bagages"
+   },
+   {
+    "cle": "bord-bagages",
+    "titre": "Les rangements",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "duplex-studio-soir-bord-bagages"
+   },
+   {
+    "cle": "bord-porte",
+    "titre": "Vers la plateforme",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "duplex-studio-jour-bord-porte"
+   },
+   {
+    "cle": "bord-porte",
+    "titre": "Vers la plateforme",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "duplex-studio-soir-bord-porte"
+   },
+   {
+    "cle": "bord-bar",
+    "titre": "La voiture-bar",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "duplex-studio-jour-bord-bar"
+   },
+   {
+    "cle": "bord-bar",
+    "titre": "La voiture-bar",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "duplex-studio-soir-bord-bar"
+   },
+   {
+    "cle": "bord-comptoir",
+    "titre": "Le comptoir",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "duplex-studio-jour-bord-comptoir"
+   },
+   {
+    "cle": "bord-comptoir",
+    "titre": "Le comptoir",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "duplex-studio-soir-bord-comptoir"
+   },
+   {
+    "cle": "bord-cafe",
+    "titre": "La pause café",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "duplex-studio-jour-bord-cafe"
+   },
+   {
+    "cle": "bord-cafe",
+    "titre": "La pause café",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "duplex-studio-soir-bord-cafe"
+   },
+   {
+    "cle": "bord-pause",
+    "titre": "Le mange-debout",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "duplex-studio-jour-bord-pause"
+   },
+   {
+    "cle": "bord-pause",
+    "titre": "Le mange-debout",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "duplex-studio-soir-bord-pause"
+   },
+   {
+    "cle": "bord-conduite",
+    "titre": "La vue du conducteur",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "duplex-studio-jour-bord-conduite"
+   },
+   {
+    "cle": "bord-conduite",
+    "titre": "La vue du conducteur",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "duplex-studio-soir-bord-conduite"
+   },
+   {
+    "cle": "bord-poste",
+    "titre": "Dans la cabine",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "duplex-studio-jour-bord-poste"
+   },
+   {
+    "cle": "bord-poste",
+    "titre": "Dans la cabine",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "duplex-studio-soir-bord-poste"
+   }
+  ]
+ },
+ "reseau": {
+  "id": "reseau",
+  "name": "Réseau",
+  "decks": 1,
+  "number": "543",
+  "series": "Réseau bicourant",
+  "cars": 8,
+  "length": 200.19,
+  "power": 22.15,
+  "caisses": [
+   {
+    "n": 1,
+    "x": 22.15,
+    "center": 33.0725,
+    "length": 21.845,
+    "porte": 28.1
+   },
+   {
+    "n": 2,
+    "x": 43.995,
+    "center": 53.345,
+    "length": 18.7,
+    "porte": 46.925
+   },
+   {
+    "n": 3,
+    "x": 62.69499999999999,
+    "center": 72.04499999999999,
+    "length": 18.7,
+    "porte": 65.625
+   },
+   {
+    "n": 4,
+    "x": 81.395,
+    "center": 90.74499999999999,
+    "length": 18.7,
+    "porte": 84.325
+   },
+   {
+    "n": 5,
+    "x": 100.095,
+    "center": 109.445,
+    "length": 18.7,
+    "porte": 115.865
+   },
+   {
+    "n": 6,
+    "x": 118.795,
+    "center": 128.145,
+    "length": 18.7,
+    "porte": 134.565
+   },
+   {
+    "n": 7,
+    "x": 137.495,
+    "center": 146.845,
+    "length": 18.7,
+    "porte": 153.265
+   },
+   {
+    "n": 8,
+    "x": 156.195,
+    "center": 167.1175,
+    "length": 21.845,
+    "porte": 172.09
+   }
+  ],
+  "images": [
+   {
+    "cle": "motrice",
+    "titre": "La motrice",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "reseau-studio-jour-motrice"
+   },
+   {
+    "cle": "motrice",
+    "titre": "La motrice",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "reseau-studio-soir-motrice"
+   },
+   {
+    "cle": "motrice",
+    "titre": "La motrice",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "reseau-studio-fond-motrice"
+   },
+   {
+    "cle": "face",
+    "titre": "De face",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "reseau-studio-jour-face"
+   },
+   {
+    "cle": "face",
+    "titre": "De face",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "reseau-studio-soir-face"
+   },
+   {
+    "cle": "face",
+    "titre": "De face",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "reseau-studio-fond-face"
+   },
+   {
+    "cle": "feux",
+    "titre": "Les projecteurs",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "reseau-studio-jour-feux"
+   },
+   {
+    "cle": "feux",
+    "titre": "Les projecteurs",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "reseau-studio-soir-feux"
+   },
+   {
+    "cle": "feux",
+    "titre": "Les projecteurs",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "reseau-studio-fond-feux"
+   },
+   {
+    "cle": "cabine",
+    "titre": "Le poste de conduite",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "reseau-studio-jour-cabine"
+   },
+   {
+    "cle": "cabine",
+    "titre": "Le poste de conduite",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "reseau-studio-soir-cabine"
+   },
+   {
+    "cle": "cabine",
+    "titre": "Le poste de conduite",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "reseau-studio-fond-cabine"
+   },
+   {
+    "cle": "livree",
+    "titre": "La livrée",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "reseau-studio-jour-livree"
+   },
+   {
+    "cle": "livree",
+    "titre": "La livrée",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "reseau-studio-soir-livree"
+   },
+   {
+    "cle": "livree",
+    "titre": "La livrée",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "reseau-studio-fond-livree"
+   },
+   {
+    "cle": "bogie",
+    "titre": "La suspension",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "reseau-studio-jour-bogie"
+   },
+   {
+    "cle": "bogie",
+    "titre": "La suspension",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "reseau-studio-soir-bogie"
+   },
+   {
+    "cle": "bogie",
+    "titre": "La suspension",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "reseau-studio-fond-bogie"
+   },
+   {
+    "cle": "captage",
+    "titre": "Le pantographe",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "reseau-studio-jour-captage"
+   },
+   {
+    "cle": "captage",
+    "titre": "Le pantographe",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "reseau-studio-soir-captage"
+   },
+   {
+    "cle": "captage",
+    "titre": "Le pantographe",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "reseau-studio-fond-captage"
+   },
+   {
+    "cle": "voitures",
+    "titre": "Les voitures",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "reseau-studio-jour-voitures"
+   },
+   {
+    "cle": "voitures",
+    "titre": "Les voitures",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "reseau-studio-soir-voitures"
+   },
+   {
+    "cle": "voitures",
+    "titre": "Les voitures",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "reseau-studio-fond-voitures"
+   },
+   {
+    "cle": "baies",
+    "titre": "Les vitrages",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "reseau-studio-jour-baies"
+   },
+   {
+    "cle": "baies",
+    "titre": "Les vitrages",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "reseau-studio-soir-baies"
+   },
+   {
+    "cle": "baies",
+    "titre": "Les vitrages",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "reseau-studio-fond-baies"
+   },
+   {
+    "cle": "porte",
+    "titre": "Le seuil de porte",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "reseau-studio-jour-porte"
+   },
+   {
+    "cle": "porte",
+    "titre": "Le seuil de porte",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "reseau-studio-soir-porte"
+   },
+   {
+    "cle": "porte",
+    "titre": "Le seuil de porte",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "reseau-studio-fond-porte"
+   },
+   {
+    "cle": "articulation",
+    "titre": "Entre deux voitures",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "reseau-studio-jour-articulation"
+   },
+   {
+    "cle": "articulation",
+    "titre": "Entre deux voitures",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "reseau-studio-soir-articulation"
+   },
+   {
+    "cle": "articulation",
+    "titre": "Entre deux voitures",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "reseau-studio-fond-articulation"
+   },
+   {
+    "cle": "parebrise",
+    "titre": "Le pare-brise",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "reseau-studio-jour-parebrise"
+   },
+   {
+    "cle": "parebrise",
+    "titre": "Le pare-brise",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "reseau-studio-soir-parebrise"
+   },
+   {
+    "cle": "parebrise",
+    "titre": "Le pare-brise",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "reseau-studio-fond-parebrise"
+   },
+   {
+    "cle": "toiture",
+    "titre": "La ligne de toiture",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "reseau-studio-jour-toiture"
+   },
+   {
+    "cle": "toiture",
+    "titre": "La ligne de toiture",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "reseau-studio-soir-toiture"
+   },
+   {
+    "cle": "toiture",
+    "titre": "La ligne de toiture",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "reseau-studio-fond-toiture"
+   },
+   {
+    "cle": "retour",
+    "titre": "La motrice arrière",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "reseau-studio-jour-retour"
+   },
+   {
+    "cle": "retour",
+    "titre": "La motrice arrière",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "reseau-studio-soir-retour"
+   },
+   {
+    "cle": "retour",
+    "titre": "La motrice arrière",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "reseau-studio-fond-retour"
+   },
+   {
+    "cle": "arriere",
+    "titre": "Les feux rouges",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "reseau-studio-jour-arriere"
+   },
+   {
+    "cle": "arriere",
+    "titre": "Les feux rouges",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "reseau-studio-soir-arriere"
+   },
+   {
+    "cle": "arriere",
+    "titre": "Les feux rouges",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "reseau-studio-fond-arriere"
+   },
+   {
+    "cle": "profil",
+    "titre": "La rame à quai",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "reseau-studio-jour-profil"
+   },
+   {
+    "cle": "profil",
+    "titre": "La rame à quai",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "reseau-studio-soir-profil"
+   },
+   {
+    "cle": "profil",
+    "titre": "La rame à quai",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "reseau-studio-fond-profil"
+   },
+   {
+    "cle": "bord-premiere",
+    "titre": "L’allée de première",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "reseau-studio-jour-bord-premiere"
+   },
+   {
+    "cle": "bord-premiere",
+    "titre": "L’allée de première",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "reseau-studio-soir-bord-premiere"
+   },
+   {
+    "cle": "bord-carre",
+    "titre": "Le carré de première",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "reseau-studio-jour-bord-carre"
+   },
+   {
+    "cle": "bord-carre",
+    "titre": "Le carré de première",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "reseau-studio-soir-bord-carre"
+   },
+   {
+    "cle": "bord-fenetre",
+    "titre": "Côté fenêtre",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "reseau-studio-jour-bord-fenetre"
+   },
+   {
+    "cle": "bord-fenetre",
+    "titre": "Côté fenêtre",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "reseau-studio-soir-bord-fenetre"
+   },
+   {
+    "cle": "bord-seconde",
+    "titre": "L’allée de seconde",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "reseau-studio-jour-bord-seconde"
+   },
+   {
+    "cle": "bord-seconde",
+    "titre": "L’allée de seconde",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "reseau-studio-soir-bord-seconde"
+   },
+   {
+    "cle": "bord-table",
+    "titre": "Le carré de seconde",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "reseau-studio-jour-bord-table"
+   },
+   {
+    "cle": "bord-table",
+    "titre": "Le carré de seconde",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "reseau-studio-soir-bord-table"
+   },
+   {
+    "cle": "bord-bagages",
+    "titre": "Les rangements",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "reseau-studio-jour-bord-bagages"
+   },
+   {
+    "cle": "bord-bagages",
+    "titre": "Les rangements",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "reseau-studio-soir-bord-bagages"
+   },
+   {
+    "cle": "bord-porte",
+    "titre": "Vers la plateforme",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "reseau-studio-jour-bord-porte"
+   },
+   {
+    "cle": "bord-porte",
+    "titre": "Vers la plateforme",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "reseau-studio-soir-bord-porte"
+   },
+   {
+    "cle": "bord-bar",
+    "titre": "La voiture-bar",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "reseau-studio-jour-bord-bar"
+   },
+   {
+    "cle": "bord-bar",
+    "titre": "La voiture-bar",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "reseau-studio-soir-bord-bar"
+   },
+   {
+    "cle": "bord-comptoir",
+    "titre": "Le comptoir",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "reseau-studio-jour-bord-comptoir"
+   },
+   {
+    "cle": "bord-comptoir",
+    "titre": "Le comptoir",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "reseau-studio-soir-bord-comptoir"
+   },
+   {
+    "cle": "bord-cafe",
+    "titre": "La pause café",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "reseau-studio-jour-bord-cafe"
+   },
+   {
+    "cle": "bord-cafe",
+    "titre": "La pause café",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "reseau-studio-soir-bord-cafe"
+   },
+   {
+    "cle": "bord-pause",
+    "titre": "Le mange-debout",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "reseau-studio-jour-bord-pause"
+   },
+   {
+    "cle": "bord-pause",
+    "titre": "Le mange-debout",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "reseau-studio-soir-bord-pause"
+   },
+   {
+    "cle": "bord-conduite",
+    "titre": "La vue du conducteur",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "reseau-studio-jour-bord-conduite"
+   },
+   {
+    "cle": "bord-conduite",
+    "titre": "La vue du conducteur",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "reseau-studio-soir-bord-conduite"
+   },
+   {
+    "cle": "bord-poste",
+    "titre": "Dans la cabine",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "reseau-studio-jour-bord-poste"
+   },
+   {
+    "cle": "bord-poste",
+    "titre": "Dans la cabine",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "reseau-studio-soir-bord-poste"
+   }
+  ]
+ },
+ "atlantique": {
+  "id": "atlantique",
+  "name": "Atlantique",
+  "decks": 1,
+  "number": "361",
+  "series": "TGV Atlantique",
+  "cars": 10,
+  "length": 237.59,
+  "power": 22.15,
+  "caisses": [
+   {
+    "n": 1,
+    "x": 22.15,
+    "center": 33.0725,
+    "length": 21.845,
+    "porte": 28.18
+   },
+   {
+    "n": 2,
+    "x": 43.995,
+    "center": 53.345,
+    "length": 18.7,
+    "porte": 46.925
+   },
+   {
+    "n": 3,
+    "x": 62.69499999999999,
+    "center": 72.04499999999999,
+    "length": 18.7,
+    "porte": 65.625
+   },
+   {
+    "n": 4,
+    "x": 81.395,
+    "center": 90.74499999999999,
+    "length": 18.7,
+    "porte": 84.325
+   },
+   {
+    "n": 5,
+    "x": 100.095,
+    "center": 109.445,
+    "length": 18.7,
+    "porte": 115.865
+   },
+   {
+    "n": 6,
+    "x": 118.795,
+    "center": 128.145,
+    "length": 18.7,
+    "porte": 134.565
+   },
+   {
+    "n": 7,
+    "x": 137.495,
+    "center": 146.845,
+    "length": 18.7,
+    "porte": 153.265
+   },
+   {
+    "n": 8,
+    "x": 156.195,
+    "center": 165.545,
+    "length": 18.7,
+    "porte": 171.965
+   },
+   {
+    "n": 9,
+    "x": 174.89499999999998,
+    "center": 184.24499999999998,
+    "length": 18.7,
+    "porte": 190.665
+   },
+   {
+    "n": 10,
+    "x": 193.59499999999997,
+    "center": 204.51749999999998,
+    "length": 21.845,
+    "porte": 209.41
+   }
+  ],
+  "images": [
+   {
+    "cle": "motrice",
+    "titre": "La motrice",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "atlantique-studio-jour-motrice"
+   },
+   {
+    "cle": "motrice",
+    "titre": "La motrice",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "atlantique-studio-soir-motrice"
+   },
+   {
+    "cle": "motrice",
+    "titre": "La motrice",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "atlantique-studio-fond-motrice"
+   },
+   {
+    "cle": "face",
+    "titre": "De face",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "atlantique-studio-jour-face"
+   },
+   {
+    "cle": "face",
+    "titre": "De face",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "atlantique-studio-soir-face"
+   },
+   {
+    "cle": "face",
+    "titre": "De face",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "atlantique-studio-fond-face"
+   },
+   {
+    "cle": "feux",
+    "titre": "Les projecteurs",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "atlantique-studio-jour-feux"
+   },
+   {
+    "cle": "feux",
+    "titre": "Les projecteurs",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "atlantique-studio-soir-feux"
+   },
+   {
+    "cle": "feux",
+    "titre": "Les projecteurs",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "atlantique-studio-fond-feux"
+   },
+   {
+    "cle": "cabine",
+    "titre": "Le poste de conduite",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "atlantique-studio-jour-cabine"
+   },
+   {
+    "cle": "cabine",
+    "titre": "Le poste de conduite",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "atlantique-studio-soir-cabine"
+   },
+   {
+    "cle": "cabine",
+    "titre": "Le poste de conduite",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "atlantique-studio-fond-cabine"
+   },
+   {
+    "cle": "livree",
+    "titre": "La livrée",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "atlantique-studio-jour-livree"
+   },
+   {
+    "cle": "livree",
+    "titre": "La livrée",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "atlantique-studio-soir-livree"
+   },
+   {
+    "cle": "livree",
+    "titre": "La livrée",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "atlantique-studio-fond-livree"
+   },
+   {
+    "cle": "bogie",
+    "titre": "La suspension",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "atlantique-studio-jour-bogie"
+   },
+   {
+    "cle": "bogie",
+    "titre": "La suspension",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "atlantique-studio-soir-bogie"
+   },
+   {
+    "cle": "bogie",
+    "titre": "La suspension",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "atlantique-studio-fond-bogie"
+   },
+   {
+    "cle": "captage",
+    "titre": "Le pantographe",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "atlantique-studio-jour-captage"
+   },
+   {
+    "cle": "captage",
+    "titre": "Le pantographe",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "atlantique-studio-soir-captage"
+   },
+   {
+    "cle": "captage",
+    "titre": "Le pantographe",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "atlantique-studio-fond-captage"
+   },
+   {
+    "cle": "voitures",
+    "titre": "Les voitures",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "atlantique-studio-jour-voitures"
+   },
+   {
+    "cle": "voitures",
+    "titre": "Les voitures",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "atlantique-studio-soir-voitures"
+   },
+   {
+    "cle": "voitures",
+    "titre": "Les voitures",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "atlantique-studio-fond-voitures"
+   },
+   {
+    "cle": "baies",
+    "titre": "Les vitrages",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "atlantique-studio-jour-baies"
+   },
+   {
+    "cle": "baies",
+    "titre": "Les vitrages",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "atlantique-studio-soir-baies"
+   },
+   {
+    "cle": "baies",
+    "titre": "Les vitrages",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "atlantique-studio-fond-baies"
+   },
+   {
+    "cle": "porte",
+    "titre": "Le seuil de porte",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "atlantique-studio-jour-porte"
+   },
+   {
+    "cle": "porte",
+    "titre": "Le seuil de porte",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "atlantique-studio-soir-porte"
+   },
+   {
+    "cle": "porte",
+    "titre": "Le seuil de porte",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "atlantique-studio-fond-porte"
+   },
+   {
+    "cle": "articulation",
+    "titre": "Entre deux voitures",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "atlantique-studio-jour-articulation"
+   },
+   {
+    "cle": "articulation",
+    "titre": "Entre deux voitures",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "atlantique-studio-soir-articulation"
+   },
+   {
+    "cle": "articulation",
+    "titre": "Entre deux voitures",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "atlantique-studio-fond-articulation"
+   },
+   {
+    "cle": "parebrise",
+    "titre": "Le pare-brise",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "atlantique-studio-jour-parebrise"
+   },
+   {
+    "cle": "parebrise",
+    "titre": "Le pare-brise",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "atlantique-studio-soir-parebrise"
+   },
+   {
+    "cle": "parebrise",
+    "titre": "Le pare-brise",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "atlantique-studio-fond-parebrise"
+   },
+   {
+    "cle": "toiture",
+    "titre": "La ligne de toiture",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "atlantique-studio-jour-toiture"
+   },
+   {
+    "cle": "toiture",
+    "titre": "La ligne de toiture",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "atlantique-studio-soir-toiture"
+   },
+   {
+    "cle": "toiture",
+    "titre": "La ligne de toiture",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "atlantique-studio-fond-toiture"
+   },
+   {
+    "cle": "retour",
+    "titre": "La motrice arrière",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "atlantique-studio-jour-retour"
+   },
+   {
+    "cle": "retour",
+    "titre": "La motrice arrière",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "atlantique-studio-soir-retour"
+   },
+   {
+    "cle": "retour",
+    "titre": "La motrice arrière",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "atlantique-studio-fond-retour"
+   },
+   {
+    "cle": "arriere",
+    "titre": "Les feux rouges",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "atlantique-studio-jour-arriere"
+   },
+   {
+    "cle": "arriere",
+    "titre": "Les feux rouges",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "atlantique-studio-soir-arriere"
+   },
+   {
+    "cle": "arriere",
+    "titre": "Les feux rouges",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "atlantique-studio-fond-arriere"
+   },
+   {
+    "cle": "profil",
+    "titre": "La rame à quai",
+    "region": "extérieur",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "atlantique-studio-jour-profil"
+   },
+   {
+    "cle": "profil",
+    "titre": "La rame à quai",
+    "region": "extérieur",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "atlantique-studio-soir-profil"
+   },
+   {
+    "cle": "profil",
+    "titre": "La rame à quai",
+    "region": "extérieur",
+    "amb": "fond",
+    "lib": "Atelier",
+    "file": "atlantique-studio-fond-profil"
+   },
+   {
+    "cle": "bord-premiere",
+    "titre": "L’allée de première",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "atlantique-studio-jour-bord-premiere"
+   },
+   {
+    "cle": "bord-premiere",
+    "titre": "L’allée de première",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "atlantique-studio-soir-bord-premiere"
+   },
+   {
+    "cle": "bord-carre",
+    "titre": "Le carré de première",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "atlantique-studio-jour-bord-carre"
+   },
+   {
+    "cle": "bord-carre",
+    "titre": "Le carré de première",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "atlantique-studio-soir-bord-carre"
+   },
+   {
+    "cle": "bord-fenetre",
+    "titre": "Côté fenêtre",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "atlantique-studio-jour-bord-fenetre"
+   },
+   {
+    "cle": "bord-fenetre",
+    "titre": "Côté fenêtre",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "atlantique-studio-soir-bord-fenetre"
+   },
+   {
+    "cle": "bord-seconde",
+    "titre": "L’allée de seconde",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "atlantique-studio-jour-bord-seconde"
+   },
+   {
+    "cle": "bord-seconde",
+    "titre": "L’allée de seconde",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "atlantique-studio-soir-bord-seconde"
+   },
+   {
+    "cle": "bord-table",
+    "titre": "Le carré de seconde",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "atlantique-studio-jour-bord-table"
+   },
+   {
+    "cle": "bord-table",
+    "titre": "Le carré de seconde",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "atlantique-studio-soir-bord-table"
+   },
+   {
+    "cle": "bord-bagages",
+    "titre": "Les rangements",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "atlantique-studio-jour-bord-bagages"
+   },
+   {
+    "cle": "bord-bagages",
+    "titre": "Les rangements",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "atlantique-studio-soir-bord-bagages"
+   },
+   {
+    "cle": "bord-porte",
+    "titre": "Vers la plateforme",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "atlantique-studio-jour-bord-porte"
+   },
+   {
+    "cle": "bord-porte",
+    "titre": "Vers la plateforme",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "atlantique-studio-soir-bord-porte"
+   },
+   {
+    "cle": "bord-bar",
+    "titre": "La voiture-bar",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "atlantique-studio-jour-bord-bar"
+   },
+   {
+    "cle": "bord-bar",
+    "titre": "La voiture-bar",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "atlantique-studio-soir-bord-bar"
+   },
+   {
+    "cle": "bord-comptoir",
+    "titre": "Le comptoir",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "atlantique-studio-jour-bord-comptoir"
+   },
+   {
+    "cle": "bord-comptoir",
+    "titre": "Le comptoir",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "atlantique-studio-soir-bord-comptoir"
+   },
+   {
+    "cle": "bord-cafe",
+    "titre": "La pause café",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "atlantique-studio-jour-bord-cafe"
+   },
+   {
+    "cle": "bord-cafe",
+    "titre": "La pause café",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "atlantique-studio-soir-bord-cafe"
+   },
+   {
+    "cle": "bord-pause",
+    "titre": "Le mange-debout",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "atlantique-studio-jour-bord-pause"
+   },
+   {
+    "cle": "bord-pause",
+    "titre": "Le mange-debout",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "atlantique-studio-soir-bord-pause"
+   },
+   {
+    "cle": "bord-conduite",
+    "titre": "La vue du conducteur",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "atlantique-studio-jour-bord-conduite"
+   },
+   {
+    "cle": "bord-conduite",
+    "titre": "La vue du conducteur",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "atlantique-studio-soir-bord-conduite"
+   },
+   {
+    "cle": "bord-poste",
+    "titre": "Dans la cabine",
+    "region": "à bord",
+    "amb": "jour",
+    "lib": "Jour",
+    "file": "atlantique-studio-jour-bord-poste"
+   },
+   {
+    "cle": "bord-poste",
+    "titre": "Dans la cabine",
+    "region": "à bord",
+    "amb": "soir",
+    "lib": "Soir",
+    "file": "atlantique-studio-soir-bord-poste"
+   }
+  ]
+ }
+}

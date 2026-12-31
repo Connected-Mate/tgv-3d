@@ -1,0 +1,10 @@
+#usda 1.0
+def Camera "Vue"
+{
+    float horizontalAperture = 24.0
+    float verticalAperture = 24
+    float focalLength = 32.095457927121885
+    float2 clippingRange = (0.03, 360)
+    matrix4d xformOp:transform = ((0.5490809221252022, 0.0, -0.835769191199423, 0), (-0.18608093456582092, 0.9748992852135344, -0.12225084654614977, 0), (0.8147907871038113, 0.22264631973185542, 0.535298598504248, 0), (1.6, 1.05, 1.13, 1))
+    uniform token[] xformOpOrder = ["xformOp:transform"]
+}

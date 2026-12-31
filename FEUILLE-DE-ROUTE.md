@@ -1,4 +1,4 @@
-# Prochaines étapes de TGV en 3D
+# Prochaines étapes de TGV 3D
 
 Projet et dépôt indépendants, sans affiliation avec le groupe SNCF.
 
@@ -24,5 +24,4 @@ Patrick n’est pas encore disponible au téléchargement. La fiche de la rame s
 
 ## Suivre les ajouts
 
-Chaque édition de la collection sera identifiée dans les [versions publiées](https://github.com/Connected-Mate/tgv-en-3d/releases). Pour proposer une correction, ouvrez un [signalement](https://github.com/Connected-Mate/tgv-en-3d/issues/new) en précisant la rame, la voiture, le côté et, si possible, la date de la photo qui a servi de repère.
-
+Chaque édition de la collection sera identifiée dans les [versions publiées](https://github.com/Connected-Mate/tgv-3d/releases). Pour proposer une correction, ouvrez un [signalement](https://github.com/Connected-Mate/tgv-3d/issues/new) en précisant la rame, la voiture, le côté et, si possible, la date de la photo qui a servi de repère.

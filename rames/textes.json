@@ -1,0 +1,52 @@
+{
+  "m": {
+    "description": "Explorez le TGV M 1005 en 3D. Observez les deux grilles triangulaires du nez, puis passez du comptoir du Bistro aux banquettes de la salle haute.",
+    "intro": "Entre ses deux motrices courtes, la rame 1005 loge neuf voitures à deux niveaux. De profil, elle dépasse le Duplex de moins de deux mètres, avec une voiture de plus.",
+    "detail": "Placez-vous légèrement au-dessus du nez de la motrice. Deux petites grilles triangulaires se détachent sur le masque noir. Sur la maquette, chacune compte 36 perforations réparties en huit rangées, de la pointe du triangle à sa base.",
+    "interieur": "En voiture 4, le Bistro occupe les deux niveaux. Commencez par les vitrines du libre-service en salle basse, puis choisissez la vue depuis la banquette pour apprécier la largeur des baies à l’étage.",
+    "titre_detail": "Les ouïes du nez",
+    "repere": "nez",
+    "source": "https://commons.wikimedia.org/wiki/File:2025-08-01,_TGV_M_1005_near_La_Rochelle.jpg",
+    "source_titre": "La rame 1005 près de La Rochelle"
+  },
+  "duplex": {
+    "description": "Retrouvez le TGV Duplex 215 en 3D. Lisez les numéros des deux motrices sur les trappes du nez et découvrez le bar à l’étage de la voiture 4.",
+    "intro": "Le nez arrondi de la 215 précède huit voitures à deux niveaux. La quatrième se reconnaît à ses trois grandes baies au-dessus des grilles qui remplacent les fenêtres du bas.",
+    "detail": "Sur le flanc du nez, repérez la trappe aux deux charnières verticales. Sous le numéro 215, une inscription plus fine identifie la motrice. On lit « TGV 29029 » en tête et « TGV 29030 » à l’autre bout de la rame.",
+    "interieur": "Dans la voiture-bar, les tablettes ondulent le long des fenêtres. La vue depuis le mange-debout permet de suivre le bord du plateau jusqu’à la colonne en métal nervuré qui le soutient.",
+    "titre_detail": "Deux numéros sur le nez",
+    "repere": "nez",
+    "source": "https://commons.wikimedia.org/wiki/File:TGV_Duplex_Carmillon_InOui_215_15-01-2022.jpg",
+    "source_titre": "Le Duplex 215 à Paris-Nord"
+  },
+  "oceane": {
+    "description": "Parcourez le TGV Océane 857 en 3D. Repérez les deux classes de la voiture 3 et suivez le mouvement de la porte près du pictogramme vélo en voiture 8.",
+    "intro": "À côté de la porte de la voiture 3, le 1 surmonte le 2. Sur cette Océane, la Première occupe la salle haute et la Seconde la salle basse.",
+    "detail": "En voiture 8, cherchez le vélo blanc à côté de l’afficheur. Plus bas, les trois lettres TGV se glissent au pied du 2. Déplacez doucement le curseur d’ouverture pour voir le vantail se déboîter puis coulisser le long de la caisse.",
+    "interieur": "En salle haute de Première, l’allée sépare les fauteuils individuels des rangées de deux. Faites pivoter le modèle du fauteuil pour repérer, au dos du dossier, la prise à gauche et la sangle courte à droite.",
+    "titre_detail": "La porte de la voiture 8",
+    "repere": "porte",
+    "source": "https://commons.wikimedia.org/wiki/File:TGV_2N2_Nice-Lyon_en_gare_de_Valence_TGV_voie_4_(1).jpg",
+    "source_titre": "La voiture 8 à Valence TGV"
+  },
+  "reseau": {
+    "description": "Examinez le TGV Réseau 543 en 3D. À travers les vitres de la première voiture, distinguez les huit dossiers du kiosque de Seconde près de la motrice.",
+    "intro": "Un pare-brise en deux parties, des flancs anguleux et une seule rangée de baies rappellent l’Atlantique. La 543 s’en distingue par sa composition de huit voitures au lieu de dix.",
+    "detail": "De nuit, approchez-vous des vitres de la voiture 1, légèrement de biais. Entre la motrice et la porte, on distingue les huit dossiers fixes du kiosque de Seconde. Au-delà du vestibule commence la grande salle de Première.",
+    "interieur": "Dans le salon de Première, regardez sous les fauteuils. La prise se trouve sur le piètement de chaque siège. Passez en Seconde pour retrouver une prise commune aux deux places du duo.",
+    "titre_detail": "Le kiosque de Seconde",
+    "repere": "voiture",
+    "source": "https://www.seat61.com/reference/trainseatplans/tgv-reseau.pdf#page=1",
+    "source_titre": "Plan du TGV Réseau, voiture 1"
+  },
+  "atlantique": {
+    "description": "Observez le TGV Atlantique 361 en 3D. Suivez la ligne du toit entre la motrice et la première voiture, puis explorez la voiture-bar et son comptoir en bois.",
+    "intro": "Avec dix voitures à un niveau et deux motrices, la 361 s’étire sur 237,59 m. C’est la plus longue rame de la collection, reconnaissable à son nez effilé.",
+    "detail": "Suivez le toit de la motrice jusqu’à la première remorque, dite R1. Une coiffe prolonge le pavillon au-dessus du vestibule avant de redescendre vers la salle. Le profil de cette pièce a été estimé à partir de photographies.",
+    "interieur": "Dans la voiture-bar, les mange-debout en verre fumé s’alignent près des fenêtres. La maquette inverse la position du comptoir en bois et des dix places voisines par rapport au plan de l’Atlantique.",
+    "titre_detail": "Le raccord de toiture",
+    "repere": "raccord",
+    "source": "https://commons.wikimedia.org/wiki/File:TGV_Atlantique_n361_en_gare_de_Nantes.jpg",
+    "source_titre": "La rame 361 en gare de Nantes"
+  }
+}
