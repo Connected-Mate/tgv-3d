@@ -6,6 +6,7 @@ import assert from 'node:assert/strict'
 const {PLAYWRIGHT_PATH,CHROME_PATH}=process.env
 const {chromium,devices}=createRequire(import.meta.url)(PLAYWRIGHT_PATH?resolve(PLAYWRIGHT_PATH):'playwright')
 const url=new URL(process.argv[2]||'http://127.0.0.1:8000/')
+url.hash='volume'
 const navigateur=await chromium.launch({...(CHROME_PATH?{executablePath:CHROME_PATH}:{channel:'chrome'}),
   args:process.platform==='darwin'?['--enable-gpu','--use-angle=metal']:[]})
 try{

@@ -101,6 +101,9 @@ class Archive(unittest.TestCase):
         with zipfile.ZipFile(self.zip) as z:
             noms = {k.removeprefix(archive.PREFIXE) for k in z.namelist()}
             self.assertEqual(sum(bool(inventaire.ACTIF.fullmatch(k)) for k in noms), 100)
+            self.assertEqual(sum(k.startswith("glb/") for k in noms), 43)
+            self.assertEqual(sum(k.endswith(".glb") for k in noms), 49)
+            self.assertTrue(archive.STUDIO <= noms)
             self.assertFalse(any(k.startswith("films/") for k in noms))
             self.assertEqual(sum(k.startswith("planches/") for k in noms), 1120)
             self.assertTrue(archive.PUBLICATION | archive.PAGES | archive.RACINE <= noms)
@@ -135,6 +138,9 @@ class Archive(unittest.TestCase):
                     "planches/reseau-studio-fond-vue-1-mini.webp",
                     "planches/oceane-raccord.png", "planches/duplex-longueur.webp",
                     "rames/tgv-m/index.html", "rames/catalogue.css",
+                    "vitrine/studio/modeles/m.glb", "vitrine/studio/terrain/feuillu.glb",
+                    "vitrine/studio/terrain/chemin-n.webp", "vitrine/studio/panoramas/alpes.hdr",
+                    "vitrine/studio/affiches/foret.webp", "vitrine/studio/affiches/trio.webp",
                     "films/flotte.jpg", "films/flotte-mobile.jpg",
                     "films/flotte.mp4", "films/flotte-mobile.mp4"):
             with self.subTest(nom=nom):
@@ -170,11 +176,14 @@ class Archive(unittest.TestCase):
 
     def test_refus(self):
         for nom in ("forge/notes.txt", "tests/.env", "forge/secret.json", "../f", "vitrine/../f.js",
+                    "vitrine/perso.glb", "vitrine/studio/modeles/perso.glb", "vitrine/studio/terrain/m.glb",
+                    "vitrine/studio/terrain/photo.webp", "vitrine/studio/affiches/brouillon.webp",
                     "rames/tgv-autre/index.html", "rames/.DS_Store", "rames/._index.html",
                     "__MACOSX/README.md", "notes.md"):
             with self.assertRaises(ValueError):
                 archive.autoriser(nom)
         for nom, data, motif in (("README.md", b"/Users/" + b"test/doc", "local"),
+                                 ("vitrine/studio/modeles/m.glb", b"/Users/" + b"test/doc", "local"),
                                  ("README.md", b"xyz", "HEAD"),
                                  (archive.FLOTTE, b"y" * 101, "Manifeste")):
             p = self.racine / nom

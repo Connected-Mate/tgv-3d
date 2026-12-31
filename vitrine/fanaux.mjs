@@ -6,6 +6,10 @@ import * as T from 'three'
 export const glsl = `
 uniform vec4 uFanaux[3];
 uniform vec3 uBlancFanal;
+#ifdef STUDIO_PERSPECTIVE
+  uniform vec4 uFanauxVoisins[6];
+  uniform vec3 uBlancVoisin;
+#endif
 
 float mesureFanal(vec2 uv, bool rouge) {
   if (any(greaterThan(abs(uv - .5), vec2(.5)))) return 0.;
@@ -14,7 +18,7 @@ float mesureFanal(vec2 uv, bool rouge) {
   return rouge ? smoothstep(.29,.92,signal) : smoothstep(.54,1.72,signal);
 }
 
-vec3 diffusionFanal(vec4 f) {
+vec3 diffusionFanal(vec4 f,vec3 blanc) {
   if (f.w == 0.) return vec3(0.);
   float rayon = f.z * uPixels.y;
   vec2 p = (vUv-f.xy) * uPixels / rayon;
@@ -36,12 +40,17 @@ vec3 diffusionFanal(vec4 f) {
 
   // Diffusion courte du foyer et traîne plus douce dans le verre.
   float voile = .34*exp(-2.2*r2) + .093*exp(-.67*r2) + .024*exp(-.26*r2);
-  vec3 teinte = rouge ? vec3(1.,.017,.031) : uBlancFanal;
+  vec3 teinte = rouge ? vec3(1.,.017,.031) : blanc;
   return teinte * voile * abs(f.w) * smoothstep(.035,.67,reception);
 }
 
 vec3 diffusionFanaux() {
-  return diffusionFanal(uFanaux[0]) + diffusionFanal(uFanaux[1]) + diffusionFanal(uFanaux[2]);
+  vec3 lueur=vec3(0.);
+  for(int i=0;i<3;i++)lueur+=diffusionFanal(uFanaux[i],uBlancFanal);
+  #ifdef STUDIO_PERSPECTIVE
+    for(int i=0;i<6;i++)lueur+=diffusionFanal(uFanauxVoisins[i],uBlancVoisin);
+  #endif
+  return lueur;
 }
 `
 

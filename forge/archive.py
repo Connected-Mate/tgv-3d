@@ -29,8 +29,18 @@ PUBLICATION = {"FEUILLE-DE-ROUTE.md", "CONTRIBUTING.md", "PUBLICATION.md", "site
 PAGES = {"rames/index.html", "rames/catalogue.css", "rames/textes.json"} | {
     f"rames/tgv-{rame}/index.html" for rame in RAMES
 }
-REQUIS = (RACINE | CINEMA
-          | {MANIFESTE, CATALOGUE, "forge/inventaire.py", "vitrine/collection.mjs",
+# Les aperçus et le feuillu ne font pas partie des modèles téléchargeables.
+STUDIO = (
+    {f"vitrine/studio/modeles/{rame}.glb" for rame in RAMES}
+    | {"vitrine/studio/terrain/feuillu.glb"}
+    | {f"vitrine/studio/terrain/{carte}.webp" for carte in ("chemin", "chemin-n", "pre", "pre-n", "herbier")}
+    | {f"vitrine/studio/panoramas/{decor}.{ext}" for decor in ("foret", "alpes") for ext in ("hdr", "webp")}
+    | {f"vitrine/studio/affiches/{nom}.webp" for nom in ("studio", "foret", "alpes", "trio", "trio-mobile")}
+    | {f"vitrine/studio/{nom}.mjs" for nom in ("index", "scene", "plateau", "exterieur", "travelling", "lointain", "terrain/accotements")}
+    | {"vitrine/studio/studio.css"}
+)
+REQUIS = (RACINE | CINEMA | STUDIO
+          | {MANIFESTE, CATALOGUE, "forge/inventaire.py", "forge/PHOTOGRAPHIES.md", "vitrine/collection.mjs",
              "vitrine/photos.mjs", "vitrine/fichiers.mjs"})
 EXTENSIONS = {
     "forge": ".md .py .swift .mjs .json .zsh .plist",
@@ -55,7 +65,7 @@ def autoriser(nom):
     if nom in PUBLICATION | PAGES | LICENCES | REQUIS or inventaire.ACTIF.fullmatch(nom):
         return
     dossier, _, reste = nom.partition("/")
-    if not reste or Path(nom).suffix not in EXTENSIONS.get(dossier, "").split():
+    if nom.startswith("vitrine/studio/") or not reste or Path(nom).suffix not in EXTENSIONS.get(dossier, "").split():
         raise ValueError(f"Fichier hors collection {nom}")
 
 

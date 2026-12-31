@@ -6,7 +6,6 @@ Ne modifie aucune branche et ne publie rien. Exécuter depuis un clone complet d
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -16,10 +15,12 @@ import tempfile
 
 import fiches
 import archive
+import inventaire
 
 LIMITE = 975_000_000
 ORIGINE = "https://raw.githubusercontent.com/Connected-Mate/tgv-3d/"
-FICHIERS = {"index.html", "README.md", "sitemap.xml", "LICENSE", "LICENCES.md"}
+FICHIERS = {"index.html", "README.md", "sitemap.xml", "LICENSE", "LICENCES.md",
+            "forge/PHOTOGRAPHIES.md", archive.CATALOGUE, archive.MANIFESTE}
 
 
 def git(racine, *args):
@@ -68,10 +69,16 @@ def adapter_html(nom, html, revision):
 
 def choisir(noms, collection):
     locaux, distants = gerer_vues(collection)
-    if not (locaux | distants | FICHIERS | archive.PAGES) <= noms:
-        raise ValueError("Les fichiers de consultation doivent être présents dans Git")
-    return {f for f in noms if f.startswith(("vitrine/", "glb/")) or f in FICHIERS
-            or f in locaux or (f in archive.PAGES and f != "rames/textes.json")}
+    absents = (locaux | distants | FICHIERS | archive.PAGES | archive.STUDIO) - noms
+    if absents:
+        raise ValueError("Fichiers de consultation absents de Git • " + ", ".join(sorted(absents)))
+    inclus = {f for f in noms if f.startswith(("vitrine/", "glb/")) or f in FICHIERS
+              or f in locaux or (f in archive.PAGES and f != "rames/textes.json")}
+    for nom in inclus:
+        archive.autoriser(nom)
+    if sum(n.startswith("glb/") for n in inclus) != inventaire.ATTENDUS[".glb"]:
+        raise ValueError("Les 43 GLB de la collection sont nécessaires")
+    return inclus
 
 
 def preparer(racine, sortie):
@@ -99,37 +106,31 @@ def preparer(racine, sortie):
     for nom in fiches.ORDRE:
         if f"glb/{nom}.glb" not in contenu:
             raise ValueError("Maquette absente")
-    collection = json.loads((racine/"vitrine/collection.json").read_bytes())
+    collection = json.loads((racine/archive.CATALOGUE).read_bytes())
     inclus = choisir(set(contenu), collection)
-    inventaire = json.loads((racine/"vitrine/fichiers.json").read_bytes())
-    if not all(nom in contenu for nom, infos in inventaire.items() if not infos['publication']):
+    manifeste = inventaire.lire(racine/archive.MANIFESTE)
+    if not all(nom in contenu for nom, infos in manifeste.items() if not infos['publication']):
         raise ValueError("Un modèle de la collection est absent de la révision")
-    if len([n for n in inclus if n.startswith("glb/")]) != 43:
-        raise ValueError("Les 43 GLB sont nécessaires")
+    if {n for n in inclus if n.startswith("glb/")} != {n for n in manifeste if n.startswith("glb/")}:
+        raise ValueError("Les GLB de la collection diffèrent de l’inventaire")
     total = 0
     with tempfile.TemporaryDirectory(dir=sortie.parent) as tmp:
         depot = Path(tmp)/"site"
         depot.mkdir()
         (depot/".nojekyll").touch()
         for nom in sorted(inclus):
-            archive.autoriser(nom)
             source, cible = racine/nom, depot/nom
-            if source.resolve() != source or not source.is_file():
+            if source.resolve() != source or not source.is_file() or not source.stat().st_size:
                 raise ValueError("Support inattendu " + nom)
             cible.parent.mkdir(parents=True, exist_ok=True)
-            data = source.read_bytes()
-            identifiant = hashlib.sha1(f"blob {len(data)}\0".encode())
-            identifiant.update(data)
-            if identifiant.hexdigest() != contenu[nom]:
-                raise ValueError("Le contenu diffère du commit " + nom)
-            if nom in inventaire and hashlib.sha256(data).hexdigest() != inventaire[nom]['sha256']:
-                raise ValueError("Le fichier ne correspond pas à l’inventaire " + nom)
+            with cible.open("xb") as flux:
+                archive.transferer(source, nom, contenu[nom], manifeste.get(nom), flux)
             if nom.endswith(".html"):
-                data = adapter_html(nom, data.decode(), revision).encode()
-            total += len(data)
+                html = adapter_html(nom, cible.read_text(encoding="utf-8"), revision)
+                cible.write_text(html, encoding="utf-8")
+            total += cible.stat().st_size
             if total > LIMITE:
                 raise ValueError("Volume trop important pour GitHub Pages")
-            cible.write_bytes(data)
         if os.path.lexists(sortie) or git(racine, "rev-parse", "HEAD").decode().strip() != revision:
             raise ValueError("Le dépôt a changé pendant la préparation")
         depot.rename(sortie)

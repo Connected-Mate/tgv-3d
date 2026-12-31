@@ -88,7 +88,7 @@ def url3d(r, page='volume', **args):
 def entete(titre, description, i, image, contenu, schema):
     rel = '../../' if i else '../'
     ici = SITE + voie(i)
-    legende = schema['name'] if i else 'Motrice du TGV M 1005, première des cinq rames du catalogue'
+    legende = schema['name'] if i else 'Le Duplex, le TGV M et l’Atlantique côte à côte'
     crumbs = [('TGV 3D', SITE), ('Les cinq rames', SITE+voie())]
     if i:
         crumbs.append((schema['name'], ici))
@@ -120,8 +120,8 @@ def entete(titre, description, i, image, contenu, schema):
   <meta property="og:image:alt" content="Vue en studio · {e(legende)}">
   <meta name="robots" content="max-image-preview:large">
   <meta property="og:image:type" content="image/webp">
-  <meta property="og:image:width" content="3840">
-  <meta property="og:image:height" content="2160">
+  <meta property="og:image:width" content="{3840 if i else 1920}">
+  <meta property="og:image:height" content="{2160 if i else 1080}">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{ld}</script>
 </head>
@@ -183,7 +183,7 @@ def catalogue(rames):
          'description':desc,'mainEntity':{'@type':'ItemList','numberOfItems':5,
          'itemListElement':[{'@type':'ListItem','position':j,'name':train(rames[i]),'url':SITE+voie(i)}
                             for j,i in enumerate(ORDRE,1)]}}
-    return entete(titre,desc,None,studio('m',mini=False),contenu,sch)
+    return entete(titre,desc,None,'vitrine/studio/affiches/trio.webp',contenu,sch)
 
 
 def fiche(i,rames,texte,inventaire):

@@ -17,7 +17,7 @@ class Pages(unittest.TestCase):
     def setUpClass(cls):
         cls.collection = json.loads((RACINE / "vitrine/collection.json").read_bytes())
         cls.noms = {p.name for p in RACINE.iterdir() if p.is_file()}
-        for dossier in ("vitrine", "glb", "planches", "rames", "usdz", "blender"):
+        for dossier in ("vitrine", "glb", "planches", "rames", "usdz", "blender", "forge"):
             cls.noms.update(p.relative_to(RACINE).as_posix() for p in (RACINE / dossier).rglob("*")
                             if p.is_file() and not p.name.startswith("."))
 
@@ -29,7 +29,13 @@ class Pages(unittest.TestCase):
         self.assertEqual(locales | distantes, planches)
         suffixes = ("-mini.webp", "-motrice.webp", "-motrice-tel.webp", "-raccord.png", "-longueur.webp")
         self.assertEqual(inclus & planches, {n for n in planches if n.endswith(suffixes)})
-        self.assertEqual(sum(n.endswith(".glb") for n in inclus), 43)
+        modeles = {n for n in inclus if n.startswith("glb/") and n.endswith(".glb")}
+        self.assertEqual(len(modeles), 43)
+        apercus = {f"vitrine/studio/modeles/{rame}.glb" for rame in self.collection}
+        self.assertEqual({n for n in inclus if n.endswith(".glb")} - modeles,
+                         apercus | {"vitrine/studio/terrain/feuillu.glb"})
+        self.assertEqual({n for n in inclus if n.startswith("forge/")}, {"forge/PHOTOGRAPHIES.md"})
+        self.assertTrue(pages.archive.STUDIO <= inclus)
         self.assertEqual(sum(n.endswith(".html") for n in inclus), 7)
         self.assertTrue({"index.html", "sitemap.xml", "rames/catalogue.css",
                          "vitrine/collection.json", "vitrine/fichiers.json"} <= inclus)
@@ -38,11 +44,20 @@ class Pages(unittest.TestCase):
 
     def test_fichier_absent(self):
         for nom in ("planches/m-studio-fond-face-mini.webp", "planches/m-studio-fond-face-tel.webp",
-                    "planches/m-studio-fond-motrice.webp", "rames/tgv-m/index.html", "sitemap.xml"):
+                    "planches/m-studio-fond-motrice.webp", "rames/tgv-m/index.html", "sitemap.xml",
+                    "glb/voie.glb", "forge/PHOTOGRAPHIES.md", "vitrine/studio/modeles/duplex.glb",
+                    "vitrine/studio/terrain/feuillu.glb", "vitrine/studio/panoramas/foret.hdr",
+                    "vitrine/studio/panoramas/alpes.webp", "vitrine/studio/affiches/trio-mobile.webp"):
             with self.subTest(nom=nom):
                 self.assertIn(nom, self.noms)
                 with self.assertRaises(ValueError):
                     pages.choisir(self.noms - {nom}, self.collection)
+
+    def test_fichier_prive(self):
+        for nom in ("vitrine/studio/modeles/perso.glb", "vitrine/studio/affiches/perso.webp",
+                    "vitrine/studio/panoramas/source.hdr", "vitrine/studio/.DS_Store", "glb/perso.glb"):
+            with self.subTest(nom=nom), self.assertRaises(ValueError):
+                pages.choisir(self.noms | {nom}, self.collection)
 
     def test_catalogue_incomplet_ou_en_double(self):
         rame = self.collection["m"]
