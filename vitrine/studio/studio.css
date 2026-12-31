@@ -218,3 +218,43 @@ html:not(.sur-plateau) #studio,.sur-plateau body>:not(#studio){display:none!impo
 }
 @media(prefers-reduced-motion:reduce){.st-affichage,.st-lieux img{transition:none}}
 
+
+/* La commande d’arrêt et la confirmation de prise restent hors du canevas. */
+#studio .st-utils button[data-s=filmer]{display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;border-radius:22px;font-weight:625}
+#studio .st-utils button:disabled{opacity:.42}
+#st-prise{
+  position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:5;
+  display:flex;align-items:center;gap:11px;padding:11px 20px;font-size:15px;line-height:1;font-weight:630;
+  background:#080f16c9;backdrop-filter:blur(19px);border:1px solid #ffffff59;border-radius:26px
+}
+#st-prise span{width:12px;height:12px;border-radius:3px;background:#ff435d}
+#st-prise time{font:650 15px/1.36 DM,sans-serif;font-variant-numeric:tabular-nums;border-right:1px solid #ffffff4a;padding-right:13px}
+#st-clip{color:#fafbfc;background:#10171f;border:1px solid #ffffff26;max-width:min(93vw,718px);max-height:93dvh}
+#st-clip::backdrop{background:#010710bc;backdrop-filter:blur(15px)}
+#st-clip>div{padding:18px 22px 22px;display:grid;gap:14px}
+#st-clip header,#st-clip footer,#st-clip a,#st-partage{display:flex;align-items:center;gap:10px}
+#st-clip header{justify-content:space-between}
+#st-clip .st-fermer{position:static;color:white}
+#st-clip h2{margin:0;font:675 24px/1.2 Manrope,sans-serif;letter-spacing:-.043em}
+#st-clip video{width:100%;height:auto;max-height:min(65dvh,calc(92dvh - 212px));border-radius:11px;object-fit:contain;background:#090e14}
+#st-clip p{margin:0;color:#c2cdd8;font-size:14px;font-weight:535}
+#st-clip footer{justify-content:flex-end;flex-wrap:wrap}
+#st-clip a,#st-partage{justify-content:center;border-radius:27px;font-size:14px;font-weight:680;min-height:44px;padding:11px 18px}
+#st-clip a{background:#f8fafc;color:#121a22}
+#st-partage{color:white;border:1px solid #ffffff6b}
+#st-clip a:hover{background:#d6e5f1}
+@media (max-width:1110px),(max-height:570px) and (orientation:landscape){
+  #studio .st-utils button[data-s=filmer]{padding:0}
+  #studio .st-utils button[data-s=filmer] span{display:none}
+}
+@media(max-width:540px){
+  #st-clip>div{padding:12px 14px 18px;gap:11px}
+  #st-clip h2{font-size:21px}
+  #st-clip a,#st-partage{font-size:13px;padding:10px 12px}
+}
+@media(max-width:365px),(orientation:landscape) and (max-width:650px){
+  .st-social{margin:0}
+  .st-utils{gap:0}
+  #studio .st-utils button{min-width:36px}
+}
+

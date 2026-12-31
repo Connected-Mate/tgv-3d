@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-revision="38ee131243fa31cd43f86f226b0e5e5c01f83f2e">
+<html lang="fr" data-revision="447147920ce9fb1f7e75a8a0d27c948ff788ad7e">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -69,6 +69,10 @@
         </nav>
         <div class="st-utils">
           <a class="st-social" href="https://github.com/Connected-Mate/tgv-3d" target="_blank" rel="noopener noreferrer" aria-label="Voir le dépôt GitHub"><i data-st="github"></i><span>GitHub</span></a>
+          <button data-s="filmer" type="button" aria-label="Enregistrer un travelling de 10 secondes" title="Filmer un travelling de 10 s" hidden>
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="13.8" height="12" rx="3"/><path d="M16 10 22 6v12l-6-4Z"/><circle cx="7" cy="11.9" r="2" fill="#ff5570" stroke="none"/></svg>
+            <span>Filmer</span>
+          </button>
           <button data-s="aide" title="Commandes du studio" aria-label="Commandes du studio"><i data-st="aide"></i></button>
           <button data-s="discret" title="Masquer l’interface (H)" aria-label="Masquer l’interface"><i data-st="cadre"></i></button>
         </div>
@@ -111,6 +115,15 @@
         <a href="rames/">Voir les cinq rames</a> <button data-s="relancer">Réessayer</button></div>
     </div>
     <div id="st-toast" role="status" hidden></div>
+    <button type="button" id="st-prise" data-s="stop" aria-label="Arrêter la prise et voir la vidéo" hidden><span></span><time>0:10</time>Arrêter</button>
+    <dialog id="st-clip" aria-labelledby="st-titre-clip">
+      <div>
+        <header><h2 id="st-titre-clip">Votre travelling</h2><button class="st-fermer" data-s="quitter" aria-label="Fermer la vidéo"><i data-st="fermer"></i></button></header>
+        <video playsinline controls muted loop preload="metadata" aria-label="Aperçu de votre vidéo du studio"></video>
+        <p id="st-tirage"></p>
+        <footer><button id="st-partage" type="button" hidden>Partager</button><a download>Télécharger la vidéo <i data-st="fleche"></i></a></footer>
+      </div>
+    </dialog>
     <dialog id="st-aide" aria-labelledby="st-guide">
       <button class="st-fermer" data-s="fermer" aria-label="Fermer"><i data-st="fermer"></i></button>
       <h2 id="st-guide">Dans le studio</h2>
@@ -118,7 +131,7 @@
       <dl>
         <dt>Regarder autour de la rame</dt><dd>Faites glisser un doigt ou la souris. Pincez ou utilisez la molette pour vous rapprocher. Avec deux doigts ou le bouton droit, déplacez le point de vue.</dd>
         <dt>Monter à bord</dt><dd>Choisissez une rame, puis À bord. La visite complète permet d’ouvrir les portes et d’examiner l’intérieur.</dd>
-        <dt>Filmer</dt><dd>Appuyez sur Espace pour le travelling ou sur H pour masquer les commandes. Avec Échap ou un simple toucher, vous les retrouverez.</dd>
+        <dt>Filmer</dt><dd>Espace lance un travelling. H masque les commandes et Échap les rétablit. Si votre navigateur le permet, le bouton Filmer enregistre dix secondes depuis votre point de vue. La vidéo reste sur votre appareil.</dd>
         <dt>Revenir au début</dt><dd>R recentre la caméra. Le bouton Trio réunit les trois rames.</dd>
       </dl>
       <nav class="st-fiches" aria-label="Fiches des rames">
