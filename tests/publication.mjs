@@ -34,6 +34,12 @@ try{
   await p.goto(racine.href)
   assert.equal(await p.locator('#independance>span').innerText(),mention)
   assert.equal(await p.locator('#independance a.fiches').getAttribute('href'),'rames/')
+  assert.equal(await p.locator('#rames>a:visible').count(),5)
+  assert.equal(await p.locator('h1:visible').count(),1)
+  for(const [width,height]of [[320,568],[844,390],[1366,900]]){
+    await p.setViewportSize({width,height})
+    await verifier(p)
+  }
   await p.locator('#independance a.fiches').click()
   assert.equal(p.url(),new URL(urls[0],racine).href)
   const appellations=new Set()
@@ -53,7 +59,16 @@ try{
     if(k){
       assert.equal(infos.encoding.length,3)
       assert.equal(infos.image.length,6)
-      assert.equal(await p.locator('.selection a[href*="photo="] img[alt]').count(),3)
+      assert.equal(await p.locator('.selection a[data-visite*="photo="][href$=".webp"] img[alt]').count(),3)
+      assert.equal(await p.locator('a[data-visite][href$=".webp"]:visible').count(),6)
+      const fichiers=await p.locator('a[data-visite]').evaluateAll(liens=>liens.map(l=>l.href))
+      for(const src of fichiers){
+        const u=new URL(src)
+        if(enLigne)assert.equal(u.hostname,'raw.githubusercontent.com')
+        else assert.equal(u.hostname,racine.hostname)
+        assert.match(u.pathname,/\/planches\/[a-z0-9-]+\.webp$/)
+        assert(!u.pathname.endsWith('-mini.webp'))
+      }
       assert.equal(await p.locator('a.telecharger').count(),3)
       const lien=await p.locator('a.telecharger').first().getAttribute('href')
       const cible=new URL(lien,p.url())
@@ -78,6 +93,8 @@ try{
   const s=await navigateur.newPage({viewport:{width:1440,height:900},hasTouch:true})
   observer(s)
   await s.goto(new URL('rames/tgv-oceane/',racine).href)
+  assert.equal(await s.locator('.selection a[href*="photo="] img[alt]').count(),3)
+  assert.equal(await s.locator('a[data-visite][href*="rame=oceane"]').count(),6)
   await s.locator('.reportage section').first().locator('a').last().click()
   await s.locator('canvas[data-porte="2.400"]').waitFor()
   assert.equal(await s.locator('#plan').getAttribute('data-train'),'oceane')

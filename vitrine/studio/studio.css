@@ -258,3 +258,49 @@ html:not(.sur-plateau) #studio,.sur-plateau body>:not(#studio){display:none!impo
   #studio .st-utils button{min-width:36px}
 }
 
+/* Les sélecteurs de prise restent hors du canevas capturé. */
+#st-sans-attente{display:block;width:100%;margin-top:12px;padding:12px 0 7px;font-size:14px;font-weight:650}
+#st-sans-attente:hover{text-decoration:underline}
+#studio.st-en-prise #st-prise{top:max(20px,env(safe-area-inset-top));bottom:auto}
+#st-mixage{
+  position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:3px;padding:5px;max-width:96vw;
+  background:#080f16da;backdrop-filter:blur(19px);border:1px solid #ffffff44;border-radius:33px;
+  color:#e7edf4;z-index:5;box-shadow:0 6px 24px #0205072e
+}
+#st-mixage button{
+  font-size:15px;min-height:44px;min-width:55px;font-weight:610;line-height:1;padding:0 19px;
+  border-radius:24px;transition:background .15s,color .15s
+}
+#st-mixage button:hover{background:#ffffff1a}
+#st-mixage button[aria-pressed=true]{background:#fafbfc;color:#141b23}
+#st-mixage #st-auto{display:flex;align-items:center;justify-content:center;gap:8px;position:relative;margin-left:12px}
+#st-auto::before{content:"";position:absolute;left:-8px;height:20px;border-left:1px solid #ffffff43}
+#st-auto::after{content:"";border-radius:50%;width:7px;height:7px;background:#ffffff46}
+#st-auto[aria-pressed=true]::after{background:#ea214b}
+#st-auto:disabled{opacity:.55}
+@media (max-width:800px) and (orientation:portrait),(min-width:880px) and (max-width:1110px) and (min-height:571px){
+  #studio .st-utils button[data-s=filmer] span{display:inline}
+  #studio .st-utils button[data-s=filmer]{gap:6px;padding:0 9px}
+}
+@media (max-width:500px){
+  #studio .st-social{display:none}
+  #studio .st-utils button[data-s=filmer]{font-size:14px}
+  #studio .st-utils button{min-width:44px}
+  #st-mixage button{font-size:14px;padding:0 clamp(10px,3vw,16px)}
+  #st-mixage #st-auto{margin-left:9px}
+  #st-auto::before{left:-6px}
+}
+@media (max-width:356px){
+  #studio .st-utils button[data-s=filmer]{padding:0 4px;gap:4px}
+  #studio .st-utils button{min-width:40px}
+  #st-logo{gap:7px;font-size:18px}
+  #st-logo img{width:32px}
+  #st-mixage button{font-size:13px;padding:0 9px}
+}
+@media (max-height:430px) and (orientation:landscape){
+  #studio.st-en-prise #st-prise{top:max(8px,env(safe-area-inset-top))}
+  #st-mixage{bottom:max(8px,env(safe-area-inset-bottom))}
+  #st-mixage button{min-height:38px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){#st-mixage button{transition:none}}

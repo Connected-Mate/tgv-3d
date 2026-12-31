@@ -22,7 +22,11 @@ Dans le studio, sélectionnez une motrice ou utilisez les flèches pour passer d
 
 Choisissez un train et un décor, puis cadrez la vue. Sur un navigateur compatible, **Filmer** enregistre dix secondes de mouvement à partir de ce cadrage. **Arrêter** permet d’écourter la prise. Regardez la vidéo avant de la télécharger en MP4 ou en WebM, selon le navigateur.
 
+Pour changer de décor pendant la prise, choisissez une seule rame. Touchez **Studio**, **Forêt** ou **Alpes**, ou utilisez les touches **1**, **2** et **3**. **Auto** enchaîne les trois lieux puis revient au point de départ. Le bouton **Filmer avec ce décor** permet de commencer sans attendre le chargement des autres lieux.
+
 La vidéo reprend les proportions de la fenêtre. Pour une prise verticale, orientez le téléphone en portrait avant de filmer. Seule la scène 3D est enregistrée, sans les commandes ni le son. La capture reste sur l’appareil.
+
+Pour préparer un montage de 15 secondes avec les trois rames, suivez le [guide de rendu en Full HD](forge/ARCHIVE.md#refaire-la-bande-annonce). Il inclut la trajectoire de la caméra et le contrôle de la boucle, en vertical et en paysage.
 
 Le studio simplifie les parties lointaines à partir de la troisième voiture. **Explorer la rame** ouvre le modèle détaillé, identique au GLB proposé dans la collection.
 

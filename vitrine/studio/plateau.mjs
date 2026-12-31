@@ -134,9 +134,23 @@ const fond=String.raw`
   }
 `
 
+export const lireCiel=`
+      uniform sampler2D image;
+      uniform float uDepart,taux,hauteur,attaque;
+      vec3 paysage(vec3 dir){
+        float u=atan(dir.z,dir.x)/6.283185307+uDepart;
+        float v=asin(clamp(dir.y,-1.,1.))/3.14159265+.5;
+        v+=hauteur*(1.-smoothstep(.47,.86,v));
+        vec3 c=texture2D(image,vec2(u,clamp(v,.0,1.))).rgb;
+        c*=taux;
+        c=mix(c,vec3(dot(c,vec3(.2126,.7152,.0722))),attaque);
+        return c;
+      }
+`
+
 // La brume de la rame doit se fondre dans le même dégradé que le sol
 // et la cyclo, y compris si la caméra regarde entre deux voitures.
-export function fondDeStudio(groupe){
+export function fondDeStudio(groupe,lointain){
   const materiaux=new Set()
   groupe.traverse(o=>{
     const m=o.material
@@ -146,7 +160,11 @@ export function fondDeStudio(groupe){
     m.customProgramCacheKey=()=>cle+'-studio'
     m.onBeforeCompile=function(code,r){
       avant.call(this,code,r)
+      Object.assign(code.uniforms,lointain)
       code.fragmentShader=`
+        #ifndef FOG_EXP2
+          ${lireCiel}
+        #endif
         float cloche(float x){return exp(-x*x);}
         ${degrade}
       `+code.fragmentShader.replace('#include <lights_fragment_begin>',`
@@ -168,11 +186,19 @@ export function fondDeStudio(groupe){
           #endif
         #endif
       `).replace('#include <fog_fragment>',`
-        #include <fog_fragment>
         #ifdef FOG_EXP2
+          #include <fog_fragment>
           vec3 axeVue=normalize(-vViewPosition*mat3(viewMatrix));
           vec3 cielDuStudio=linearToOutputTexel(vec4(horizon(axeVue),1.)).rgb;
           gl_FragColor.rgb=mix(gl_FragColor.rgb,cielDuStudio,smoothstep(25.,83.,vFogDepth));
+        #elif defined(USE_FOG)
+          // La lumière diffuse à l’horizon provient du même rayon que le
+          // panorama. La voie disparaît dans la prairie, pas dans du blanc.
+          if(vFogDepth>fogNear){
+            vec3 dirCiel=normalize(-vViewPosition*mat3(viewMatrix));
+            vec3 fondPaysage=linearToOutputTexel(vec4(paysage(dirCiel),1.)).rgb;
+            gl_FragColor.rgb=mix(gl_FragColor.rgb,fondPaysage,smoothstep(fogNear,fogFar,vFogDepth));
+          }
         #endif
       `)
     }

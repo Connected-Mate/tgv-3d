@@ -67,6 +67,7 @@ export class SceneStudio {
     this.loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
     this.rames=new Map()
     this.promesses=new Map()
+    this.lointain={image:{value:null},uDepart:{value:0},taux:{value:1},hauteur:{value:0},attaque:{value:0}}
     this.glace=new Objectif(this.rendu)
     this.plateau=plateau(this.rendu,this.scene,this.camera,!this.tactile)
     this.observateur=new ResizeObserver(()=>this.taille())
@@ -81,6 +82,8 @@ export class SceneStudio {
     this.canvas.addEventListener('webglcontextrestored',()=>location.reload())
   }
   taille(){
+    // Une rotation du téléphone ne doit pas changer la taille de la piste en cours.
+    if(this.prise)return
     const w=this.cadre.clientWidth,h=this.cadre.clientHeight
     if(!w||!h||w===this.w&&h===this.h)return
     this.w=w;this.h=h
@@ -101,7 +104,7 @@ export class SceneStudio {
         prolonger(groupe,spec)
         const feux=fanaux(groupe,spec)
         feux.regler(true,true)
-        fondDeStudio(groupe)
+        fondDeStudio(groupe,this.lointain)
         groupe.visible=false
         this.scene.add(groupe)
         this.rames.set(id,{groupe,spec,feux})
@@ -116,7 +119,7 @@ export class SceneStudio {
     const taches=liste.map(id=>this.importer(id))
     if(decor!=='studio'){
       taches.push(import('./exterieur.mjs').then(({Exterieur})=>{
-        this.milieu??=new Exterieur(this.scene,this.rendu,this.tactile)
+        this.milieu??=new Exterieur(this.scene,this.rendu,this.tactile,this.lointain)
         return this.milieu.charger(decor)
       }))
     }

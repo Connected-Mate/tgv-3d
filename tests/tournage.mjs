@@ -9,7 +9,7 @@ const {chromium,webkit}=createRequire(import.meta.url)(PLAYWRIGHT_PATH?resolve(P
 const adresse=new URL(process.argv[2]||'http://127.0.0.1:8000/')
 const navigateur=await (WEBKIT?webkit:chromium).launch(WEBKIT?{}:CHROME_PATH?{executablePath:CHROME_PATH}:{channel:'chrome'})
 const problemes=[]
-async function verifier(rame,decor,largeur,hauteur,complet){
+async function verifier(rame,decor,largeur,hauteur,complet,mode){
   const mobile=hauteur>largeur
   const p=await navigateur.newPage({viewport:{width:largeur,height:hauteur},deviceScaleFactor:mobile?2:1,isMobile:mobile,hasTouch:mobile})
   try{
@@ -26,6 +26,7 @@ async function verifier(rame,decor,largeur,hauteur,complet){
       console.log('Enregistrement non proposé par le navigateur, commande bien masquée')
       return
     }
+    await p.waitForTimeout(540)
     const depart=Date.now()
     const activer=e=>mobile?e.tap():e.click()
     const preuve=async etape=>{
@@ -34,10 +35,37 @@ async function verifier(rame,decor,largeur,hauteur,complet){
     }
     await preuve('avant')
     await activer(bouton)
-    await p.locator('#studio.st-discret #st-prise').waitFor({timeout:5000})
-    await p.waitForTimeout(complet?3800:1460)
-    await preuve('prise')
-    if(!complet)await activer(p.locator('#st-prise'))
+    await p.locator('#studio.st-discret #st-prise').waitFor({timeout:35000})
+    if(mode){
+      const barre=p.locator('#st-mixage')
+      await barre.waitFor()
+      if(mode==='auto')await activer(barre.locator('#st-auto'))
+      // Un geste de lecture en plein écran ne doit pas arrêter la prise.
+      if(mobile)await p.touchscreen.tap(largeur/2,hauteur/2)
+      else await p.mouse.click(largeur/2,hauteur/2)
+      assert(await p.locator('#st-prise').isVisible())
+      const voir=async monde=>{
+        await p.waitForFunction(k=>document.querySelector('#studio').dataset.decor===k,monde,{timeout:4800})
+        assert.equal(await barre.locator('[data-plan="'+monde+'"]').getAttribute('aria-pressed'),'true')
+      }
+      if(mode==='manuel'){
+        await p.waitForTimeout(1680)
+        await activer(barre.locator('[data-plan="foret"]'))
+      }
+      await voir('foret')
+      await preuve('prise')
+      if(mode==='manuel'){
+        await p.waitForTimeout(2720)
+        await p.keyboard.press('3')
+      }
+      await voir('alpes')
+      if(mode==='auto')await voir('studio')
+      assert.equal(await p.locator('#st-prise').isVisible(),true)
+    }else{
+      await p.waitForTimeout(complet?3800:1460)
+      await preuve('prise')
+      if(!complet)await activer(p.locator('#st-prise'))
+    }
     const dialogue=p.locator('#st-clip[open]')
     await dialogue.waitFor({timeout:22000})
     const delai=(Date.now()-depart)/1000
@@ -57,11 +85,56 @@ async function verifier(rame,decor,largeur,hauteur,complet){
     for(const nom of ['largeur','hauteur'])assert(bilan[nom]>150)
     assert(Math.abs(largeur/hauteur-bilan.largeur/bilan.hauteur)<.02)
     assert(bilan.taille>8192&&bilan.clair>74)
-    assert.match(bilan.nom,new RegExp('^tgv-3d-'+rame+'-'+decor+'\\.(webm|mp4)$'))
+    assert.match(bilan.nom,new RegExp('^tgv-3d-'+rame+'-'+(mode?'multi':decor)+'\\.(webm|mp4)$'))
     const mime=bilan.nom.endsWith('.mp4')?'video/mp4':'video/webm'
     assert(bilan.type.startsWith(mime))
     console.log(rame,decor,delai,JSON.stringify(bilan))
     await preuve('apres')
+    if(mode){
+      const rapport=await p.evaluate(async()=>{
+        const v=document.querySelector('#st-clip video'),photo=document.createElement('canvas')
+        photo.width=24;photo.height=12
+        const ctx=photo.getContext('2d',{willReadFrequently:true})
+        const lecture=[],instants=[1,3.8,6.65,9.52]
+        // Mesurer le quart supérieur au-dessus de la rame, à trois moments
+        // bien séparés. Le minuteur de la page ne suffit pas à valider le MP4.
+        await new Promise((ok,ko)=>{
+          if(typeof v.requestVideoFrameCallback!=='function')return ok()
+          const delai=setTimeout(()=>ko(new Error('Lecture vidéo incomplète')),22000)
+          const passage=(_,m)=>{
+            const t=m.mediaTime
+            if(t>=instants[lecture.length]){
+              ctx.drawImage(v,0,0,v.videoWidth,v.videoHeight*.22,0,0,24,12)
+              const px=ctx.getImageData(0,0,24,12).data
+              const teinte=[0,1,2].map(c=>Math.round(px.reduce((a,x,i)=>a+(i%4===c?x:0),0)/(px.length/4)))
+              lecture.push({t,teinte})
+            }
+            if(lecture.length<instants.length)v.requestVideoFrameCallback(passage)
+            else{clearTimeout(delai);ok()}
+          }
+          v.requestVideoFrameCallback(passage)
+          v.play().catch(ko)
+        })
+        return lecture
+      })
+      if(rapport.length){
+        assert(rapport.every((a,i)=>Math.abs(a.t-[1,3.8,6.65,9.52][i])<.9))
+        for(let i=0;i<3;i++){
+          const a=rapport[i].teinte,b=rapport[(i+1)%3].teinte
+          assert(Math.hypot(...a.map((x,j)=>x-b[j]))>15,JSON.stringify(rapport))
+        }
+        if(mode==='auto'){
+          const delta=rapport[0].teinte.map((x,j)=>x-rapport[3].teinte[j])
+          assert(Math.hypot(...delta)<28,JSON.stringify(rapport))
+        }
+        console.log('Trois décors décodés et fin de prise',JSON.stringify(rapport))
+      }
+      assert.equal(await p.locator('#st-mixage').isVisible(),false)
+      const dernier=mode==='auto'?'studio':'alpes'
+      assert.equal(await p.locator('#studio').getAttribute('data-decor'),dernier)
+      assert.equal(new URL(p.url()).searchParams.get('decor'),dernier==='studio'?null:dernier)
+      assert.equal(await p.locator('[data-monde="'+dernier+'"]').getAttribute('aria-pressed'),'true')
+    }
     const [f]=await Promise.all([p.waitForEvent('download',{timeout:12500}),activer(dialogue.locator('a'))])
     assert.equal(f.suggestedFilename(),bilan.nom)
     if(TGV_CONTROLE)await f.saveAs(join(TGV_CONTROLE,bilan.nom))
@@ -76,5 +149,8 @@ try{
   if(TGV_CONTROLE)await mkdir(TGV_CONTROLE,{recursive:true})
   await verifier('trio','studio',1280,720,true)
   await verifier('m','foret',390,844,false)
+  await verifier('duplex','studio',390,844,true,'manuel')
+  await verifier('atlantique','studio',1280,720,true,'auto')
   assert.deepEqual(problemes,[])
 }finally{await navigateur.close()}
+

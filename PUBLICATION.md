@@ -27,9 +27,9 @@ node --test tests/servir.test.mjs tests/etudes.test.mjs
 node servir.mjs
 ```
 
-Depuis un autre terminal, lancer `node tests/publication.mjs URL`, en remplaçant `URL` par l’adresse locale avec sa barre finale. Le test utilise Chrome et Playwright. La variable `PLAYWRIGHT_PATH` permet de réutiliser une installation existante. Contrôler les six pages statiques, l’ouverture d’une porte en 3D, les photos, le retour arrière et les téléchargements sur mobile.
+Depuis un autre terminal, lancer `node tests/publication.mjs URL`, en remplaçant `URL` par l’adresse locale avec sa barre finale. Le test utilise Chrome et Playwright. La variable `PLAYWRIGHT_PATH` permet de réutiliser une installation existante. Vérifier le studio et la capture locale avec `node tests/studio.mjs URL` et `node tests/tournage.mjs URL`. Contrôler les six pages statiques, l’ouverture d’une porte en 3D, les photos, le retour arrière et les téléchargements sur mobile.
 
-Relire les changements et vérifier l’identité publique du commit avant de les enregistrer dans `main`. Pour la [version téléchargeable](forge/ARCHIVE.md), rattacher `tgv-3d.zip`, `flotte.usdz` et `flotte.blend` au même commit, puis comparer leurs tailles et empreintes SHA-256 avant de publier.
+Relire les changements et vérifier l’identité publique du commit avant de les enregistrer dans `main`. Pour la [version téléchargeable](forge/ARCHIVE.md), rattacher `tgv-3d.zip`, `flotte.usdz`, `flotte.blend` et les [deux MP4 du studio](forge/ARCHIVE.md#refaire-la-bande-annonce) au même commit. Contrôler les tailles et empreintes SHA-256 des cinq fichiers avant de publier.
 
 ## Mettre à jour GitHub Pages
 

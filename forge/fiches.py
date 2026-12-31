@@ -55,7 +55,7 @@ def vignettes(r):
         if cle not in images:
             raise ValueError(f'Vue absente pour {nom} · {cle}')
         cible = url3d(r, 'photos', photo=cle)
-        vues.append(f"""<a href="../../{cible}">
+        vues.append(f"""<a href="../../planches/{cle}.webp" data-visite="../../{cible}">
           <img src="../../planches/{cle}-mini.webp" alt="{e(description)} · {nom}" width="1280" height="720" loading="lazy" decoding="async">
           <span>{e(titre)} <span aria-hidden="true">↗</span></span></a>""")
     return '\n'.join(vues)
@@ -124,6 +124,10 @@ def entete(titre, description, i, image, contenu, schema):
   <meta property="og:image:height" content="{2160 if i else 1080}">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{ld}</script>
+  <noscript><style>
+    #fiche a[href*="?rame="],#fiche .sommaire .action,#fiche .communs>a{{display:none}}
+    .indication{{margin:20px auto 0;color:var(--leger);font-size:15px}}
+  </style></noscript>
 </head>
 <body>
   <a class="saut" href="#fiche">Aller au contenu</a>
@@ -133,13 +137,17 @@ def entete(titre, description, i, image, contenu, schema):
     <a class="lien" href="{rel}rames/"{' aria-current="page"' if not i else ''}>Les cinq rames</a>
     <a href="{GIT}">GitHub <span aria-hidden="true">↗</span></a>
   </nav></header>
-  <main id="fiche" class="large">{contenu}</main>
+  <main id="fiche" class="large">
+    <noscript><p class="indication">Les photos et les téléchargements sont disponibles ici. Pour manipuler les modèles en 3D, activez JavaScript.</p></noscript>{contenu}</main>
   <footer><div class="large">
     <p>{CREDIT} Les maquettes sont des reconstitutions. Les noms et les marques restent la propriété de leurs titulaires.</p>
     <div><a href="{GIT}/blob/main/LICENCES.md">Licences et crédits</a>
     <a href="{GIT}/blob/main/FEUILLE-DE-ROUTE.md">Prochaines étapes</a>
     <a href="{GIT}/issues/new">Signaler un écart</a></div>
   </div></footer>
+  <script>
+    for (const lien of document.querySelectorAll('a[data-visite]')) lien.href = lien.dataset.visite
+  </script>
 </body>
 </html>
 """
@@ -176,6 +184,7 @@ def catalogue(rames):
     <section class="communs"><h2>Réunir les cinq rames</h2>
       <p>Les fichiers de flotte réunissent les cinq trains à la même échelle. Les rails et les caténaires sont fournis séparément.</p>
       <a class="action" href="../#fichiers">Télécharger la flotte</a>
+      <noscript><a class="action" href="{GIT}/releases/latest">Télécharger la flotte sur GitHub</a></noscript>
     </section>"""
     titre='Modèles 3D de TGV à télécharger en GLB, USDZ et Blender'
     desc='Comparez les TGV M, Duplex, Océane, Réseau et Atlantique en 3D. Cinq rames à l’échelle avec portes animées, intérieurs et voies séparées.'
@@ -218,7 +227,7 @@ def fiche(i,rames,texte,inventaire):
           <p class="chapô">{e(texte['intro'])}</p>
           <div class="actions"><a class="action" href="{rel}{url3d(r)}">Explorer en 3D <span aria-hidden="true">↗</span></a><a href="#telecharger">Télécharger</a></div>
         </div>
-        <a class="couverture" href="{rel}{url3d(r)}" aria-label="Manipuler le {nom} {n} en 3D">
+        <a class="couverture" href="{rel}{modele}" data-visite="{rel}{url3d(r)}" aria-label="Voir le {nom} {n}">
           <img width="3840" height="2160" src="{rel}{modele}" srcset="{rel}{studio(i)} 1280w, {rel}{modele} 3840w" sizes="(max-width: 800px) 94vw, 55vw" fetchpriority="high" alt="Vue de trois quarts du {nom}, rame {n}">
         </a>
       </div>
@@ -230,12 +239,12 @@ def fiche(i,rames,texte,inventaire):
       </dl>
       <div class="reportage">
         <section>
-          <a href="{rel}{vue}"><img loading="lazy" src="{rel}{photo}" width="1280" height="720" alt="{e(EXTERIEURS[i])} · {nom} {n}"></a>
+          <a href="{rel}{photo.replace('-mini.webp','.webp')}" data-visite="{rel}{vue}"><img loading="lazy" src="{rel}{photo}" width="1280" height="720" alt="{e(EXTERIEURS[i])} · {nom} {n}"></a>
           <h2>{e(texte['titre_detail'])}</h2><p>{e(texte['detail'])}</p>
           <a href="{rel}{vue}">Voir le détail en 3D <span aria-hidden="true">↗</span></a>
         </section>
         <section>
-          <a href="{rel}{url3d(r,espace=lieu)}"><img loading="lazy" src="{rel}{interieur}" width="1280" height="720" alt="{e(INTERIEURS[i])} · {nom} {n}"></a>
+          <a href="{rel}{interieur.replace('-mini.webp','.webp')}" data-visite="{rel}{url3d(r,espace=lieu)}"><img loading="lazy" src="{rel}{interieur}" width="1280" height="720" alt="{e(INTERIEURS[i])} · {nom} {n}"></a>
           <h2>À bord du {nom}</h2><p>{e(texte['interieur'])}</p>
           <a href="{rel}{url3d(r,espace=lieu)}">Visiter l’intérieur <span aria-hidden="true">↗</span></a>
         </section>

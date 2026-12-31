@@ -63,6 +63,10 @@ def adapter_html(nom, html, revision):
                           lambda m: f'href="{base}{m[1]}" target="_blank" rel="noopener"', html)
         if n != 2:
             raise ValueError("Liens de téléchargement incomplets dans " + nom)
+        # Sans JavaScript chaque image ouvre sa planche en pleine définition.
+        # Hors ligne, le chemin relatif du catalogue reste utilisable tel quel.
+        html = re.sub(r'href="\.\./\.\./(planches/[a-z0-9-]+\.webp)" data-visite=',
+                      lambda m: f'href="{base}{m[1]}" data-visite=', html)
         return html.replace(fiches.GIT + "/raw/refs/heads/main/", base)
     return html
 

@@ -182,7 +182,9 @@ function vegetation(groupe,type,r,tache,texture){
       else if(!foret && p<.33*(sec-.5))k=4+Math.floor(2*r())
       else if(p>1.015-.18*sec && nappe>.42)k=6+Math.floor(2*r())
       else k=Math.floor(4*r())
-      const ampleur=.33+.64*bordure+.34*lisse(d,5.1,10.3)
+      const retrait=foret ? .12 : .61
+      const hauteurLointaine=(1-retrait*lisse(d,5.3,16.5))*(1-.46*lisse(abs(x),14,44))
+      const ampleur=(.33+.64*bordure+.34*lisse(d,5.1,10.3))*hauteurLointaine
       const epi=k>=4 && k<8
       const h=(.15+.245*r())*(.63+.68*nappe)*ampleur*(k>=6 && k<=9 ? 1.19 : 1)
       const w=h*(.98+1.14*r())*(loin?1.54:1)*(epi?.68:1)
@@ -204,14 +206,14 @@ function vegetation(groupe,type,r,tache,texture){
     }
     if(foret){
       // Ourlet irrégulier entre le fossé et les premiers arbres.
-      const limite=Math.ceil((x1-x0)*(loin?7:22))
+      const limite=Math.ceil((x1-x0)*(loin?11:34))
       for(let j=0;j<limite;j++){
-        const x=x0+(x1-x0)*r(),z=cote*(10.3+6.84*r()+.75*sin(x*.939))
-        const h=(.46+.87*r())*(1+.35*sin(x*.78)-.18*cos(z*2.35))
+        const x=x0+(x1-x0)*r(),z=cote*(9.87+9.31*r()+.75*sin(x*.939))
+        const h=(.63+1.12*r())*(1+.38*sin(x*.78)-.18*cos(z*2.35))
         const w=h*(1.43+.75*r()),k=10+Math.floor(r()*6)
         const u=(k%4)*.25,v=.75-Math.floor(k/4)*.25
         const a=PI*r(),dx=cos(a)*w*.5,dz=sin(a)*w*.5,b=pos.length/3
-        const f=.24+.28*r()
+        const f=.189+.245*r()
         for(const s of [-1,1]){
           const xx=x+s*dx,zz=z+s*dz,yy=hauteur(type,xx,zz)-.19*h
           pos.push(xx,yy,zz,xx+.17*h,yy+h,zz)
@@ -251,3 +253,4 @@ export function talus(type='campagne'){
   groupe.pret=Promise.all(attentes)
   return groupe
 }
+
