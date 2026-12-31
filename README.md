@@ -28,9 +28,9 @@ Pour changer de décor pendant la prise, choisissez une seule rame. Touchez **St
 
 La vidéo reprend les proportions de la fenêtre. Pour une prise verticale, orientez le téléphone en portrait avant de filmer. Seule la scène 3D est enregistrée, sans les commandes ni le son. La capture reste sur l’appareil.
 
-**Du studio aux Alpes** · [Télécharger en paysage, 16:9](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.4/TGV-3D-paysage.mp4) · [Télécharger en vertical, 9:16](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.4/TGV-3D-vertical.mp4)
+**[Voir le film « Du studio aux Alpes »](https://connected-mate.github.io/tgv-3d/#film)** · [Télécharger en paysage, 16:9](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.4/TGV-3D-paysage.mp4) · [Télécharger en vertical, 9:16](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.4/TGV-3D-vertical.mp4)
 
-Les deux MP4 montrent le même tour des trois motrices en 15 secondes, en Full HD à 30 images par seconde et sans son. Ils se téléchargent séparément du ZIP. Retrouvez le [crédit à reprendre](LICENCES.md#du-studio-aux-alpes) et le [guide de rendu](forge/ARCHIVE.md#refaire-la-bande-annonce) pour modifier le trajet de la caméra ou créer une autre boucle.
+Les deux MP4 montrent le même tour des trois motrices en 15 secondes, en Full HD à 30 images par seconde et sans son. Les originaux se téléchargent séparément du ZIP. Le lecteur du site et la branche principale utilisent deux copies de lecture plus légères. On peut ralentir la vidéo et passer d’une image à l’autre avec les touches virgule et point. Retrouvez le [crédit à reprendre](LICENCES.md#du-studio-aux-alpes) et le [guide de rendu](forge/ARCHIVE.md#refaire-la-bande-annonce) pour modifier le trajet de la caméra ou créer une autre boucle.
 
 Le studio simplifie les parties lointaines à partir de la troisième voiture. **Explorer la rame** ouvre le modèle détaillé, identique au GLB proposé dans la collection.
 
@@ -163,7 +163,7 @@ Pour contrôler l’accueil, lancer le serveur puis exécuter `node tests/studio
 
 Pour vérifier la découpe, exécuter `node tests/reperer.test.mjs` puis `node --test tests/prelever.test.mjs`. Les tests parcourent les 53 éléments individuellement, puis contrôlent le remontage des cinq rames. `blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P tests/controle_prelevements.py` rouvre sept véhicules, puis compare les onze éléments du TGV M à la rame d’origine sur cinq images. Avec le serveur et Chrome ouverts, `node tests/elements.mjs http://127.0.0.1:8000/` contrôle aussi le téléchargement depuis la vitrine.
 
-Pour contrôler les deux MP4 de 15 secondes, enregistrez-les à côté du dossier du projet puis exécutez les commandes suivantes depuis la racine du dépôt.
+Avec le serveur local en marche, `node tests/lecture.mjs http://127.0.0.1:8000/` vérifie la lecture sans connexion extérieure, le changement de format, le pas image par image et la reprise après une erreur. Pour contrôler les deux originaux de 15 secondes, enregistrez-les à côté du dossier du projet puis exécutez les commandes suivantes depuis la racine du dépôt.
 
 ```sh
 python3 -B tests/bande-annonce.py paysage ../TGV-3D-paysage.mp4
