@@ -47,7 +47,7 @@ Pour animer la rame remontée, démarrer à la même image tous les clips de 12 
 
 ## Reprendre la flotte
 
-Les voies et les caténaires de `blender/flotte.blend` sont masquées à l’ouverture. `usdz/flotte.usdz` contient les cinq trains seuls. Pour compléter un clone, récupérer la [flotte USDZ de la version 1.3](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.3/flotte.usdz).
+Les voies et les caténaires de `blender/flotte.blend` sont masquées à l’ouverture. `usdz/flotte.usdz` contient les cinq trains seuls. Pour compléter un clone, récupérer la [flotte USDZ de la version 1.4](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.4/flotte.usdz).
 
 À partir de la version 1.2, chaque rame est sur la même voie dans les deux fichiers. Le changement de verticale inverse le signe de la coordonnée latérale. En reprenant une scène USDZ plus ancienne, vérifier la position des modèles autres que le TGV M avant de réutiliser les caméras.
 

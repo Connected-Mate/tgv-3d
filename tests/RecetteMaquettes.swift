@@ -384,7 +384,9 @@ final class RecetteMaquettes: NSObject, WKNavigationDelegate {
         try await verifier("""
             q('#fichiers:not([hidden]) [data-choisir=\(id)][aria-pressed=true]') &&
             image('.f-ouverture img','\(id)-studio-fond-motrice.webp') &&
-            q('.f-guide[download]') && q('.f-sections [data-nom="\(id)-poste.glb"]')
+            q('.f-guide[download]') && q('.f-sections [data-nom="\(id)-poste.glb"]') &&
+            ['vertical','paysage'].every(s => q('[data-film="'+s+'"]')?.href ===
+                new URL('TGV-3D-'+s+'.mp4',q('#f-archive').href).href)
             """)
         // Contrôler les ressources locales annoncées sans télécharger les maquettes.
         let bilan = try await vue?.callAsyncJavaScript(#"""

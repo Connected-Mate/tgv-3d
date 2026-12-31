@@ -115,7 +115,29 @@ try{
   }
   await s.locator('#navigation a[href="#fichiers"]').tap()
   await s.locator('#f-liste .f-ouverture').waitFor()
-  await verifier(s)
+  const archive=s.locator('#f-archive')
+  const edition=await archive.locator('small').innerText()
+  assert.match(edition,/^v\d+\.\d+$/)
+  const base='https://github.com/Connected-Mate/tgv-3d/releases/download/'+edition+'/'
+  assert.equal(await archive.getAttribute('href'),base+'tgv-3d.zip')
+  const videos=s.locator('#f-liste [data-film]')
+  assert.equal(await videos.count(),2)
+  for(const [nom,format] of [['paysage','16:9'],['vertical','9:16']]){
+    const a=s.locator('[data-film="'+nom+'"]')
+    assert.equal(await a.getAttribute('href'),base+'TGV-3D-'+nom+'.mp4')
+    assert.ok((await a.getAttribute('aria-label')).includes(format+' · MP4'))
+    assert.equal(await a.getAttribute('rel'),'noopener')
+  }
+  for(const [width,height] of [[1440,900],[1131,800],[790,820],[564,700],[390,844],[320,568],[844,390]]){
+    await s.setViewportSize({width,height})
+    await s.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))))
+    await verifier(s)
+    const visibles=await videos.evaluateAll(el=>el.every(a=>{
+      const r=a.getBoundingClientRect(), l=a.closest('li').getBoundingClientRect()
+      return r.width>=44&&r.height>=44&&r.left>=l.left-1&&r.right<=l.right+1&&a.scrollWidth<=a.clientWidth+1
+    }))
+    assert(visibles,'Téléchargements MP4 à '+width+' px')
+  }
   await s.locator('#navigation a[href="#photos"]').tap()
   await s.locator('#photos img[src]').first().waitFor()
   await verifier(s)
