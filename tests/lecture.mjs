@@ -150,6 +150,38 @@ async function essai(width,height,reduit=false,panne=false){
       assert.equal(await chapitres.first().getAttribute('aria-current'),'true')
       await bouton('vitesse').click()
       await etat(vertical,milieu(42),false,.5)
+      if(width===390){
+        // Simuler les modes natifs absents de certains navigateurs sans
+        // fenêtre. La vidéo, les métadonnées et le changement de taille sont réels.
+        const tourner=async(width,height)=>{
+          await page.setViewportSize({width,height})
+          await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>{
+            requestAnimationFrame(()=>requestAnimationFrame(r))
+          })))
+        }
+        await video.evaluate(v=>{
+          Object.defineProperty(document,'pictureInPictureElement',{configurable:true,value:v})
+          v.dispatchEvent(new Event('enterpictureinpicture'))
+        })
+        await tourner(height,width)
+        await etat(vertical,milieu(42),false,.5)
+        await video.evaluate(v=>{
+          delete document.pictureInPictureElement
+          v.dispatchEvent(new Event('leavepictureinpicture'))
+        })
+        await etat(!vertical,milieu(42),false,.5)
+        await video.evaluate(v=>{
+          Object.defineProperty(v,'webkitDisplayingFullscreen',{configurable:true,value:true})
+          v.dispatchEvent(new Event('webkitbeginfullscreen'))
+        })
+        await tourner(width,height)
+        await etat(!vertical,milieu(42),false,.5)
+        await video.evaluate(v=>{
+          delete v.webkitDisplayingFullscreen
+          v.dispatchEvent(new Event('webkitendfullscreen'))
+        })
+        await etat(vertical,milieu(42),false,.5)
+      }
       await page.setViewportSize({width:height,height:width})
       await etat(!vertical,milieu(42),false,.5)
       await cadrage()
