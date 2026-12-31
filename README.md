@@ -22,6 +22,8 @@ Dans le studio, sélectionnez une motrice ou utilisez les flèches pour passer d
 
 Choisissez un train et un décor, puis cadrez la vue. Sur un navigateur compatible, **Filmer** enregistre dix secondes de mouvement à partir de ce cadrage. **Arrêter** permet d’écourter la prise. Regardez la vidéo avant de la télécharger en MP4 ou en WebM, selon le navigateur.
 
+Vous pouvez choisir la rame, changer de décor et appuyer sur **Filmer** sans attendre entre les gestes. La prise commence dès que la sélection est prête. **Échap** annule un départ en attente.
+
 Pour changer de décor pendant la prise, choisissez une seule rame. Touchez **Studio**, **Forêt** ou **Alpes**, ou utilisez les touches **1**, **2** et **3**. **Auto** enchaîne les trois lieux puis revient au point de départ. Le bouton **Filmer avec ce décor** permet de commencer sans attendre le chargement des autres lieux.
 
 La vidéo reprend les proportions de la fenêtre. Pour une prise verticale, orientez le téléphone en portrait avant de filmer. Seule la scène 3D est enregistrée, sans les commandes ni le son. La capture reste sur l’appareil.
@@ -151,11 +153,11 @@ python3 -B forge/objectifs.py --check
 python3 -B forge/controle_portes.py glb forge/ouvrants.json
 ```
 
-L’[inventaire](vitrine/fichiers.json) donne la taille et l’empreinte SHA-256 de chaque modèle. Omettre `--sans-publication` pour exiger aussi les téléchargements de la version publiée. Les deux derniers contrôles utilisent NumPy. Sur macOS, le [contrôle WebKit](tests/RecetteMaquettes.swift) parcourt les cinq rames en deux formats. Le contrôle vérifie les 74 vues de chaque rame.
+L’[inventaire](vitrine/fichiers.json) donne la taille et l’empreinte SHA-256 de chaque modèle. Omettre `--sans-publication` pour exiger aussi les téléchargements de la version publiée. Les deux derniers contrôles utilisent NumPy. Sur macOS, le [contrôle WebKit](tests/RecetteMaquettes.swift) parcourt les cinq rames en deux formats. Il ouvre aussi le studio, déclenche un travelling en forêt, vérifie la vidéo lorsque WebKit le permet, puis parcourt les 74 vues de chaque rame.
 
 Le contrôle des marquages bordeaux compare les pixels des textures du TGV M, dans les trois formats et dans les deux fichiers réunissant la flotte. Il tient compte des bords adoucis des lettres blanches et ignore les zones entièrement transparentes. Il nécessite Pillow, NumPy et la commande `zstd`. Le test ignore la flotte USDZ si ce fichier distribué séparément est absent.
 
-Pour contrôler l’accueil, lancer le serveur puis exécuter `node tests/studio.mjs http://127.0.0.1:8000/`. Le test vérifie les trois motrices au clic, les cinq rames, les décors, les commandes, les liens vers les salons et le passage du portrait au paysage. `node tests/tournage.mjs http://127.0.0.1:8000/` contrôle la prise entière, l’arrêt manuel et la lecture du fichier téléchargé.
+Pour contrôler l’accueil, lancer le serveur puis exécuter `node tests/studio.mjs http://127.0.0.1:8000/`. Le test vérifie les trois motrices au clic, les cinq rames, les décors, les commandes, les liens vers les salons et le passage du portrait au paysage. `node tests/enchainements.mjs http://127.0.0.1:8000/` retarde le chargement de certaines rames pour contrôler les clics rapprochés, l’annulation et la reprise après une erreur. `node tests/tournage.mjs http://127.0.0.1:8000/` contrôle la prise entière, l’arrêt manuel et la lecture du fichier téléchargé.
 
 Pour vérifier la découpe, exécuter `node tests/reperer.test.mjs` puis `node --test tests/prelever.test.mjs`. Les tests parcourent les 53 éléments individuellement, puis contrôlent le remontage des cinq rames. `blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P tests/controle_prelevements.py` rouvre sept véhicules, puis compare les onze éléments du TGV M à la rame d’origine sur cinq images. Avec le serveur et Chrome ouverts, `node tests/elements.mjs http://127.0.0.1:8000/` contrôle aussi le téléchargement depuis la vitrine.
 

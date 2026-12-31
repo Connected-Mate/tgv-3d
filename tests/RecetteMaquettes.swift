@@ -81,6 +81,7 @@ final class RecetteMaquettes: NSObject, WKNavigationDelegate {
         return .allow
     }
 
+    func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) { charge = false }
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { charge = true }
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) { panne = error }
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) { panne = error }
@@ -123,6 +124,7 @@ final class RecetteMaquettes: NSObject, WKNavigationDelegate {
             fenetre.orderBack(nil)
             charge = false
             web.load(URLRequest(url: racine))
+            try await studio(nom)
             try await verifier("""
                 innerWidth === \(largeur) && innerHeight === \(hauteur) &&
                 document.querySelectorAll('#rames [data-rame]').length === 5 &&
@@ -134,6 +136,35 @@ final class RecetteMaquettes: NSObject, WKNavigationDelegate {
                 fflush(stdout)
             }
         }
+    }
+
+    private func studio(_ format: String) async throws {
+        etape = format + " · sélection de la motrice"
+        try await verifier("q('#studio.st-pret[data-modele=trio]') && cliquer('[data-choix=m]')")
+        try await verifier("q('#studio[data-modele=m]') && param('modele')==='m' && q('#st-raccord[hidden]')")
+        let filmer = try await vue?.evaluateJavaScript("document.querySelector('[data-s=filmer]').hidden === false") as? Bool == true
+        // Les deux clics ont lieu durant le même tour de la boucle événementielle.
+        // Le fond est encore en cours de chargement lors de la seconde commande.
+        etape = format + " · forêt et mouvement"
+        try await verifier("cliquer('[data-monde=foret]') && cliquer('[data-s=\(filmer ? "filmer" : "tour")]')")
+        try await verifier("q('#studio.st-discret[data-modele=m][data-decor=foret]') && param('decor')==='foret'")
+        if filmer {
+            etape = format + " · enregistrement et lecture du travelling"
+            try await verifier("q('#st-prise:not([hidden])') && cliquer('#st-auto')")
+            try await verifier("""
+                q('#st-clip[open] video')?.readyState >= 1 &&
+                q('#st-clip video').videoWidth>0 && q('#st-clip video').videoHeight>0 &&
+                q('#st-clip a[download]')?.download.startsWith('tgv-3d-m-multi.')
+                """)
+            try await verifier("cliquer('#st-clip [data-s=quitter]')")
+        } else {
+            try await vue?.evaluateJavaScript("window.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))")
+        }
+        try await verifier("q('#studio:not(.st-discret)[data-modele=m]') && !q('#st-clip[open]')")
+        print("OK · \(format) · trio, forêt, \(filmer ? "trois décors en vidéo" : "travelling")")
+        fflush(stdout)
+        etape = format + " · passage à la maquette complète"
+        try await verifier("cliquer('[data-page-st=volume]')")
     }
 
     private static let sonde = #"""
@@ -180,7 +211,7 @@ final class RecetteMaquettes: NSObject, WKNavigationDelegate {
         (() => {
           const {erreurs,q,param,modele,image,cliquer} = window.recette
           if (erreurs.length) return erreurs.join(' / ')
-          if (q('#repli:not([hidden]), body.indisponible')) return '3D indisponible'
+          if (q('#st-erreur:not([hidden]), #repli:not([hidden]), body.indisponible')) return '3D indisponible'
           return Boolean(\(test))
         })()
         """
