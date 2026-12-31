@@ -2,11 +2,21 @@
 
 **Projet et dépôt indépendants, sans affiliation avec le groupe SNCF.**
 
-[Explorer les rames en 3D](https://connected-mate.github.io/tgv-3d/) · [Télécharger les maquettes](https://connected-mate.github.io/tgv-3d/#fichiers) · [Voir les photos](https://connected-mate.github.io/tgv-3d/#photos) · [Licences et crédits](LICENCES.md)
+[Ouvrir le studio 3D](https://connected-mate.github.io/tgv-3d/) · [Télécharger les maquettes](https://connected-mate.github.io/tgv-3d/#fichiers) · [Voir les photos](https://connected-mate.github.io/tgv-3d/#photos) · [Licences et crédits](LICENCES.md)
 
 Cinq modèles 3D de TGV à explorer et à télécharger pour vos projets, en GLB, USDZ et Blender. Ouvrez les portes, inspectez la liaison entre la motrice et la première voiture ou entrez dans la cabine. Vous pouvez télécharger la flotte complète, une rame, une seule voiture ou les voies séparément.
 
-[![Le TGV M en studio](planches/m-studio-fond-motrice.webp)](https://connected-mate.github.io/tgv-3d/)
+[![Le Duplex, le TGV M et l’Atlantique côte à côte](vitrine/studio/affiches/trio.webp)](https://connected-mate.github.io/tgv-3d/)
+
+## Choisir un décor
+
+Dans le studio, sélectionnez une motrice ou utilisez les flèches pour passer d’une rame à l’autre. Faites glisser la scène pour tourner autour du train. La molette ou le pincement à deux doigts permettent de zoomer.
+
+- [TGV M en forêt](https://connected-mate.github.io/tgv-3d/?modele=m&decor=foret#studio)
+- [Atlantique dans les Alpes](https://connected-mate.github.io/tgv-3d/?modele=atlantique&decor=alpes#studio)
+- [Duplex en studio](https://connected-mate.github.io/tgv-3d/?modele=duplex#studio)
+
+**Espace** lance un travelling, **H** masque les commandes et **Échap** les rétablit. **Explorer la rame** ouvre le modèle complet. **À bord** donne accès aux intérieurs.
 
 ## Télécharger les modèles
 

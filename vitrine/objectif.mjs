@@ -2,15 +2,21 @@ import * as T from 'three'
 import {glsl as diffusion} from './fanaux.mjs'
 
 // Les positions en espace caméra sont reconstruites à partir du tampon
-// logarithmique. Le rayon des ombres de proximité est exprimé en mètres.
+// de profondeur, logarithmique dans la visite, classique en studio. Le rayon des ombres de proximité est exprimé en mètres.
 const fragment=`
   uniform sampler2D uScene,uProfondeur,uSol;
   uniform vec2 uPixels,uOuverture;
+  uniform vec2 uPlage;
   uniform float uLoin,uNuit,uReflet,uStudio,uPerspective,uSalle;
   varying vec2 vUv;
   ${diffusion}
   float lecture(vec2 uv) {
-    return exp2(texture2D(uProfondeur,uv).r*uLoin)-1.;
+    float p=texture2D(uProfondeur,uv).r;
+    #ifdef STUDIO_PERSPECTIVE
+      return uPlage.x*uPlage.y / (uPlage.y-p*(uPlage.y-uPlage.x));
+    #else
+      return exp2(p*uLoin)-1.;
+    #endif
   }
   vec3 rayonLocal(vec2 uv, float d){
     return vec3((2.*uv-1.)*uOuverture,-1.)*d;
@@ -96,8 +102,8 @@ for(const morceau of ['logdepthbuf_pars_vertex','logdepthbuf_pars_fragment']){
   T.ShaderChunk[morceau]=T.ShaderChunk[morceau].replace(/^(\s*)varying float vFragDepth;/m,'$1centroid varying float vFragDepth;')
 }
 
-export function creerRendu(tactile){
-  const options={alpha:true,powerPreference:'high-performance',logarithmicDepthBuffer:true,preserveDrawingBuffer:false}
+export function creerRendu(tactile,logarithmique=true){
+  const options={alpha:true,powerPreference:'high-performance',logarithmicDepthBuffer:logarithmique,preserveDrawingBuffer:false}
   if(tactile){
     // En HDR, seule la feuille plein écran arrive sur le canevas. La profondeur
     // et l'anticrénelage de la rame sont déjà calculés dans la cible hors écran.
@@ -124,12 +130,15 @@ export class Objectif{
     const sources=this.neutres=Array.from({length:3},()=>new T.Vector4(0,0,1,0))
     this.u={
       uScene:{value:null},uProfondeur:{value:null},uSol:{value:null},
-      uPixels:{value:new T.Vector2()},uOuverture:{value:new T.Vector2()},
+      uPlage:{value:new T.Vector2()},uPixels:{value:new T.Vector2()},uOuverture:{value:new T.Vector2()},
       uLoin:{value:1},uNuit:{value:0},uSalle:{value:0},uReflet:{value:0},
       uPerspective:{value:1},uStudio:{value:0},
+      uFanauxVoisins:{value:Array.from({length:6},()=>new T.Vector4(0,0,1,0))},
+      uBlancVoisin:{value:new T.Vector3(1,.838,.634)},
       uFanaux:{value:sources},uBlancFanal:{value:new T.Vector3(1,1,1)}
     }
     const m=new T.ShaderMaterial({
+      defines:renderer.capabilities.logarithmicDepthBuffer?{}:{STUDIO_PERSPECTIVE:1},
       depthTest:false,depthWrite:false,uniforms:this.u,
       vertexShader:'varying vec2 vUv; void main(){vUv=uv; gl_Position=vec4(position.xy,0.,1.);}',
       fragmentShader:fragment
@@ -171,9 +180,19 @@ export class Objectif{
     const u=this.u
     u.uFanaux.value=feux?.positions||this.neutres
     if(feux)u.uBlancFanal.value=feux.blanc
+    if(!r.capabilities.logarithmicDepthBuffer){
+      const voisins=modele.voisins||[]
+      for(let i=0;i<2;i++){
+        const autre=voisins[i]
+        autre?.actualiser(camera)
+        if(autre)u.uBlancVoisin.value.copy(autre.blanc)
+        for(let j=0;j<3;j++)u.uFanauxVoisins.value[3*i+j].copy(autre?.positions[j]||this.neutres[j])
+      }
+    }
     u.uNuit.value=Number(options.soir);u.uPerspective.value=Number(!vue.entier)
     u.uSalle.value=Number(vue.salle);u.uStudio.value=Number(!vue.salle)
     u.uLoin.value=Math.log2(1+camera.far)
+    u.uPlage.value.set(camera.near,camera.far)
     u.uOuverture.value.set(1/camera.projectionMatrix.elements[0],1/camera.projectionMatrix.elements[5])
     u.uReflet.value=0
     const reflet=!espace&&!vue.entier&&!options.voie&&camera.position.y>.22

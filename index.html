@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-revision="4e04e0dbe7821f7ebc71915d878123096b6a9be4">
+<html lang="fr" data-revision="38ee131243fa31cd43f86f226b0e5e5c01f83f2e">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,19 +7,19 @@
   <title>TGV 3D · Explorez cinq rames, du TGV Atlantique au TGV M</title>
   <link rel="sitemap" type="application/xml" href="sitemap.xml">
   <link rel="canonical" href="https://connected-mate.github.io/tgv-3d/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"TGV 3D","inLanguage":"fr","url":"https://connected-mate.github.io/tgv-3d/","description":"Visionneuse de cinq modèles de TGV avec portes animées, salles, cabines et téléchargements en GLB, USDZ et Blender.","applicationCategory":"DesignApplication","operatingSystem":"Navigateur compatible WebGL 2","isAccessibleForFree":true,"license":"https://opensource.org/license/mit","image":"https://connected-mate.github.io/tgv-3d/planches/m-studio-fond-motrice.webp","hasPart":{"@type":"CollectionPage","url":"https://connected-mate.github.io/tgv-3d/rames/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"TGV 3D","inLanguage":"fr","url":"https://connected-mate.github.io/tgv-3d/","description":"Studio 3D interactif avec cinq modèles de TGV, trois décors, portes animées, salles, cabines et téléchargements en GLB, USDZ et Blender.","applicationCategory":"DesignApplication","operatingSystem":"Navigateur compatible WebGL 2","isAccessibleForFree":true,"license":"https://opensource.org/license/mit","image":"https://connected-mate.github.io/tgv-3d/vitrine/studio/affiches/trio.webp","hasPart":{"@type":"CollectionPage","url":"https://connected-mate.github.io/tgv-3d/rames/"}}</script>
   <meta name="description" content="TGV M, Duplex, Océane, Réseau et Atlantique en 3D. Téléchargez les modèles pour Blender, en GLB ou USDZ. Projet et dépôt indépendants, sans affiliation avec le groupe SNCF.">
   <meta property="og:title" content="TGV 3D · Explorez cinq rames, du TGV Atlantique au TGV M">
-  <meta property="og:description" content="Cinq rames à explorer et à télécharger pour vos projets. Projet et dépôt indépendants, sans affiliation avec le groupe SNCF.">
+  <meta property="og:description" content="Choisissez votre TGV et changez de décor, du studio à la forêt et aux Alpes. Projet et dépôt indépendants, sans affiliation avec le groupe SNCF.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:url" content="https://connected-mate.github.io/tgv-3d/">
-  <meta property="og:image" content="https://connected-mate.github.io/tgv-3d/planches/m-studio-fond-motrice.webp">
-  <meta property="og:image:alt" content="Motrice du TGV M en trois dimensions">
+  <meta property="og:image" content="https://connected-mate.github.io/tgv-3d/vitrine/studio/affiches/trio.webp">
+  <meta property="og:image:alt" content="Le Duplex, le TGV M et l’Atlantique dans le studio TGV 3D">
   <meta name="robots" content="max-image-preview:large">
   <meta property="og:image:type" content="image/webp">
-  <meta property="og:image:width" content="3840">
-  <meta property="og:image:height" content="2160">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="vitrine/signe.svg" type="image/svg+xml">
   <link rel="preload" href="vitrine/manrope.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,13 +31,103 @@
   <link rel="stylesheet" href="vitrine/profil.css">
   <script type="importmap">{"imports":{"three":"./vitrine/three/three.module.min.js","three/addons/":"./vitrine/three/"}}</script>
   <link rel="modulepreload" href="vitrine/icones.mjs">
-  <link rel="modulepreload" href="vitrine/silhouettes.mjs">
   <link rel="preload" href="vitrine/collection.json" as="fetch" crossorigin>
-  <link rel="preload" href="vitrine/objectifs.json" as="fetch" crossorigin>
-  <script type="module" src="vitrine/collection.mjs"></script>
+  <script>
+    // Les liens vers un endroit précis de la collection restent prioritaires.
+    const lienCollection=['rame','espace','voiture','point','photo','etude','cadre','sens','portes','vue','ambiance','voie','catenaire','feux']
+    const ici=new URL(location.href)
+    if(ici.hash==='#studio'||(!ici.hash&&!lienCollection.some(k=>ici.searchParams.has(k)))){
+      document.documentElement.classList.add('sur-plateau')
+      document.querySelector('meta[name=theme-color]').content='#0c131d'
+    }
+  </script>
+  <link rel="stylesheet" href="vitrine/studio/studio.css">
+  <script type="module" src="vitrine/entree.mjs"></script>
   <noscript><style>#contenu,#navigation,.en-tete-droite{display:none}#rames{display:flex;flex-wrap:wrap;height:auto;margin-block:1.75rem}#entete{height:60px;padding-bottom:0}</style></noscript>
 </head>
 <body>
+  <main id="studio" aria-label="Studio TGV 3D">
+    <div id="st-cadre">
+      <div id="st-scene"></div>
+      <canvas id="st-raccord" hidden></canvas>
+      <div id="st-commande" class="st-affichage" aria-label="Choisir une rame">
+        <button data-choix="duplex"><i></i><span>Duplex</span></button>
+        <button data-choix="m"><i></i><span>TGV M</span></button>
+        <button data-choix="atlantique"><i></i><span>Atlantique</span></button>
+      </div>
+    </div>
+    <div class="st-bords st-affichage"></div>
+    <div id="st-haut" class="st-affichage">
+      <aside class="st-indep">Projet et dépôt indépendants, sans affiliation avec le groupe SNCF.</aside>
+      <header class="st-header">
+        <h1><a href="./" id="st-logo" aria-label="TGV 3D, accueil"><img src="vitrine/signe.svg" alt="" width="44" height="28"><span>TGV <strong>3D</strong></span></a></h1>
+        <nav aria-label="Navigation principale">
+          <a href="#studio" aria-current="page">Studio</a>
+          <a href="rames/" title="Les cinq rames">Modèles</a>
+          <a href="?rame=m#photos" data-page-st="photos">Photos</a>
+          <a href="?rame=m#fichiers" data-page-st="fichiers">Fichiers</a>
+        </nav>
+        <div class="st-utils">
+          <a class="st-social" href="https://github.com/Connected-Mate/tgv-3d" target="_blank" rel="noopener noreferrer" aria-label="Voir le dépôt GitHub"><i data-st="github"></i><span>GitHub</span></a>
+          <button data-s="aide" title="Commandes du studio" aria-label="Commandes du studio"><i data-st="aide"></i></button>
+          <button data-s="discret" title="Masquer l’interface (H)" aria-label="Masquer l’interface"><i data-st="cadre"></i></button>
+        </div>
+      </header>
+    </div>
+    <div id="st-wait" role="status">
+      <div><span class="st-phase">Ouverture du studio</span><span class="st-taux"></span></div>
+      <progress max="1" value=".03" aria-label="Chargement des trois rames"></progress>
+    </div>
+    <section id="st-bas" class="st-affichage" aria-label="Personnaliser la scène">
+      <div class="st-info">
+        <p id="st-ref"></p>
+        <div class="st-serie">
+          <button data-s="avant" class="st-fleche" title="Rame précédente" aria-label="Rame précédente"><i data-st="precedent"></i></button>
+          <h2 id="st-titre">Les trois rames</h2>
+          <button data-s="apres" class="st-fleche" title="Rame suivante" aria-label="Rame suivante"><i data-st="suivant"></i></button>
+        </div>
+        <div class="st-actions">
+          <a class="st-ouvrir" href="?rame=m#volume" data-page-st="volume">Explorer la rame <i data-st="fleche"></i></a>
+          <button class="st-retour" data-s="retour" title="Retrouver les trois rames du studio"><i data-st="retour"></i>Trio</button>
+          <a class="st-bord" href="?rame=m&amp;espace=salon-1#volume" data-page-st="bord">À bord</a>
+        </div>
+      </div>
+      <div class="st-milieux">
+        <h3>Décor</h3>
+        <div class="st-lieux" role="group" aria-label="Décor">
+          <button data-monde="studio" aria-pressed="true"><img data-st-src="vitrine/studio/affiches/studio.webp" width="336" height="182" alt=""><span>Studio</span></button>
+          <button data-monde="foret" aria-pressed="false"><img data-st-src="vitrine/studio/affiches/foret.webp" width="336" height="182" alt=""><span>Forêt</span></button>
+          <button data-monde="alpes" aria-pressed="false"><img data-st-src="vitrine/studio/affiches/alpes.webp" width="336" height="182" alt=""><span>Alpes</span></button>
+        </div>
+      </div>
+      <div class="st-film">
+        <button class="st-neutre" data-s="recentrer" aria-label="Recentrer la caméra" title="Recentrer (R)"><i data-st="reset"></i></button>
+        <button id="st-tour" data-s="tour" title="Voir le travelling (Espace)"><i data-st="lecture"></i><span>Travelling</span></button>
+      </div>
+    </section>
+    <div id="st-erreur" hidden>
+      <img loading="lazy" src="vitrine/studio/affiches/trio.webp" alt="Le Duplex, le TGV M et l’Atlantique dans le studio">
+      <div><h2>Le studio 3D est indisponible</h2><p>Les fiches, les photos et les modèles restent accessibles.</p>
+        <a href="rames/">Voir les cinq rames</a> <button data-s="relancer">Réessayer</button></div>
+    </div>
+    <div id="st-toast" role="status" hidden></div>
+    <dialog id="st-aide" aria-labelledby="st-guide">
+      <button class="st-fermer" data-s="fermer" aria-label="Fermer"><i data-st="fermer"></i></button>
+      <h2 id="st-guide">Dans le studio</h2>
+      <p>Sélectionnez une motrice ou utilisez les flèches. Choisissez un décor pour y voir cette rame. Depuis le trio, vous partirez avec le TGV M.</p>
+      <dl>
+        <dt>Regarder autour de la rame</dt><dd>Faites glisser un doigt ou la souris. Pincez ou utilisez la molette pour vous rapprocher. Avec deux doigts ou le bouton droit, déplacez le point de vue.</dd>
+        <dt>Monter à bord</dt><dd>Choisissez une rame, puis À bord. La visite complète permet d’ouvrir les portes et d’examiner l’intérieur.</dd>
+        <dt>Filmer</dt><dd>Appuyez sur Espace pour le travelling ou sur H pour masquer les commandes. Avec Échap ou un simple toucher, vous les retrouverez.</dd>
+        <dt>Revenir au début</dt><dd>R recentre la caméra. Le bouton Trio réunit les trois rames.</dd>
+      </dl>
+      <nav class="st-fiches" aria-label="Fiches des rames">
+        <a href="rames/tgv-m/">TGV M</a><a href="rames/tgv-duplex/">Duplex</a>
+        <a href="rames/tgv-atlantique/">Atlantique</a><a href="rames/tgv-oceane/">Océane</a>
+        <a href="rames/tgv-reseau/">Réseau</a>
+      </nav>
+    </dialog>
+  </main>
   <a class="acces" href="#contenu">Aller au contenu</a>
   <aside id="independance" aria-label="À propos du projet">
     <span>Projet et dépôt indépendants, sans affiliation avec le groupe SNCF.</span>
@@ -45,7 +135,7 @@
     <a class="code" target="_blank" rel="noopener noreferrer" href="https://github.com/Connected-Mate/tgv-3d" aria-label="Code source et crédits sur GitHub, nouvel onglet">GitHub<svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M4.5 4H12v7.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </aside>
   <header id="entete">
-    <a class="marque" href="#volume" aria-label="TGV 3D, retour au modèle"><img src="vitrine/signe.svg" alt="" width="44" height="28"><span><b>TGV</b> 3D</span></a>
+    <a class="marque" href="./" aria-label="TGV 3D, retour au studio"><img src="vitrine/signe.svg" alt="" width="44" height="28"><span><b>TGV</b> 3D</span></a>
     <nav id="navigation" aria-label="Collection">
       <a href="#volume"><i data-icone="vue"></i>Vue 3D</a>
       <a href="#photos"><i data-icone="image"></i>Photothèque</a>

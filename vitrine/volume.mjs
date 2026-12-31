@@ -55,7 +55,7 @@ function pistes(glb) {
   return liste
 }
 
-function coupon(glb) {
+export function coupon(glb) {
   const liste=new Map(),groupe=new T.Group()
   glb.scene.updateMatrixWorld(true)
   glb.scene.traverse(o=>{
@@ -84,6 +84,31 @@ function moduleVoie(glb,rame) {
   }
   return g
 }
+// La coque et son marquage peuvent couvrir des échantillons différents du
+// même pixel MSAA. Avec gl_FragDepth, le décalage matériel de la peinture
+// ne suffit plus. Compenser la pente sur un pixel, en mètres côté caméra.
+// Le plafond évite de faire ressortir la peinture au travers d’un obstacle
+// en vue rasante. Ne pas modifier le tampon lu pour les ombres de contact.
+function marquages(rame){
+  const vus=new Set()
+  rame.traverse(({material:m})=>{
+    if(!m?.isMeshStandardMaterial||!m.polygonOffset||m.depthWrite||vus.has(m))return
+    vus.add(m)
+    const cle=m.customProgramCacheKey()+'-marquage',avant=m.onBeforeCompile
+    m.customProgramCacheKey=()=>cle
+    m.onBeforeCompile=function(shader,gl){
+      avant.call(this,shader,gl)
+      shader.fragmentShader=shader.fragmentShader.replace('#include <logdepthbuf_fragment>',`
+        #ifdef USE_LOGARITHMIC_DEPTH_BUFFER
+          float marge=min(.04,fwidth(vViewPosition.z))+.00003;
+          gl_FragDepth=vIsPerspective==0. ? gl_FragCoord.z :
+            log2(max(1.,vFragDepth-marge))*logDepthBufFC*.5;
+        #endif
+      `)
+    }
+  })
+}
+
 export class Volume {
   constructor(plateau,retour) {
     this.plateau=plateau;this.retour=retour
@@ -247,6 +272,7 @@ export class Volume {
           objet.pistes=pistes(glb)
           objet.sources=preparer(glb.scene,!espace,spec)
           if(!espace){
+            marquages(glb.scene)
             objet.feux=fanaux(glb.scene,spec)
             objet.eclairage=eclairement(glb.scene,spec)
             objet.contreporte=contreporte(glb.scene,spec,objet.pistes)
