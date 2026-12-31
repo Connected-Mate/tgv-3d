@@ -176,7 +176,8 @@ export function fichiers({rame,rames,choisir,annoncer,position,choisirPiece}) {
             ${bandeAnnonce('vertical','Vertical','9:16',31324929)}
           </div></li>
       </ul>
-      <p class="f-placement"><a href="${depot}/blob/${edition}/LICENCES.md#du-studio-aux-alpes" target="_blank" rel="noopener">Crédit à reprendre pour la vidéo</a></p>
+      <p class="f-placement f-film-liens"><a id="f-lire" href="#film">${dessin('lecture',16)}Voir le film</a>
+        <a href="${depot}/blob/${edition}/LICENCES.md#du-studio-aux-alpes" target="_blank" rel="noopener">Crédit à reprendre pour la vidéo</a></p>
       ${titreModule('f-infra','Infrastructure')}<ul class="f-table">
         ${groupe(info,exts('voie'),'Voie ferrée','Module de 48 m · rails et ballast')}
         ${groupe(info,exts('catenaire'),'Caténaire','Module de 48 m · poteau et fils')}
@@ -212,7 +213,7 @@ export function fichiers({rame,rames,choisir,annoncer,position,choisirPiece}) {
   return ()=>{ferme=true;abort.abort();cadre.replaceChildren()}
 }
 
-const chapitres=[['atlantique',0],['reseau',9],['duplex',15],['oceane',24],['m',33]]
+const chapitresLongs=[['atlantique',0],['reseau',9],['duplex',15],['oceane',24],['m',33]]
 export function film({rames,annoncer}){
   const cadre=$('#film'),vue=matchMedia('(orientation:portrait)')
   const controle=new AbortController()
@@ -222,25 +223,41 @@ export function film({rames,annoncer}){
   const preparer=async()=>{
     const info=await tailles()
     if(signal.aborted)return
-    const paysage='films/flotte.mp4',tel='films/flotte-mobile.mp4'
-    if(!info[paysage]||!info[tel]){
-      cadre.innerHTML=`<div class="f-attente"><p class="reference">TGV 3D</p>
-        <h1>Les cinq TGV</h1><p>Le montage du film est en cours.</p>
-        <a class="bouton" href="#photos">${dessin('image')}Ouvrir la photothèque</a></div>`
-      return
-    }
-    cadre.innerHTML=`<div class="f-cinema">
-      <header><h1>Les cinq TGV</h1><span id="f-repere">48 s · 16 plans</span>
+    const boucle=!info['films/flotte.mp4']||!info['films/flotte-mobile.mp4']
+    const paysage=boucle?'vitrine/studio/boucles/paysage.mp4':'films/flotte.mp4'
+    const tel=boucle?'vitrine/studio/boucles/vertical.mp4':'films/flotte-mobile.mp4'
+    const titre=boucle?'Du studio aux Alpes':'Les cinq TGV'
+    const description=boucle?'15 s · sans son':'48 s · 16 plans'
+    const legende=boucle?'Le TGV M, le Duplex et l’Atlantique en studio, en forêt et dans les Alpes':
+      'Film muet de l’Atlantique à l’heure bleue du TGV M'
+    const cadence=boucle?30:25,derniere=boucle?449:1199
+    const chapitres=boucle?[['trio',0],['m',42/30],['duplex',203/30],['atlantique',305/30]]:chapitresLongs
+    const minutage=t=>boucle?(t.toFixed(1).replace('.',',')+' s'):'00:'+numero(t)
+    enCours=boucle&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.connection?.saveData
+    cadre.innerHTML=`<div class="f-cinema${boucle?' f-boucle':''}">
+      <header><h1>${titre}</h1><span id="f-repere">${description}</span>
       <div class="f-options"><div class="f-pas" role="group" aria-label="Image par image">
         <button type="button" aria-keyshortcuts="," aria-label="Image précédente" title="Image précédente (,)" id="f-moins">${dessin('imageMoins',18)}</button>
         <button type="button" aria-keyshortcuts="." aria-label="Image suivante" title="Image suivante (.)" id="f-plus">${dessin('imagePlus',18)}</button>
       </div><button class="filtre" id="f-alt">Changer de format</button>
       <button class="filtre" id="f-vitesse" title="Vitesse de lecture">1 ×</button>
       <a class="format" id="f-film-fichier" aria-label="Télécharger le film" download>${dessin('charge',18)}<span>Télécharger</span></a></div></header>
-      <video playsinline muted controls preload="metadata" aria-label="Film muet de l’Atlantique à l’heure bleue du TGV M"></video>
-      <nav class="f-plans" aria-label="Chapitres du film">${chapitres.map(([id,n])=>`<button data-debut="${n}"><span>00:${numero(n)}</span> ${nom(id)}</button>`).join('')}</nav></div>`
+      <div id="f-incident" role="status" hidden>
+        <p>${boucle?'Lecture impossible. Réessayez ou téléchargez le MP4 sur GitHub.':'La vidéo locale est indisponible.'}</p>
+        <button id="f-reessayer" type="button" class="filtre">Réessayer</button>
+        <a href="#fichiers">Fichiers</a>
+      </div>
+      <video playsinline muted controls preload="metadata" aria-label="${legende}"></video>
+      <nav class="f-plans" aria-label="Chapitres du film">${chapitres.map(([id,n])=>`<button data-debut="${n}"><span>${minutage(n)}</span> ${id==='trio'?'Le trio':nom(id)}</button>`).join('')}</nav></div>`
     lecteur=cadre.querySelector('video')
-    const cadence=25,derniere=1200-1,repere=$('#f-repere')
+    lecteur.loop=boucle
+    const repere=$('#f-repere'),incident=$('#f-incident')
+    const fichier=$('#f-film-fichier')
+    if(boucle){
+      fichier.removeAttribute('download')
+      fichier.target='_blank'
+      fichier.rel='noopener'
+    }
     const points=Array.from(cadre.querySelectorAll('[data-debut]'))
     const position=()=>charge?lecteur.currentTime:temps
     const image=()=>Math.min(derniere,Math.max(0,Math.floor(position()*cadence+.000001)))
@@ -252,8 +269,11 @@ export function film({rames,annoncer}){
         const rail=k.parentElement
         rail.scrollLeft=k.offsetLeft-(rail.clientWidth-k.offsetWidth)/2
       }
-      repere.textContent=(charge?lecteur.paused:!enCours)&&position()>0?
-        'Image '+(image()+1)+' / 1 200':'48 s · 16 plans'
+      const arret=(charge?lecteur.paused:!enCours)&&(position()>0||boucle)
+      const numero=(image()+1)+' / '+(boucle?'450':'1 200')
+      repere.textContent=arret?'Image '+numero:description
+      if(arret)repere.dataset.numero=numero
+      else delete repere.dataset.numero
     }
     const changer=()=>{
       // Ne pas reprendre le temps nul provisoire du nouveau décodeur si
@@ -265,28 +285,60 @@ export function film({rames,annoncer}){
       charge=false
       const cible=vertical?tel:paysage
       $('#f-alt').textContent=vertical?'Paysage':'Portrait'
-      $('#f-film-fichier').href=cible
-      lecteur.poster=cible.replace('.mp4','.jpg')
+      fichier.href=boucle?version+'TGV-3D-'+(vertical?'vertical':'paysage')+'.mp4':cible
+      fichier.setAttribute('aria-label','Télécharger '+titre+' · MP4 '+(vertical?'vertical':'paysage')+(boucle?' en pleine qualité sur GitHub':''))
+      incident.hidden=true
+      lecteur.hidden=false
+      lecteur.poster=boucle?'vitrine/studio/affiches/trio'+(vertical?'-mobile':'')+'.webp':cible.replace('.mp4','.jpg')
       lecteur.src=cible
       lecteur.defaultPlaybackRate=vitesse
       lecteur.load()
     }
+    // Une affiche extérieure au flux peut rester devant une vidéo mise en pause
+    // avant sa première lecture. L’enlever dès la première image décodée.
+    lecteur.addEventListener('loadeddata',()=>{
+      if(boucle&&lecteur.readyState>=2)lecteur.removeAttribute('poster')
+    },{signal})
     lecteur.addEventListener('loadedmetadata',()=>{
       if(lecteur.readyState===0)return
       charge=true
-      lecteur.currentTime=temps
+      if(temps>0)lecteur.currentTime=temps
       lecteur.playbackRate=vitesse
       if(enCours)lecteur.play().catch(()=>{})
       indiquer()
     },{signal})
-    lecteur.addEventListener('error',()=>{if(!signal.aborted)annoncer('Vidéo indisponible.')},{signal})
+    lecteur.addEventListener('error',()=>{
+      if(signal.aborted||!lecteur.error)return
+      charge=false
+      lecteur.hidden=true
+      incident.hidden=false
+    },{signal})
+    $('#f-reessayer').addEventListener('click',()=>{enCours=true;changer()},{signal})
     $('#f-alt').addEventListener('click',()=>{choix=true;vertical=!vertical;changer()},{signal})
     $('#f-vitesse').addEventListener('click',e=>{
       vitesse=vitesse===1?.5:vitesse===.5?.25:1
       lecteur.playbackRate=vitesse
       e.currentTarget.textContent=String(vitesse).replace('.',',')+' ×'
     },{signal})
-    vue.addEventListener('change',()=>{if(!choix){vertical=vue.matches;changer()}},{signal})
+    // Une tablette presque carrée laisse davantage de place au format
+    // horizontal une fois déduites les commandes. Garder le choix manuel.
+    const formatAuto=()=>{
+      const w=lecteur.clientWidth,h=lecteur.clientHeight
+      if(!boucle||!w||!h||Math.abs(w/h-1)<.12)return vue.matches
+      return w<h
+    }
+    const adapter=()=>{
+      if(choix||lecteur.hidden||document.fullscreenElement===lecteur||lecteur.webkitDisplayingFullscreen)return
+      const sens=formatAuto()
+      if(sens!==vertical){vertical=sens;changer()}
+    }
+    if(boucle&&window.ResizeObserver){
+      vertical=formatAuto()
+      const taille=new ResizeObserver(adapter)
+      taille.observe(lecteur)
+      signal.addEventListener('abort',()=>taille.disconnect(),{once:true})
+    }
+    vue.addEventListener('change',adapter,{signal})
     const aller=(t,jouer)=>{
       temps=t
       enCours=jouer

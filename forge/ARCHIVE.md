@@ -2,7 +2,7 @@
 
 Depuis la racine du dépôt, après le commit, placer la flotte de la publication correspondante dans `usdz/flotte.usdz`. Utiliser Python 3.9 ou plus récent et Git. Prévoir 2 Gio libres sur un volume acceptant les liens physiques.
 
-Pour l’édition sans film, exécuter les tests, le contrôle puis la création du ZIP avec les commandes suivantes.
+Pour l’édition avec le studio et sa boucle de 15 secondes, exécuter les tests, le contrôle puis la création du ZIP avec les commandes suivantes.
 
 ```sh
 python3 -B tests/test_archive.py
@@ -10,9 +10,9 @@ python3 -B forge/archive.py --sans-film
 python3 -B forge/archive.py --sans-film ../tgv-3d.zip
 ```
 
-Le mode `--sans-film` exige 43 GLB, 44 USDZ et 13 fichiers Blender. Les deux MP4 doivent être absents du disque, de HEAD et du manifeste. Les affiches JPG doivent aussi être absentes de HEAD. Ce mode ne retire aucun fichier d’une édition avec films.
+Le mode `--sans-film` exclut la visite longue de 48 secondes. Il exige 43 GLB, 44 USDZ et 13 fichiers Blender. Les vidéos de la visite longue dans `films/` doivent être absentes du disque, de HEAD et du manifeste. Leurs affiches JPG doivent aussi être absentes de HEAD. Ce mode ne retire aucun fichier. Les deux copies légères dans `vitrine/studio/boucles/` font partie de la visionneuse dans les deux éditions.
 
-Pour l’édition avec les deux films, utiliser le mode par défaut.
+Pour ajouter les deux cadrages de la visite longue, utiliser le mode par défaut.
 
 ```sh
 python3 -B forge/archive.py
@@ -30,6 +30,18 @@ Dans les deux éditions, les tailles et les empreintes SHA-256 des 100 modèles 
 Le filtre refuse les liens symboliques, les chemins inattendus et certains motifs de données privées. Relire les sources avant diffusion reste nécessaire.
 
 Le programme relit toutes les entrées, contrôle leur CRC et leur SHA-256, puis affiche le SHA-256 du ZIP et la révision. Conserver cette somme pour vérifier le téléchargement. La limite est strictement inférieure à 2 Gio. Après extraction, lancer `node servir.mjs` depuis le dossier `tgv-3d`.
+
+## Préparer la lecture locale
+
+Les deux téléchargements de la bande-annonce sur GitHub restent en pleine qualité. La vitrine inclut deux copies à débit réduit, en conservant les 450 images dans chaque format Full HD. La lecture n’utilise aucun service externe, y compris depuis un clone. Le ZIP historique de la version 1.4 précède l’ajout de ces copies.
+
+Placer les originaux `TGV-3D-vertical.mp4` et `TGV-3D-paysage.mp4` dans le même dossier. Cette commande prépare les deux copies et vérifie leur cadence, les coupes, la continuité de la boucle et le budget de 15 Mo pour la paire. Elle requiert Python, FFmpeg avec libx264 et FFprobe.
+
+```sh
+python3 -B forge/boucles.py ../originaux ../boucles
+```
+
+Vérifier le résultat avant de mettre à jour `vitrine/studio/boucles/`. Relancer ensuite le contrôle du lecteur avec `node tests/lecture.mjs http://127.0.0.1:8000/`.
 
 ## Refaire la bande-annonce
 

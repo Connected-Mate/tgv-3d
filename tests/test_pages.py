@@ -36,6 +36,8 @@ class Pages(unittest.TestCase):
                          apercus | {"vitrine/studio/terrain/feuillu.glb"})
         self.assertEqual({n for n in inclus if n.startswith("forge/")}, {"forge/PHOTOGRAPHIES.md"})
         self.assertTrue(pages.archive.STUDIO <= inclus)
+        self.assertEqual({n for n in inclus if n.endswith(".mp4")}, pages.archive.BOUCLES)
+        self.assertLessEqual(sum((RACINE/n).stat().st_size for n in pages.archive.BOUCLES), 15_000_000)
         self.assertEqual(sum(n.endswith(".html") for n in inclus), 7)
         self.assertTrue({"index.html", "sitemap.xml", "rames/catalogue.css",
                          "vitrine/collection.json", "vitrine/fichiers.json"} <= inclus)
@@ -47,7 +49,8 @@ class Pages(unittest.TestCase):
                     "planches/m-studio-fond-motrice.webp", "rames/tgv-m/index.html", "sitemap.xml",
                     "glb/voie.glb", "forge/PHOTOGRAPHIES.md", "vitrine/studio/modeles/duplex.glb",
                     "vitrine/studio/terrain/feuillu.glb", "vitrine/studio/panoramas/foret.hdr",
-                    "vitrine/studio/panoramas/alpes.webp", "vitrine/studio/affiches/trio-mobile.webp"):
+                    "vitrine/studio/panoramas/alpes.webp", "vitrine/studio/affiches/trio-mobile.webp",
+                    "vitrine/studio/boucles/paysage.mp4", "vitrine/studio/boucles/vertical.mp4"):
             with self.subTest(nom=nom):
                 self.assertIn(nom, self.noms)
                 with self.assertRaises(ValueError):
@@ -55,7 +58,8 @@ class Pages(unittest.TestCase):
 
     def test_fichier_prive(self):
         for nom in ("vitrine/studio/modeles/perso.glb", "vitrine/studio/affiches/perso.webp",
-                    "vitrine/studio/panoramas/source.hdr", "vitrine/studio/.DS_Store", "glb/perso.glb"):
+                    "vitrine/studio/panoramas/source.hdr", "vitrine/studio/.DS_Store", "glb/perso.glb",
+                    "vitrine/studio/boucles/brouillon.mp4", "vitrine/studio/boucles/perso.mp4"):
             with self.subTest(nom=nom), self.assertRaises(ValueError):
                 pages.choisir(self.noms | {nom}, self.collection)
 

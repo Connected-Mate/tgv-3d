@@ -88,7 +88,8 @@ class Archive(unittest.TestCase):
             self.assertEqual(z.read(archive.PREFIXE + archive.FLOTTE), b"x" * 101)
             self.assertEqual(z.getinfo(archive.PREFIXE + "glb/0.glb").compress_type, zipfile.ZIP_DEFLATED)
             self.assertEqual(sum("/planches/" in nom for nom in z.namelist()), 1120)
-            self.assertEqual(sum(nom.endswith(".mp4") for nom in z.namelist()), 2)
+            self.assertEqual({nom.removeprefix(archive.PREFIXE) for nom in z.namelist() if nom.endswith(".mp4")},
+                             archive.BOUCLES | archive.FILMS)
         with self.assertRaises(FileExistsError):
             archive.construire(self.racine, self.zip)
 
@@ -104,6 +105,7 @@ class Archive(unittest.TestCase):
             self.assertEqual(sum(k.startswith("glb/") for k in noms), 43)
             self.assertEqual(sum(k.endswith(".glb") for k in noms), 49)
             self.assertTrue(archive.STUDIO <= noms)
+            self.assertEqual({nom for nom in noms if nom.endswith(".mp4")}, archive.BOUCLES)
             self.assertFalse(any(k.startswith("films/") for k in noms))
             self.assertEqual(sum(k.startswith("planches/") for k in noms), 1120)
             self.assertTrue(archive.PUBLICATION | archive.PAGES | archive.RACINE <= noms)

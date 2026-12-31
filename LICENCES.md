@@ -20,7 +20,7 @@ Les cinq aperçus du studio dans `vitrine/studio/modeles/` reprennent la motrice
 
 ### Du studio aux Alpes
 
-Les deux versions du film de 15 secondes, [paysage](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.4/TGV-3D-paysage.mp4) et [verticale](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.4/TGV-3D-vertical.mp4), sont des rendus de synthèse de la collection, diffusés séparément du ZIP. Pour les partager sans modification, vous pouvez reprendre ce crédit.
+Les deux versions du film de 15 secondes, [paysage](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.4/TGV-3D-paysage.mp4) et [verticale](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.4/TGV-3D-vertical.mp4), sont des rendus de synthèse de la collection, diffusés séparément du ZIP. Les copies de lecture dans `vitrine/studio/boucles/` sont sous la même licence. Pour les partager sans modification, vous pouvez reprendre ce crédit.
 
 > Du studio aux Alpes · [Alexandre Cormeraie · TGV 3D](https://github.com/Connected-Mate/tgv-3d), © 2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Décors et crédits](https://github.com/Connected-Mate/tgv-3d/blob/v1.4/LICENCES.md#ressources-tierces).
 

@@ -36,6 +36,7 @@ private enum Projet {
 
 private enum Page: String, CaseIterable {
     case accueil = "/"
+    case volume = "/#volume"
     case photos = "/#photos"
     case fichiers = "/#fichiers"
     case film = "/#film"
@@ -193,9 +194,10 @@ private final class SansRedirection: NSObject, URLSessionTaskDelegate {
             item.image = NSImage(systemSymbolName: dessin, accessibilityDescription: nil)
         }
         menu.addItem(.separator())
-        ajouter("Ouvrir la collection", "house", #selector(accueil), "o")
+        ajouter("Ouvrir le studio", "house", #selector(accueil), "o")
+        ajouter("Explorer les cinq TGV", "cube", #selector(volume), "3")
         ajouter("Voir les photos", "photo.on.rectangle", #selector(photos), "p")
-        ajouter("Choisir un fichier 3D", "cube", #selector(fichiers), "f")
+        ajouter("Télécharger les modèles et les vidéos", "arrow.down.circle", #selector(fichiers), "f")
         ajouter("Voir le film", "film", #selector(film), "v")
         menu.addItem(.separator())
         menu.addItem(withTitle: "Dans le Finder", action: nil, keyEquivalent: "").isEnabled = false
@@ -253,6 +255,7 @@ private final class SansRedirection: NSObject, URLSessionTaskDelegate {
     }
 
     @objc private func accueil() { ouvrir(.accueil) }
+    @objc private func volume() { ouvrir(.volume) }
     @objc private func photos() { ouvrir(.photos) }
     @objc private func fichiers() { ouvrir(.fichiers) }
     @objc private func film() { ouvrir(.film) }

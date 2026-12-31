@@ -29,9 +29,12 @@ PUBLICATION = {"FEUILLE-DE-ROUTE.md", "CONTRIBUTING.md", "PUBLICATION.md", "site
 PAGES = {"rames/index.html", "rames/catalogue.css", "rames/textes.json"} | {
     f"rames/tgv-{rame}/index.html" for rame in RAMES
 }
+# La boucle de consultation reste locale, y compris sans la visite de 48 secondes.
+BOUCLES = {f"vitrine/studio/boucles/{sens}.mp4" for sens in ("paysage", "vertical")}
 # Les aperçus et le feuillu ne font pas partie des modèles téléchargeables.
 STUDIO = (
     {f"vitrine/studio/modeles/{rame}.glb" for rame in RAMES}
+    | BOUCLES
     | {"vitrine/studio/terrain/feuillu.glb"}
     | {f"vitrine/studio/terrain/{carte}.webp" for carte in ("chemin", "chemin-n", "pre", "pre-n", "herbier")}
     | {f"vitrine/studio/panoramas/{decor}.{ext}" for decor in ("foret", "alpes") for ext in ("hdr", "webp")}
@@ -128,7 +131,7 @@ def plan(racine, *, sans_film=False):
         raise ValueError("La flotte USDZ doit rester hors Git.")
     fichiers[FLOTTE] = ("100644", None)
     if sans_film and CINEMA.intersection(fichiers):
-        raise ValueError("Aucun film ni aucune affiche dans HEAD avec --sans-film.")
+        raise ValueError("Aucun montage de 48 s ni aucune affiche associée dans HEAD avec --sans-film.")
     requis = REQUIS - CINEMA if sans_film else REQUIS
     if PAGES.intersection(fichiers):
         requis = requis | PAGES
@@ -230,14 +233,14 @@ def construire(racine, destination=None, *, sans_film=False):
         if chemin:
             os.link(chemin, destination)  # Publication atomique sans écrasement.
             print(f"{code}  {destination.name}")
-        contenu = "modèles sans film" if sans_film else "modèles et films"
-        print(f"{commit} • {len(sommes)} fichiers • {len(manifeste)} {contenu}")
+        contenu = "modèles et boucle de 15 s" if sans_film else "modèles, boucle et visite de 48 s"
+        print(f"{commit} • {len(sommes)} fichiers • {len(manifeste.keys() - FILMS)} {contenu}")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--sans-film", action="store_true",
-                        help="exiger les 100 modèles et toutes les vues, sans film ni affiche")
+                        help="exiger les 100 modèles et la boucle, sans visite de 48 s ni affiche associée")
     parser.add_argument("--racine", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("destination", type=Path, nargs="?", help="ZIP hors dépôt. Sans argument, contrôle seul.")
     args = parser.parse_args()

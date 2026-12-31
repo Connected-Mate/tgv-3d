@@ -11,7 +11,7 @@ zsh forge/mac/build.zsh
 
 Le contrôle démarre une seule instance de `servir.mjs`, compare la réponse HTTP à la page d’accueil, vérifie les trois dossiers de maquettes et confirme l’arrêt du serveur. Les ancres de navigation sont interprétées par le navigateur lors de l’utilisation normale.
 
-Double-cliquez sur **Collection TGV**. Le navigateur par défaut affiche la collection. Le train dans la barre des menus donne accès aux photos, aux fichiers et au film, ainsi qu’aux dossiers Blender, USDZ et GLB dans le Finder. Choisissez **Arrêter le serveur et quitter** pour libérer le port local.
+Double-cliquez sur **Collection TGV**. Le navigateur par défaut affiche le studio. Le train dans la barre des menus permet d’explorer les cinq rames, de consulter les photos, de voir le film et de récupérer les fichiers. Les dossiers Blender, USDZ et GLB s’ouvrent dans le Finder. La visite en 3D, les albums et les deux formats de la boucle de 15 secondes restent disponibles hors ligne. Les téléchargements depuis GitHub nécessitent une connexion. Choisissez **Arrêter le serveur et quitter** pour libérer le port local.
 
 Le serveur écoute uniquement sur `127.0.0.1`, sur un port attribué par macOS. L’application recherche la collection à côté d’elle, dans le dossier voisin `tgv-3d` ou `Collection 3D`, puis jusqu’à deux niveaux au-dessus.
 
