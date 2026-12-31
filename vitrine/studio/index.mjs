@@ -25,7 +25,7 @@ export async function lancer(root,echec){
   const aide=$('#st-aide'),charge=$('#st-wait'),raccord=$('#st-raccord')
   const boutons=tous('[data-choix]'),decors=tous('[data-monde]')
   const params=new URLSearchParams(location.search)
-  let numero=0,modele='',decor='',film=false,preparation=false,depart,finToast,regard=false,enCours='',animer
+  let numero=0,modele='',decor='',film=false,preparation=false,depart,finToast,regard=false,enCours=null,animer
   const entree=liste.includes(params.get('modele'))?params.get('modele'):'trio'
   const parc=mondes.includes(params.get('decor'))?params.get('decor'):'studio'
   for(const i of tous('[data-st]'))i.innerHTML=ico(i.dataset.st,['lecture','retour','fleche'].includes(i.dataset.st)?17:20)
@@ -44,7 +44,14 @@ export async function lancer(root,echec){
     for(const n of tous('.st-affichage'))n.inert=b
     toast('')
   }
+  function differer(suite){
+    if(!enCours)return
+    enCours.suite=suite
+    $('.st-phase').textContent=suite==='filmer'?'Préparation de la prise':suite==='tour'?'Préparation du travelling':enCours.titre
+    if(suite)charge.hidden=false
+  }
   function arreter(){
+    differer(null)
     const enPrise=scene.prise
     if(preparation){preparation=false;numero++}
     prise.terminer();mixeur.fermer()
@@ -76,7 +83,10 @@ export async function lancer(root,echec){
   }
   function changement(quoi){
     if(quoi==='image')repere()
-    if(quoi==='toucher'&&film)arreter()
+    if(quoi==='toucher'){
+      if(film||enCours?.suite)arreter()
+      couper()
+    }
     if(quoi==='perte'){arreter();echec(new Error('Le contexte WebGL a été perdu'))}
   }
   const scene=new SceneStudio($('#st-scene'),info,changement)
@@ -86,7 +96,10 @@ export async function lancer(root,echec){
     root.dataset.decor=nom
     prise.lieu(nom)
   })
-  const prochain=pas=>liste[(liste.indexOf(modele)+pas+liste.length)%liste.length]
+  // Les gestes suivants portent sur la dernière demande, même si sa maquette
+  // ou son panorama est encore en téléchargement.
+  const souhaite=()=>enCours??{id:modele,monde:decor}
+  const prochain=pas=>liste[(liste.indexOf(souhaite().id)+pas+liste.length)%liste.length]
   function afficher(){
     const trio=modele==='trio', r=trio?info.m:info[modele]
     root.classList.toggle('trio',trio)
@@ -106,9 +119,14 @@ export async function lancer(root,echec){
     if(!trio||u.hash)u.hash='studio'
     history.replaceState(null,'',u)
   }
+  function couper(){
+    if(!animer)return
+    animer.onfinish=null
+    animer.cancel();animer=null
+    raccord.hidden=true;raccord.width=1;raccord.height=1
+  }
   function instantane(){
     if(!modele||reduit()||scene.perte)return false
-    animer?.cancel()
     scene.tracer()
     raccord.width=scene.canvas.width;raccord.height=scene.canvas.height
     const ctx=raccord.getContext('2d')
@@ -118,18 +136,22 @@ export async function lancer(root,echec){
   }
   function fondre(){
     animer=raccord.animate([{opacity:1},{opacity:0}],{duration:420,easing:'ease-in-out'})
-    animer.onfinish=()=>{raccord.hidden=true;raccord.width=1;raccord.height=1}
+    animer.onfinish=couper
   }
   async function choisir(id,monde,initial=false){
     if(!liste.includes(id)||!mondes.includes(monde))return
     if(id==='trio'&&monde!=='studio')id='m'
     if(modele===id&&decor===monde&&!enCours){if(!film)scene.recentrer();return}
-    const n=++numero
-    enCours=id
+    if(enCours?.id===id&&enCours.monde===monde)return
     arreter()
+    const n=++numero
+    const titre=initial?'Ouverture du studio':modele!==id?(id==='trio'?'Les trois rames':info[id].name):({foret:'La forêt',alpes:'Les Alpes',studio:'Le studio'}[monde])
+    const demande={id,monde,titre,suite:null}
+    enCours=demande
     const signal=()=>{if(numero===n)charge.hidden=false}
     const alerte=initial?0:setTimeout(signal,380)
-    $('.st-phase').textContent=initial?'Ouverture du studio':({foret:'La forêt',alpes:'Les Alpes',studio:'Le studio'}[monde])
+    $('.st-phase').textContent=titre
+    toast('')
     function suivi(f){
       if(numero!==n)return
       const pct=Math.min(.99,.06+.94*f)
@@ -139,7 +161,10 @@ export async function lancer(root,echec){
     try{
       await scene.preparer(id,monde,suivi)
       if(numero!==n)return
-      const photo=instantane(),garde=modele===id&&decor!==monde
+      // Un fondu garde les rails et la rame en place lors d’un changement
+      // de décor. Deux nez cadrés sous des angles différents se superposeraient.
+      couper()
+      const garde=modele===id&&decor!==monde,photo=garde&&instantane()
       modele=id;decor=monde
       scene.installer(id,monde,garde)
       afficher()
@@ -152,20 +177,27 @@ export async function lancer(root,echec){
       if(initial)throw err
       console.warn(err)
       toast('Ce décor ou cette rame est indisponible. Réessayez dans un instant.')
+      return
     }finally{
       if(alerte)clearTimeout(alerte)
-      if(numero===n){charge.hidden=true;enCours=''}
+      if(numero===n){charge.hidden=true;enCours=null}
     }
+    if(demande.suite&&!document.hidden&&!aide.open&&!prise.lecture.open&&!scene.perte)
+      return travelling(demande.suite==='filmer')
   }
   async function travelling(filmer=false){
     if(film||preparation){arreter();return}
-    if(!modele||enCours)return
+    if(!modele)return
+    if(enCours){
+      const suite=filmer?'filmer':'tour'
+      differer(enCours.suite===suite?null:suite)
+      return
+    }
+    couper()
     if(filmer){
       const n=++numero
       preparation=true;scene.prise=true
       scene.orbite.enabled=false;masquer(true)
-      animer?.cancel();raccord.hidden=true
-      raccord.width=1;raccord.height=1
       const plusieurs=await mixeur.preparer()
       if(n!==numero||!preparation)return
       preparation=false
@@ -192,7 +224,7 @@ export async function lancer(root,echec){
   function actu(action){
     if(action==='quitter')return prise.lecture.close()
     if(action==='fermer')return aide.close()
-    if(action==='aide')return aide.showModal()
+    if(action==='aide'){differer(null);return aide.showModal()}
     if(!modele)return
     if(action==='discret')return masquer(!regard)
     if(action==='tour'||action==='filmer')return travelling(action==='filmer')
@@ -201,14 +233,14 @@ export async function lancer(root,echec){
     if(action==='retour')return choisir('trio','studio')
     if(action==='apres'||action==='avant'){
       const id=prochain(action==='avant'?-1:1)
-      return choisir(id,id==='trio'?'studio':decor)
+      return choisir(id,id==='trio'?'studio':souhaite().monde)
     }
   }
   root.addEventListener('click',ev=>{
     const b=ev.target.closest('button')
     if(!b||(!b.dataset.s&&!b.dataset.choix&&!b.dataset.monde))return
-    if(b.dataset.monde)choisir(modele,b.dataset.monde)
-    else if(b.dataset.choix)choisir(b.dataset.choix,decor)
+    if(b.dataset.monde)choisir(souhaite().id,b.dataset.monde)
+    else if(b.dataset.choix)choisir(b.dataset.choix,souhaite().monde)
     else actu(b.dataset.s)
   })
   const canvas=scene.canvas
@@ -228,7 +260,7 @@ export async function lancer(root,echec){
     if(regard||depart[3]){arreter();return}
     if(modele==='trio'){
       const id=scene.identifier(e.clientX,e.clientY)
-      if(id)choisir(id,decor)
+      if(id)choisir(id,souhaite().monde)
     }
   })
   root.addEventListener('keydown',e=>{if(e.key==='Escape'&&aide.open)e.stopPropagation()})
@@ -245,10 +277,10 @@ export async function lancer(root,echec){
       return
     }
     if(action){e.preventDefault();actu(action)}
-    else if(['1','2','3'].includes(touche))choisir(modele,mondes[Number(touche)-1])
+    else if(['1','2','3'].includes(touche))choisir(souhaite().id,mondes[Number(touche)-1])
   })
   window.addEventListener('pageshow',()=>scene.demande())
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)scene.demande();else if(preparation)arreter()})
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)scene.demande();else if(preparation||enCours?.suite)arreter()})
   await choisir(entree,parc,true)
   if(location.hostname==='127.0.0.1'&&params.has('regie')){
     window.regie={scene,choisir,masquer,arreter,cadrage,afficher}
