@@ -327,8 +327,12 @@ export function film({rames,annoncer}){
       if(!boucle||!w||!h||Math.abs(w/h-1)<.12)return vue.matches
       return w<h
     }
+    // Un changement de source déstabilise la fenêtre vidéo native.
+    // Attendre son retour dans la page avant de recalculer le format.
     const adapter=()=>{
-      if(choix||lecteur.hidden||document.fullscreenElement===lecteur||lecteur.webkitDisplayingFullscreen)return
+      if(signal.aborted||choix||lecteur.hidden||document.fullscreenElement===lecteur||
+        document.pictureInPictureElement===lecteur||lecteur.webkitDisplayingFullscreen||
+        ['fullscreen','picture-in-picture'].includes(lecteur.webkitPresentationMode))return
       const sens=formatAuto()
       if(sens!==vertical){vertical=sens;changer()}
     }
@@ -339,6 +343,9 @@ export function film({rames,annoncer}){
       signal.addEventListener('abort',()=>taille.disconnect(),{once:true})
     }
     vue.addEventListener('change',adapter,{signal})
+    document.addEventListener('fullscreenchange',adapter,{signal})
+    for(const nom of ['leavepictureinpicture','webkitendfullscreen','webkitpresentationmodechanged'])
+      lecteur.addEventListener(nom,adapter,{signal})
     const aller=(t,jouer)=>{
       temps=t
       enCours=jouer
