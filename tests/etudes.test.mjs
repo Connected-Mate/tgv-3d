@@ -71,7 +71,7 @@ test('dimensions des photographies, miniatures et rendus, y compris les portrait
     const modele = dimensions(rendu(id))
     assert.ok(photo.grand >= 1280, id + ' · photographie')
     assert.ok([320, 480].includes(mini.w), id + ' · miniature')
-    assert.ok([2112, 3840].includes(modele.grand), id + ' · rendu')
+    assert.ok(modele.grand >= 3840, id + ' · grand côté du rendu inférieur à 3 840 pixels')
     // Comparer les petits côtés à échelle égale pour tolérer les arrondis de redimensionnement.
     for (const [image, tolerance, type] of [[mini, 1, 'miniature'], [modele, 3, 'rendu']]) {
       const ecart = Math.abs(image.w * photo.h - image.h * photo.w) / photo.grand
