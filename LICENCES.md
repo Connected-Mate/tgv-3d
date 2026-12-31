@@ -18,6 +18,14 @@ Pour une adaptation de la voie, vous pouvez par exemple reprendre ce crédit en 
 
 Les cinq aperçus du studio dans `vitrine/studio/modeles/` reprennent la motrice et les deux premières remorques des maquettes originales sous CC BY 4.0. Le script de fabrication fusionne et simplifie les maillages et remplace le grain de peinture par sa couleur moyenne.
 
+### Du studio aux Alpes
+
+Les deux versions du film de 15 secondes, [paysage](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.4/TGV-3D-paysage.mp4) et [verticale](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.4/TGV-3D-vertical.mp4), sont des rendus de synthèse de la collection, diffusés séparément du ZIP. Pour les partager sans modification, vous pouvez reprendre ce crédit.
+
+> Du studio aux Alpes · [Alexandre Cormeraie · TGV 3D](https://github.com/Connected-Mate/tgv-3d), © 2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Décors et crédits](https://github.com/Connected-Mate/tgv-3d/blob/v1.4/LICENCES.md#ressources-tierces).
+
+En cas de recadrage ou de remontage, indiquez vos modifications. Les conditions relatives aux marques restent applicables.
+
 ## Ressources tierces
 
 - Les **34 photographies de comparaison** de Wikimedia Commons et leurs miniatures conservent leurs conditions respectives. Le [tableau des crédits](forge/PHOTOGRAPHIES.md) indique pour chaque cliché son auteur, l’original, la licence et les transformations effectuées. Dans `vitrine/etudes/`, les fichiers dont le nom contient `-etude-` sont les rendus 3D.

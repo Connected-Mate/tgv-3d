@@ -28,7 +28,9 @@ Pour changer de décor pendant la prise, choisissez une seule rame. Touchez **St
 
 La vidéo reprend les proportions de la fenêtre. Pour une prise verticale, orientez le téléphone en portrait avant de filmer. Seule la scène 3D est enregistrée, sans les commandes ni le son. La capture reste sur l’appareil.
 
-Pour préparer un montage de 15 secondes avec les trois rames, suivez le [guide de rendu en Full HD](forge/ARCHIVE.md#refaire-la-bande-annonce). Il inclut la trajectoire de la caméra et le contrôle de la boucle, en vertical et en paysage.
+**Du studio aux Alpes** · [Télécharger en paysage, 16:9](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.4/TGV-3D-paysage.mp4) · [Télécharger en vertical, 9:16](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.4/TGV-3D-vertical.mp4)
+
+Les deux MP4 montrent le même tour des trois motrices en 15 secondes, en Full HD à 30 images par seconde et sans son. Ils se téléchargent séparément du ZIP. Retrouvez le [crédit à reprendre](LICENCES.md#du-studio-aux-alpes) et le [guide de rendu](forge/ARCHIVE.md#refaire-la-bande-annonce) pour modifier le trajet de la caméra ou créer une autre boucle.
 
 Le studio simplifie les parties lointaines à partir de la troisième voiture. **Explorer la rame** ouvre le modèle détaillé, identique au GLB proposé dans la collection.
 
@@ -42,9 +44,9 @@ Le studio simplifie les parties lointaines à partir de la troisième voiture. *
 | [TGV Réseau 543](https://connected-mate.github.io/tgv-3d/rames/tgv-reseau/) | [Voir la rame de nuit](https://connected-mate.github.io/tgv-3d/?rame=reseau&ambiance=nuit#volume) | [GLB](https://raw.githubusercontent.com/Connected-Mate/tgv-3d/main/glb/reseau.glb) · [USDZ](https://raw.githubusercontent.com/Connected-Mate/tgv-3d/main/usdz/reseau.usdz) · [Blender](https://raw.githubusercontent.com/Connected-Mate/tgv-3d/main/blender/reseau.blend) |
 | [TGV Atlantique 361](https://connected-mate.github.io/tgv-3d/rames/tgv-atlantique/) | [Examiner le raccord](https://connected-mate.github.io/tgv-3d/?rame=atlantique&point=raccord#volume) | [GLB](https://raw.githubusercontent.com/Connected-Mate/tgv-3d/main/glb/atlantique.glb) · [USDZ](https://raw.githubusercontent.com/Connected-Mate/tgv-3d/main/usdz/atlantique.usdz) · [Blender](https://raw.githubusercontent.com/Connected-Mate/tgv-3d/main/blender/atlantique.blend) |
 
-**Les cinq rames dans un seul fichier** · [Blender](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.3/flotte.blend) ou [USDZ](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.3/flotte.usdz).
+**Les cinq rames dans un seul fichier** · [Blender](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.4/flotte.blend) ou [USDZ](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.4/flotte.usdz).
 
-[Télécharger la collection complète en ZIP](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.3/tgv-3d.zip) pour disposer des maquettes, des intérieurs, des voies, de la photothèque et de la visionneuse hors ligne. Les fichiers d’une rame peuvent aussi se récupérer séparément dans le tableau.
+[Télécharger la collection complète en ZIP](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.4/tgv-3d.zip) pour disposer des maquettes, des intérieurs, des voies, de la photothèque et de la visionneuse hors ligne. Les fichiers d’une rame peuvent aussi se récupérer séparément dans le tableau.
 
 ## Réutiliser les fichiers
 
@@ -81,7 +83,7 @@ Ouvrir l’adresse locale affichée dans le terminal. La vitrine est autonome et
 - **Copier le lien** dans **Scène** conserve le cadrage manuel, le zoom, le côté de la rame, l’ambiance et l’image choisie quand la lecture est suspendue.
 - **À bord** ouvre les salons, le bar, les cabines et les fauteuils. **À quai** revient au train.
 - **Photothèque** présente 370 vues de synthèse, soit 74 par rame, chacune en deux cadrages. La grille ne charge que les aperçus voisins de l’écran, en 1 280 × 720 px. Les 240 vues extérieures s’ouvrent en 3 840 × 2 160 px ou 1 728 × 2 160 px. Les 130 vues intérieures sont disponibles en 2 560 × 1 440 px ou 1 536 × 1 920 px. Le diaporama suit les filtres choisis. Dans une photo, choisir **Jour**, **Soir** ou **Studio** pour examiner le même détail sans perdre le zoom. La touche **L** fait défiler les éclairages disponibles. La vue de profil se recentre en passant au studio, où l’angle de la caméra change. On peut aussi télécharger le tirage ou rejoindre le même sujet en 3D.
-- **Comparer** rapproche le modèle de [34 photographies créditées](forge/PHOTOGRAPHIES.md), dont 20 vues extérieures. Faites glisser la séparation. Les boutons **Photo** et **3D** isolent chaque image. Un pincement, un double toucher ou la molette agrandit le même détail sur les deux vues. Les flèches du clavier déplacent le séparateur lorsqu’il est sélectionné. Sinon elles changent de vue. Les légendes indiquent les changements de rame et les détails à examiner. Chaque site a été reconstitué à partir du point de vue de la photo. Le trafic autour du train se limite aux TGV de la collection. Copiez l’adresse pour retrouver la comparaison.
+- **Comparer** rapproche le modèle de [34 photographies créditées](forge/PHOTOGRAPHIES.md), dont 20 vues extérieures. Chaque rendu mesure 3 840 pixels sur son grand côté. Faites glisser la séparation. Les boutons **Photo** et **3D** isolent chaque image. Un pincement, un double toucher ou la molette agrandit le même détail sur les deux vues. Les flèches du clavier déplacent le séparateur lorsqu’il est sélectionné. Sinon elles changent de vue. Les légendes indiquent les changements de rame et les détails à examiner. Chaque site a été reconstitué à partir du point de vue de la photo. Le trafic autour du train se limite aux TGV de la collection. Copiez l’adresse pour retrouver la comparaison.
 - **Fichiers** permet de télécharger une rame complète, un espace intérieur, les voies ou la caténaire. Choisir l’une des 53 motrices et voitures pour en extraire un GLB avec ses textures et ses éventuelles portes animées. Le navigateur réalise la découpe localement. Le [guide de réutilisation](forge/REPRISE.md) explique aussi comment remonter une rame sans doubler les bogies.
 
 </details>
@@ -153,7 +155,7 @@ python3 -B forge/objectifs.py --check
 python3 -B forge/controle_portes.py glb forge/ouvrants.json
 ```
 
-L’[inventaire](vitrine/fichiers.json) donne la taille et l’empreinte SHA-256 de chaque modèle. Omettre `--sans-publication` pour exiger aussi les téléchargements de la version publiée. Les deux derniers contrôles utilisent NumPy. Sur macOS, le [contrôle WebKit](tests/RecetteMaquettes.swift) parcourt les cinq rames en deux formats. Il ouvre aussi le studio, déclenche un travelling en forêt, vérifie la vidéo lorsque WebKit le permet, puis parcourt les 74 vues de chaque rame.
+L’[inventaire](vitrine/fichiers.json) donne la taille et l’empreinte SHA-256 de chaque modèle. Pour inclure le seul modèle diffusé hors Git, placez [la flotte USDZ](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.4/flotte.usdz) dans `usdz/flotte.usdz` et omettez `--sans-publication`. Les deux derniers contrôles utilisent NumPy. Sur macOS, le [contrôle WebKit](tests/RecetteMaquettes.swift) parcourt les cinq rames en deux formats. Il ouvre aussi le studio, déclenche un travelling en forêt, vérifie la vidéo lorsque WebKit le permet, puis parcourt les 74 vues de chaque rame.
 
 Le contrôle des marquages bordeaux compare les pixels des textures du TGV M, dans les trois formats et dans les deux fichiers réunissant la flotte. Il tient compte des bords adoucis des lettres blanches et ignore les zones entièrement transparentes. Il nécessite Pillow, NumPy et la commande `zstd`. Le test ignore la flotte USDZ si ce fichier distribué séparément est absent.
 
@@ -161,7 +163,12 @@ Pour contrôler l’accueil, lancer le serveur puis exécuter `node tests/studio
 
 Pour vérifier la découpe, exécuter `node tests/reperer.test.mjs` puis `node --test tests/prelever.test.mjs`. Les tests parcourent les 53 éléments individuellement, puis contrôlent le remontage des cinq rames. `blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P tests/controle_prelevements.py` rouvre sept véhicules, puis compare les onze éléments du TGV M à la rame d’origine sur cinq images. Avec le serveur et Chrome ouverts, `node tests/elements.mjs http://127.0.0.1:8000/` contrôle aussi le téléchargement depuis la vitrine.
 
-Pour contrôler le lecteur, lancer le serveur puis exécuter `node tests/cinema.mjs http://127.0.0.1:8000/`. Le test vérifie les changements de format et la navigation jusqu’à la dernière des 1 200 images.
+Pour contrôler les deux MP4 de 15 secondes, enregistrez-les à côté du dossier du projet puis exécutez les commandes suivantes depuis la racine du dépôt.
+
+```sh
+python3 -B tests/bande-annonce.py paysage ../TGV-3D-paysage.mp4
+python3 -B tests/bande-annonce.py vertical ../TGV-3D-vertical.mp4
+```
 
 Pour rejouer le survol de la toiture, lancer le serveur puis `node tests/retournement.mjs http://127.0.0.1:8000/ ../controle-camera --deux-cotes`. Dans un dossier neuf, le test dépose les images et un relevé de l’orientation, de la distance, du point visé et de la part de l’image occupée par la rame. Il teste les deux sens en vue normale et en très gros plan sur ordinateur et mobile.
 
@@ -196,6 +203,6 @@ python3 -B forge/serie_usdz.py --glb glb --sortie paquets --verifier
 <details>
 <summary><strong>Ressources</strong></summary>
 
-Les deux environnements lumineux utilisent [Kloppenheim 03](https://polyhaven.com/a/kloppenheim_03) de Greg Zaal et [Sunset in the Chalk Quarry](https://polyhaven.com/a/sunset_in_the_chalk_quarry) de Sergej Majboroda, fournis par [Poly Haven sous CC0](https://polyhaven.com/license). Les prises de vue en ligne intègrent une portion du ciel de [Farm Field](https://polyhaven.com/a/farm_field), photographié par Dimitrios Savva et traité par Jarod Guest, également sous CC0. La vitrine utilise [Three.js](vitrine/three/LICENSE), [DM Sans](vitrine/dm-OFL.txt) et [Manrope](vitrine/manrope-OFL.txt). Les scènes et les images de synthèse ont été produites pour cette collection.
+Les deux environnements lumineux utilisent [Kloppenheim 03](https://polyhaven.com/a/kloppenheim_03) de Greg Zaal et [Sunset in the Chalk Quarry](https://polyhaven.com/a/sunset_in_the_chalk_quarry) de Sergej Majboroda, fournis par [Poly Haven sous CC0](https://polyhaven.com/license). Les prises de vue en ligne intègrent une portion du ciel de [Farm Field](https://polyhaven.com/a/farm_field), photographié par Dimitrios Savva et traité par Jarod Guest, également sous CC0. Les [crédits des décors](LICENCES.md#ressources-tierces) détaillent les panoramas de la forêt et des Alpes, les arbres et les textures de sol. La vitrine utilise [Three.js](vitrine/three/LICENSE), [DM Sans](vitrine/dm-OFL.txt) et [Manrope](vitrine/manrope-OFL.txt). Les scènes et les images de synthèse ont été produites pour cette collection.
 
 </details>

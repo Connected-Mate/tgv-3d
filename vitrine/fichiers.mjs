@@ -2,7 +2,8 @@ import {dessin} from './icones.mjs'
 import {brut,github as depot,revision} from './chemins.mjs'
 
 const $=s=>document.querySelector(s)
-const version=depot+'/releases/download/v1.3/'
+const edition='v1.4'
+const version=depot+'/releases/download/'+edition+'/'
 const numero=n=>String(n).padStart(2,'0')
 const mo=n=>(n/1e6).toLocaleString('fr-FR',{maximumFractionDigits:n>=1e7?0:1})+' Mo'
 
@@ -24,6 +25,12 @@ function entree(inventaire,chemin,titre){
   return `<a class="format" data-nom="${nom}" ${attributs}
     href="${href}" aria-label="Télécharger ${libelle}" title="${libelle}">
     <strong>${forme}</strong><small>${mo(n.octets)}</small>${dessin('charge',16)}</a>`
+}
+function bandeAnnonce(nom,forme,proportions,taille){
+  const libelle='Du studio aux Alpes · '+forme+' '+proportions+' · MP4 · '+mo(taille)
+  return `<a class="format" data-film="${nom}" href="${version}TGV-3D-${nom}.mp4" target="_blank" rel="noopener"
+    aria-label="Télécharger ${libelle}" title="${libelle}">
+    <strong>${forme}</strong><small>${proportions} · ${mo(taille)}</small>${dessin('charge',16)}</a>`
 }
 function groupe(table,chemins,titre,legende){
   const liens=chemins.map(f=>entree(table,f,titre)).join('')
@@ -160,8 +167,16 @@ export function fichiers({rame,rames,choisir,annoncer,position,choisirPiece}) {
         ${groupe(info,['usdz/flotte.usdz','blender/flotte.blend'],'Flotte complète','Les cinq trains côte à côte')}
         <li class="f-ligne"><div><h3>Archive complète</h3><span>Toute la collection · GitHub</span></div>
           <a class="format" id="f-archive" href="${version}tgv-3d.zip" target="_blank" rel="noopener"
-            aria-label="Télécharger l’archive complète au format ZIP sur GitHub"><strong>ZIP</strong><small>v1.3</small>${dessin('charge',16)}</a></li>
+            aria-label="Télécharger l’archive complète au format ZIP sur GitHub"><strong>ZIP</strong><small>${edition}</small>${dessin('charge',16)}</a></li>
       </ul>
+      ${titreModule('f-bande','Du studio aux Alpes')}<ul class="f-table" aria-labelledby="f-bande">
+        <li class="f-ligne"><div><h3>TGV M, Duplex et Atlantique</h3><span>MP4 · Full HD · 15 s · sans son</span></div>
+          <div class="f-exports">
+            ${bandeAnnonce('paysage','Paysage','16:9',34081198)}
+            ${bandeAnnonce('vertical','Vertical','9:16',31324929)}
+          </div></li>
+      </ul>
+      <p class="f-placement"><a href="${depot}/blob/${edition}/LICENCES.md#du-studio-aux-alpes" target="_blank" rel="noopener">Crédit à reprendre pour la vidéo</a></p>
       ${titreModule('f-infra','Infrastructure')}<ul class="f-table">
         ${groupe(info,exts('voie'),'Voie ferrée','Module de 48 m · rails et ballast')}
         ${groupe(info,exts('catenaire'),'Caténaire','Module de 48 m · poteau et fils')}
@@ -172,7 +187,7 @@ export function fichiers({rame,rames,choisir,annoncer,position,choisirPiece}) {
         <p>Le GLB s’ouvre dans les outils compatibles glTF. Le fichier USDZ se consulte en 3D sur les appareils Apple. La lecture des animations dépend du logiciel.</p>
         <p>Les fichiers Blender permettent de modifier les pièces. Les scènes de studio incluent les matières et les caméras de prise de vue.</p>
         <p>Les modèles USDZ et les fichiers Blender se téléchargent depuis GitHub sur le site en ligne.</p>
-        <a href="vitrine/fichiers.json" download>Empreintes SHA-256 des fichiers</a>
+        <a href="vitrine/fichiers.json" download>Empreintes SHA-256 des modèles</a>
       </details></div>
       <div>${titreModule('f-espaces','À bord du '+name)}
         <ul class="f-table">${espaces(rame).map(([k,t,l])=>groupe(info,exts(id+'-'+k,false),t,l)).join('')}</ul></div>
