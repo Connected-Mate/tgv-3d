@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="fr" data-revision="4e04e0dbe7821f7ebc71915d878123096b6a9be4">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7f8">
+  <title>TGV 3D · Explorez cinq rames, du TGV Atlantique au TGV M</title>
+  <link rel="sitemap" type="application/xml" href="sitemap.xml">
+  <link rel="canonical" href="https://connected-mate.github.io/tgv-3d/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"TGV 3D","inLanguage":"fr","url":"https://connected-mate.github.io/tgv-3d/","description":"Visionneuse de cinq modèles de TGV avec portes animées, salles, cabines et téléchargements en GLB, USDZ et Blender.","applicationCategory":"DesignApplication","operatingSystem":"Navigateur compatible WebGL 2","isAccessibleForFree":true,"license":"https://opensource.org/license/mit","image":"https://connected-mate.github.io/tgv-3d/planches/m-studio-fond-motrice.webp","hasPart":{"@type":"CollectionPage","url":"https://connected-mate.github.io/tgv-3d/rames/"}}</script>
+  <meta name="description" content="TGV M, Duplex, Océane, Réseau et Atlantique en 3D. Téléchargez les modèles pour Blender, en GLB ou USDZ. Projet et dépôt indépendants, sans affiliation avec le groupe SNCF.">
+  <meta property="og:title" content="TGV 3D · Explorez cinq rames, du TGV Atlantique au TGV M">
+  <meta property="og:description" content="Cinq rames à explorer et à télécharger pour vos projets. Projet et dépôt indépendants, sans affiliation avec le groupe SNCF.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://connected-mate.github.io/tgv-3d/">
+  <meta property="og:image" content="https://connected-mate.github.io/tgv-3d/planches/m-studio-fond-motrice.webp">
+  <meta property="og:image:alt" content="Motrice du TGV M en trois dimensions">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="3840">
+  <meta property="og:image:height" content="2160">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="vitrine/signe.svg" type="image/svg+xml">
+  <link rel="preload" href="vitrine/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="vitrine/dm.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vitrine/vitrine.css">
+  <link rel="stylesheet" href="vitrine/photos.css">
+  <link rel="stylesheet" href="vitrine/etudes.css">
+  <link rel="stylesheet" href="vitrine/fichiers.css">
+  <link rel="stylesheet" href="vitrine/profil.css">
+  <script type="importmap">{"imports":{"three":"./vitrine/three/three.module.min.js","three/addons/":"./vitrine/three/"}}</script>
+  <link rel="modulepreload" href="vitrine/icones.mjs">
+  <link rel="modulepreload" href="vitrine/silhouettes.mjs">
+  <link rel="preload" href="vitrine/collection.json" as="fetch" crossorigin>
+  <link rel="preload" href="vitrine/objectifs.json" as="fetch" crossorigin>
+  <script type="module" src="vitrine/collection.mjs"></script>
+  <noscript><style>#contenu,#navigation,.en-tete-droite{display:none}#rames{display:flex;flex-wrap:wrap;height:auto;margin-block:1.75rem}#entete{height:60px;padding-bottom:0}</style></noscript>
+</head>
+<body>
+  <a class="acces" href="#contenu">Aller au contenu</a>
+  <aside id="independance" aria-label="À propos du projet">
+    <span>Projet et dépôt indépendants, sans affiliation avec le groupe SNCF.</span>
+    <a class="fiches" href="rames/" aria-label="Fiches des cinq rames">Les cinq rames</a>
+    <a class="code" target="_blank" rel="noopener noreferrer" href="https://github.com/Connected-Mate/tgv-3d" aria-label="Code source et crédits sur GitHub, nouvel onglet">GitHub<svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M4.5 4H12v7.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </aside>
+  <header id="entete">
+    <a class="marque" href="#volume" aria-label="TGV 3D, retour au modèle"><img src="vitrine/signe.svg" alt="" width="44" height="28"><span><b>TGV</b> 3D</span></a>
+    <nav id="navigation" aria-label="Collection">
+      <a href="#volume"><i data-icone="vue"></i>Vue 3D</a>
+      <a href="#photos"><i data-icone="image"></i>Photothèque</a>
+      <a href="#film" hidden><i data-icone="film"></i>Le film</a>
+      <a href="#fichiers"><i data-icone="dossier"></i>Fichiers</a>
+    </nav>
+    <div class="en-tete-droite">
+      <button id="visite" class="visite" title="Visiter automatiquement les cinq rames"><i data-icone="lecture" data-taille="16"></i><span>Visite auto</span></button>
+      <button id="plein" class="nu" aria-label="Plein écran" title="Plein écran"><i data-icone="plein"></i></button>
+    </div>
+  </header>
+  <main id="contenu" tabindex="-1">
+    <section id="volume" aria-label="Maquette 3D">
+      <div id="scene">
+        <div id="plateau"></div>
+        <div class="legende">
+          <div class="reference"><span id="serie"></span><span class="repere"></span><span id="numero"></span></div>
+          <h1><span id="titre">TGV M</span><span class="pour-lecture"> · Visite interactive · TGV 3D</span></h1>
+          <p id="mesures"></p>
+        </div>
+        <div id="chargement" role="status" hidden><div class="roue"></div><span>Préparation du modèle</span></div>
+        <div id="repli" hidden><img alt=""><p>La 3D est indisponible sur cet appareil.</p><div><button data-action="recharger">Réessayer</button><button data-action="photos">Voir les photos</button></div></div>
+        <div id="outils" role="group" aria-label="Point de vue">
+          <button data-action="plus" class="nu" aria-label="Rapprocher" title="Rapprocher (+)"><i data-icone="plus"></i></button>
+          <button data-action="moins" class="nu" aria-label="Éloigner" title="Éloigner (−)"><i data-icone="moins"></i></button>
+          <b></b>
+          <button data-action="miroir" class="nu quai" aria-label="Autre côté" title="Voir l’autre côté"><i data-icone="miroir"></i></button>
+          <button data-action="reset" class="nu" aria-label="Vue initiale" title="Recentrer (R)"><i data-icone="reset"></i></button>
+          <b></b>
+          <button data-action="photo" class="nu" aria-label="Photographier cette vue" title="Photographier cette vue"><i data-icone="appareil"></i></button>
+          <button data-action="aide" class="nu" aria-label="Commandes de la visite" title="Aide à la visite"><i data-icone="aide"></i></button>
+        </div>
+        <div class="pied-scene">
+          <div class="plan-rapproche">
+            <div class="contexte" hidden></div>
+            <div id="course" hidden role="group" aria-label="Mouvement des portes">
+              <button data-action="animer" aria-label="Lire l’ouverture" title="Lire l’ouverture"><i data-icone="lecture" data-taille="16"></i></button>
+              <input id="instant" type="range" min="0" max="60" step="1" value="0" aria-label="Image de l’ouverture des portes">
+              <span id="compteur" aria-hidden="true">0,00 s</span>
+            </div>
+          </div>
+          <div id="commandes">
+            <button data-action="quai" class="pilule interieur" title="Revenir à quai" aria-label="Revenir à quai"><i data-icone="retour"></i><span>À quai</span></button>
+            <button data-action="ensemble" class="pilule quai" title="Profil de la rame entière"><i data-icone="profil"></i><span>Vue entière</span></button>
+            <div class="ancre quai">
+              <button data-action="portes" class="pilule" aria-pressed="false" aria-label="Ouvrir les portes"><i data-icone="portes"></i><span>Ouvrir les portes</span></button>
+            </div>
+            <button data-action="lumiere" class="pilule" title="Voir la rame de nuit" aria-pressed="false"><i data-icone="lune"></i><span>Nuit</span></button>
+            <div class="ancre">
+              <button data-action="options" class="pilule" aria-expanded="false" aria-controls="options" aria-label="Réglages de la scène"><i data-icone="reglages"></i><span>Scène</span></button>
+              <div id="options" hidden class="menu">
+                <label class="quai choix-detail">
+                  <i data-icone="loupe"></i>
+                  <select id="detail" aria-label="Point de vue">
+                    <option value="" disabled selected>Voir un détail</option>
+                    <option value="nez">Nez et phares</option>
+                    <option value="roues">Bogie moteur</option>
+                    <option value="raccord">Raccord de la motrice</option>
+                    <option value="toit">Pantographe</option>
+                    <option value="porte">Porte et marchepied</option>
+                    <option value="depart">Vue de la motrice</option>
+                  </select>
+                  <i data-icone="bas" data-taille="16"></i>
+                </label>
+                <label class="quai"><i data-icone="rails"></i>Voie ferrée<input type="checkbox" id="voie"></label>
+                <label class="quai"><i data-icone="fil"></i>Caténaire<input type="checkbox" id="catenaire"></label>
+                <label><i data-icone="soleil"></i>Éclairages<input type="checkbox" id="feux" checked></label>
+                <button data-action="partager"><i data-icone="partager"></i>Copier le lien</button>
+              </div>
+            </div>
+            <div class="ancre">
+              <button data-action="bord" class="pilule accent" aria-expanded="false" aria-controls="espaces"><i data-icone="bord"></i><span>À bord</span><i data-icone="bas" data-taille="15"></i></button>
+              <div id="espaces" class="menu" hidden></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pr-ligne quai">
+        <div id="plan" aria-label="Choisir la motrice ou une voiture"></div>
+        <button data-action="profil" title="Examiner le profil (L)" aria-label="Examiner le profil" aria-haspopup="dialog"><i data-icone="loupe"></i><span>Profil HD</span></button>
+      </div>
+      <div id="vues" class="interieur" aria-label="Points de vue dans la voiture"></div>
+    </section>
+    <section id="photos" hidden aria-label="Photothèque"></section>
+    <section id="film" hidden aria-label="Le film des cinq TGV"></section>
+    <section id="fichiers" hidden aria-label="Maquettes et modules"></section>
+  </main>
+  <nav id="rames" aria-label="Choisir une rame">
+    <a href="rames/tgv-m/">TGV M</a><a href="rames/tgv-duplex/">TGV Duplex</a>
+    <a href="rames/tgv-oceane/">TGV Océane</a><a href="rames/tgv-reseau/">TGV Réseau</a>
+    <a href="rames/tgv-atlantique/">TGV Atlantique</a>
+  </nav>
+  <dialog id="tirage" aria-labelledby="titre-photo"></dialog>
+  <dialog id="notice" aria-label="Commandes de la vue 3D">
+    <button class="nu" data-action="fermer" aria-label="Fermer"><i data-icone="retirer"></i></button>
+    <h2>Examiner la rame</h2>
+    <dl><dt>Faire le tour</dt><dd>Glissez un doigt ou utilisez les flèches.</dd>
+      <dt>Déplacer le regard</dt><dd>Glissez deux doigts ou maintenez le bouton droit de la souris.</dd>
+      <dt>Agrandir</dt><dd>Pincez, tournez la molette ou utilisez les touches + et −.</dd>
+      <dt>Examiner un détail</dt><dd>Sur la carrosserie, touchez deux fois le point à observer. La touche R rétablit le cadrage.</dd>
+      <dt>Voir un détail</dt><dd>Dans Scène, sélectionnez un gros plan. En vue entière, zoomez puis faites glisser la rame pour la parcourir.</dd>
+      <dt>Aller à une voiture</dt><dd>Sélectionnez-la sur le profil. La touche P ouvre les portes du côté visible. Le curseur permet de décomposer le mouvement image par image.</dd>
+      <dt>Mesurer une hauteur</dt><dd>Ouvrez Profil HD avec L, puis appuyez sur H pour placer le repère au-dessus du rail.</dd>
+      <dt>Revenir à quai</dt><dd>Une fois à bord, le menu des espaces permet de retrouver la rame.</dd>
+    </dl>
+    <div id="aide-fiches"><h3>Fiches et téléchargements</h3></div>
+  </dialog>
+  <div id="message" hidden role="status"></div>
+  <noscript><div class="sans-script"><h2>TGV 3D</h2><p>Consultez les <a href="rames/">cinq modèles de TGV</a> et téléchargez leurs fichiers GLB, USDZ ou Blender. Activez JavaScript pour les manipuler ici.</p></div></noscript>
+</body>
+</html>
