@@ -77,6 +77,10 @@ export function suivant({mode,id},pas){
 export function lienRame(id,page,monde='studio'){
   if(anciennes.includes(id)){
     const decor=monde!=='studio'&&mondes.includes(monde)?'&decor='+monde:''
+    if(page==='bord'){
+      const serie=id==='patrick'?'patrick':'atlantique'
+      return 'histoire/'+serie+'/bar/'+(decor?'?'+decor.slice(1):'')
+    }
     return '?mode=historique&modele='+id+decor+'#patrimoine'
   }
   return '?rame='+(id==='trio'?'m':id)+(page==='bord'?'&espace=salon-1#volume':'#'+page)
@@ -169,7 +173,7 @@ export function chronologie(root,ico,avancer){
     for(const b of modes.children)b.setAttribute('aria-pressed',b.dataset.mode===mode)
     frise.hidden=!historique
     $('.st-retour').hidden=historique
-    $('[data-page-st="bord"]').hidden=ancien
+    $('[data-page-st="bord"]').textContent=ancien?'Voiture-bar':'À bord'
     for(const lien of root.querySelectorAll('.st-header nav>a')){
       lien.hidden=lien.hasAttribute('data-archives')?!historique:historique
       if(lien.hasAttribute('data-archives'))lien.href=ancien?'histoire/'+(id==='patrick'?'patrick':'atlantique')+'/':'histoire/'

@@ -4,7 +4,7 @@
 
 [Ouvrir le studio 3D](https://connected-mate.github.io/tgv-3d/) · [Télécharger les maquettes](https://connected-mate.github.io/tgv-3d/#fichiers) · [Voir les photos](https://connected-mate.github.io/tgv-3d/#photos) · [Licences et crédits](LICENCES.md)
 
-Explorez et téléchargez les TGV en **GLB, USDZ et Blender**. La collection INOUI réunit cinq rames, leurs voitures-bars, leurs cabines et leurs salons. Passez en [mode Historique](https://connected-mate.github.io/tgv-3d/?mode=historique&modele=patrick#studio) pour découvrir Patrick, le TGV Sud-Est orange, et l’Atlantique gris et bleu.
+Explorez et téléchargez les TGV en **GLB, USDZ et Blender**. La collection INOUI réunit cinq rames, leurs voitures-bars, leurs cabines et leurs salons. Passez en [mode Historique](https://connected-mate.github.io/tgv-3d/?mode=historique&modele=patrick#studio) pour découvrir Patrick, le TGV Sud-Est orange, et l’Atlantique gris et bleu. Entrez dans leurs [voitures-bars](#les-voitures-bars-de-1981-et-1989) pour comparer les deux aménagements.
 
 [![Le Duplex, le TGV M et l’Atlantique côte à côte](vitrine/studio/affiches/trio.webp)](https://connected-mate.github.io/tgv-3d/)
 
@@ -28,7 +28,7 @@ Pour changer de décor pendant la prise, choisissez une seule rame. Touchez **St
 
 La vidéo reprend les proportions de la fenêtre. Pour une prise verticale, orientez le téléphone en portrait avant de filmer. Seule la scène 3D est enregistrée, sans les commandes ni le son. La capture reste sur l’appareil.
 
-**[Voir le film « Du studio aux Alpes »](https://connected-mate.github.io/tgv-3d/#film)** · [Télécharger en paysage, 16:9](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.5/TGV-3D-paysage.mp4) · [Télécharger en vertical, 9:16](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.5/TGV-3D-vertical.mp4)
+**[Voir le film « Du studio aux Alpes »](https://connected-mate.github.io/tgv-3d/#film)** · [Télécharger en paysage, 16:9](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.6/TGV-3D-paysage.mp4) · [Télécharger en vertical, 9:16](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.6/TGV-3D-vertical.mp4)
 
 Les deux MP4 montrent le même tour des trois motrices en 15 secondes, en Full HD à 30 images par seconde et sans son. Les originaux se téléchargent séparément du ZIP. Le lecteur du site et la branche principale utilisent deux copies de lecture plus légères. On peut ralentir la vidéo et passer d’une image à l’autre avec les touches virgule et point. Retrouvez le [crédit à reprendre](LICENCES.md#du-studio-aux-alpes) et le [guide de rendu](forge/ARCHIVE.md#refaire-la-bande-annonce) pour modifier le trajet de la caméra ou créer une autre boucle.
 
@@ -46,9 +46,9 @@ Les fichiers de flotte réunissent les cinq TGV INOUI. Les [deux rames historiqu
 | [TGV Réseau 543](https://connected-mate.github.io/tgv-3d/rames/tgv-reseau/) | [Voir la rame de nuit](https://connected-mate.github.io/tgv-3d/?rame=reseau&ambiance=nuit#volume) | [GLB](https://raw.githubusercontent.com/Connected-Mate/tgv-3d/main/glb/reseau.glb) · [USDZ](https://raw.githubusercontent.com/Connected-Mate/tgv-3d/main/usdz/reseau.usdz) · [Blender](https://raw.githubusercontent.com/Connected-Mate/tgv-3d/main/blender/reseau.blend) |
 | [TGV Atlantique 361](https://connected-mate.github.io/tgv-3d/rames/tgv-atlantique/) | [Examiner le raccord](https://connected-mate.github.io/tgv-3d/?rame=atlantique&point=raccord#volume) | [GLB](https://raw.githubusercontent.com/Connected-Mate/tgv-3d/main/glb/atlantique.glb) · [USDZ](https://raw.githubusercontent.com/Connected-Mate/tgv-3d/main/usdz/atlantique.usdz) · [Blender](https://raw.githubusercontent.com/Connected-Mate/tgv-3d/main/blender/atlantique.blend) |
 
-**Les cinq rames dans un seul fichier** · [Blender](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.5/flotte.blend) ou [USDZ](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.5/flotte.usdz).
+**Les cinq rames dans un seul fichier** · [Blender](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.6/flotte.blend) ou [USDZ](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.6/flotte.usdz).
 
-[Télécharger la collection complète en ZIP](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.5/tgv-3d.zip) pour disposer des maquettes, des intérieurs, des voies, de la photothèque et de la visionneuse hors ligne. Les fichiers d’une rame peuvent aussi se récupérer séparément dans le tableau.
+[Télécharger la collection complète en ZIP](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.6/tgv-3d.zip) pour disposer des maquettes, des intérieurs, des voies, de la photothèque et de la visionneuse hors ligne. Les fichiers d’une rame peuvent aussi se récupérer séparément dans le tableau.
 
 ## La collection historique
 
@@ -63,11 +63,22 @@ Le studio s’ouvre sur **INOUI**. Cliquez sur **Historique** pour partir de 198
 
 [![L’Atlantique gris et bleu](vitrine/memoire/argent/avant.webp)](https://connected-mate.github.io/tgv-3d/?mode=historique&modele=argent#studio)
 
-Les deux maquettes ont leurs propres portes animées et [seize tirages 4K](https://connected-mate.github.io/tgv-3d/histoire/). Ouvrez **Explorer la rame** pour sélectionner une voiture et changer de côté. Le bouton **Tirages** donne accès aux détails en pleine définition. Les [sources et limites des restitutions](forge/HISTOIRE.md) précisent les dates retenues. Dans les fichiers complets, le mobilier se voit depuis le quai à travers les vitres. Le bar de Patrick partage la voiture 4 avec 35 places de seconde. Celui de l’Atlantique occupe toute la voiture. La visite à bord est réservée aux cinq rames INOUI.
+Les deux maquettes ont leurs propres portes animées et [seize tirages 4K](https://connected-mate.github.io/tgv-3d/histoire/). Ouvrez **Explorer la rame** pour sélectionner une voiture et changer de côté. Le bouton **Tirages** donne accès aux détails en pleine définition. Les [sources et limites des restitutions](forge/HISTOIRE.md) précisent les dates retenues. Dans les fichiers complets, le mobilier se voit depuis le quai à travers les vitres. Le bar de Patrick partage la voiture 4 avec 35 places de seconde. Celui de l’Atlantique occupe toute la voiture. Chaque bar possède sa propre scène à explorer.
+
+### Les voitures-bars de 1981 et 1989
+
+| [1981 · Le bar de Patrick](https://connected-mate.github.io/tgv-3d/histoire/patrick/bar/) | [1989 · Le bar de l’Atlantique](https://connected-mate.github.io/tgv-3d/histoire/atlantique/bar/) |
+| --- | --- |
+| [![Comptoir orange, tablettes et kiosque de Patrick](vitrine/memoire/patrick/bar-ensemble.webp)](https://connected-mate.github.io/tgv-3d/histoire/patrick/bar/) | [![Les deux îlots sous le plafond jaune de l’Atlantique](vitrine/memoire/argent/bar-ensemble.webp)](https://connected-mate.github.io/tgv-3d/histoire/atlantique/bar/) |
+| [GLB](historique/patrick-bar.glb) · [USDZ](historique/patrick-bar.usdz) · [Blender](historique/patrick-bar.blend) | [GLB](historique/argent-bar.glb) · [USDZ](historique/argent-bar.usdz) · [Blender](historique/argent-bar.blend) |
+
+Depuis la frise, choisissez **Voiture-bar**. Faites glisser la vue et avancez dans l’allée jusqu’au guichet. La commande de partage mémorise votre position. Pour passer directement aux tirages 4K, ouvrez le [kiosque de 1981](https://connected-mate.github.io/tgv-3d/histoire/patrick/bar/?vue=detail&mode=photo) ou la [carte en francs de 1989](https://connected-mate.github.io/tgv-3d/histoire/atlantique/bar/?vue=detail&mode=photo).
+
+Les [photos de référence et les étapes de fabrication](forge/BARS-HISTORIQUES.md) indiquent les choix de restitution. Chaque scène de détail comprend cinq cadrages. Les titres de presse, les prix et les emballages sont des créations pour les maquettes.
 
 ## Monter à bord
 
-La visionneuse propose **231 points de vue** sur [36 intérieurs et fauteuils](https://connected-mate.github.io/tgv-3d/#fichiers), téléchargeables séparément en GLB ou en USDZ. Faites glisser l’image pour regarder autour de vous. La touche **N** permet de passer du jour à la nuit.
+Pour les cinq TGV INOUI, la visionneuse propose **231 points de vue** sur [36 intérieurs et fauteuils](https://connected-mate.github.io/tgv-3d/#fichiers), téléchargeables séparément en GLB ou en USDZ. Faites glisser l’image pour regarder autour de vous. La touche **N** permet de passer du jour à la nuit.
 
 Dans chacun des **16 salons**, ouvrez **Dans l’allée**, puis choisissez **Avancer**. Arrêtez-vous à une rangée avec **Pause** ou ajustez votre position avec le curseur. En fin de parcours, **Reculer** vous ramène au départ. Pour partager votre point de vue, choisissez **Scène** puis **Copier le lien**.
 
@@ -187,7 +198,7 @@ Ces modèles sont destinés à la visualisation. Les matériaux et les teintes o
 <summary><strong>Vérification et fabrication</strong></summary>
 
 ```sh
-node --test tests/servir.test.mjs tests/etudes.test.mjs
+node --test tests/servir.test.mjs tests/etudes.test.mjs tests/parcours-bar.test.mjs
 node tests/instances.mjs
 node tests/ombres.mjs
 node tests/peinture.mjs
@@ -195,12 +206,15 @@ node tests/zoom.mjs
 node tests/survol.mjs
 node tests/cadrage-portes.mjs
 python3 -B tests/encres.py
+python3 -B forge/inventaire.py --historique --verifier
+python3 -B tests/test_bars_anciens.py
+python3 -B tests/test_pomme_bar.py
 python3 -B forge/inventaire.py --verifier --partiel --sans-publication
 python3 -B forge/objectifs.py --check
 python3 -B forge/controle_portes.py glb forge/ouvrants.json
 ```
 
-Les inventaires de la [collection INOUI](vitrine/fichiers.json) et des [deux rames historiques](historique/fichiers.json) donnent la taille et l’empreinte SHA-256 de chaque fichier 3D. Pour inclure le seul modèle diffusé hors Git, placez [la flotte USDZ](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.5/flotte.usdz) dans `usdz/flotte.usdz` et omettez `--sans-publication`. Les deux derniers contrôles utilisent NumPy. Sur macOS, le [contrôle WebKit](tests/RecetteMaquettes.swift) parcourt les cinq rames en deux formats. Il ouvre aussi le studio, déclenche un travelling en forêt, vérifie la vidéo lorsque WebKit le permet, puis parcourt les 74 vues de chaque rame.
+Les inventaires de la [collection INOUI](vitrine/fichiers.json) et des [deux rames historiques](historique/fichiers.json) donnent la taille et l’empreinte SHA-256 de chaque fichier 3D. Pour inclure le seul modèle diffusé hors Git, placez [la flotte USDZ](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.6/flotte.usdz) dans `usdz/flotte.usdz` et omettez `--sans-publication`. Les contrôles géométriques utilisent NumPy. Sur macOS, le [contrôle WebKit](tests/RecetteMaquettes.swift) parcourt les cinq rames en deux formats. Il ouvre aussi le studio, déclenche un travelling en forêt, vérifie la vidéo lorsque WebKit le permet, puis parcourt les 74 vues de chaque rame. Il vérifie également les deux bars historiques. Pour isoler ces visites, ajoutez `--historique` à la commande WebKit.
 
 Le contrôle des marquages bordeaux compare les pixels des textures du TGV M, dans les trois formats et dans les deux fichiers réunissant la flotte. Il tient compte des bords adoucis des lettres blanches et ignore les zones entièrement transparentes. Il nécessite Pillow, NumPy et la commande `zstd`. Le test ignore la flotte USDZ si ce fichier distribué séparément est absent.
 

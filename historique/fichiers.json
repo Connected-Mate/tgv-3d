@@ -1,4 +1,19 @@
 {
+  "historique/argent-bar.blend": {
+    "octets": 25290878,
+    "publication": false,
+    "sha256": "8fad47564f450e9b632c3cf4e68b1db2c8bba2a398e78ba7dbecdd7f394549ca"
+  },
+  "historique/argent-bar.glb": {
+    "octets": 17628968,
+    "publication": false,
+    "sha256": "4b79084aed748922374092c2b68a83e9c25183852cc7369530c38b60f4261ee9"
+  },
+  "historique/argent-bar.usdz": {
+    "octets": 20514997,
+    "publication": false,
+    "sha256": "9515e4531e2d51668aede146267f842a9e2da89c363125fdd99041f7712fb026"
+  },
   "historique/argent.blend": {
     "octets": 15572242,
     "publication": false,
@@ -13,6 +28,21 @@
     "octets": 63885518,
     "publication": false,
     "sha256": "0474e150687cb1a5f04c47e8cd76fa30911e2746e58972b5c46858ddc8fce5b8"
+  },
+  "historique/patrick-bar.blend": {
+    "octets": 23383514,
+    "publication": false,
+    "sha256": "3d51635230d5bb2408ba6c6da2343e3533883f29896685a1428c3e6c3389d8b9"
+  },
+  "historique/patrick-bar.glb": {
+    "octets": 7904200,
+    "publication": false,
+    "sha256": "d54f75060b616ee92a173e77a38b4a05a0571c85cecb164543240bf10df11559"
+  },
+  "historique/patrick-bar.usdz": {
+    "octets": 8112922,
+    "publication": false,
+    "sha256": "bb7814aae564e18e848b3915a39ccd2a73041941a490d4e52d5cb8d4435cf7b9"
   },
   "historique/patrick.blend": {
     "octets": 13566746,
