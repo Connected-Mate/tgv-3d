@@ -3,6 +3,7 @@
 //  swiftc -j 1 -parse-as-library -module-cache-path "$d/modules" RecetteMaquettes.swift -o "$d/recette"
 //  TMPDIR="$d/" "$d/recette" "http://127.0.0.1:8000/")
 // Le format téléphone teste la mise en page WebKit à largeur réduite sur Mac.
+// Ajouter --historique pour ne parcourir que la frise et les deux voitures-bars.
 import AppKit
 import WebKit
 
@@ -21,22 +22,25 @@ final class RecetteMaquettes: NSObject, WKNavigationDelegate {
     private var dossier: URL?
     private var racine: URL!
     private var partiel = false
+    private var historiqueSeul = false
 
     static func main() {
         let args = CommandLine.arguments
-        guard args.count == 2 || (args.count == 3 && args[2] == "--partiel"), let port = URLComponents(string: args[1])?.port,
+        guard args.count == 2 || (args.count == 3 && ["--partiel", "--historique"].contains(args[2])),
+              let port = URLComponents(string: args[1])?.port,
               (1...65535).contains(port),
               let url = URL(string: "http://127.0.0.1:\(port)/"),
               [url.absoluteString, String(url.absoluteString.dropLast())].contains(args[1])
         else {
-            print("Usage · recette http://127.0.0.1:PORT/ [--partiel]")
+            print("Usage · recette http://127.0.0.1:PORT/ [--partiel | --historique]")
             exit(2)
         }
         let app = NSApplication.shared
         app.setActivationPolicy(.prohibited)
         let essai = RecetteMaquettes()
         essai.racine = url
-        essai.partiel = args.count == 3
+        essai.partiel = args.last == "--partiel"
+        essai.historiqueSeul = args.last == "--historique"
         // Ce délai reste actif même si un appel asynchrone WebKit ne répond plus.
         DispatchQueue.main.asyncAfter(deadline: .now() + 600) {
             essai.terminer(Echec("Limite globale de 10 minutes atteinte"))
@@ -67,7 +71,9 @@ final class RecetteMaquettes: NSObject, WKNavigationDelegate {
             catch { print("Échec du nettoyage · \(error)"); exit(1) }
         }
         if let erreur { print("Échec WebKit · \(etape) · \(erreur)"); exit(1) }
-        print("WebKit validé · 2 rames historiques et 5 INOUI × 2 formats · portes, cabines, profils, albums et fichiers")
+        print(historiqueSeul
+            ? "WebKit validé · 2 rames historiques × 2 formats · portes, voitures-bars, parcours et photos"
+            : "WebKit validé · 2 rames historiques et 5 INOUI × 2 formats · portes, bars, cabines, profils, albums et fichiers")
         exit(0)
     }
 
@@ -124,10 +130,11 @@ final class RecetteMaquettes: NSObject, WKNavigationDelegate {
             fenetre.orderBack(nil)
             charge = false
             web.load(URLRequest(url: racine))
+            try await verifier("innerWidth === \(largeur) && innerHeight === \(hauteur)")
             try await historique(nom)
+            if historiqueSeul { continue }
             try await studio(nom)
             try await verifier("""
-                innerWidth === \(largeur) && innerHeight === \(hauteur) &&
                 document.querySelectorAll('#rames [data-rame]').length === 5 &&
                 modele('m','depart','0.000')
                 """)
@@ -165,6 +172,7 @@ final class RecetteMaquettes: NSObject, WKNavigationDelegate {
                 param('portes') === 'ouvertes' && cliquer('[data-ph=ouvrir]')
                 """)
             try await verifier("q('#ph-volume canvas[data-mouvement=non][data-porte=\"0.000\"]') && !param('portes')")
+            try await voitureBar(format, id)
         }
         etape = format + " · retour à la frise puis au trio"
         try await verifier("cliquer('#patrimoine .ph-retour')")
@@ -178,6 +186,111 @@ final class RecetteMaquettes: NSObject, WKNavigationDelegate {
             !param('mode') && !param('modele')
             """)
         print("OK · \(format) · frise, Patrick et Atlantique, ouverture et fermeture, retour au trio")
+        fflush(stdout)
+    }
+
+    // Événements envoyés seulement à la fenêtre de test, sans déplacer le pointeur du Mac.
+    private func tourner() async throws {
+        guard let web = vue, let fenetre = panneau else { throw Echec("Fenêtre WebKit introuvable") }
+        for i in 0...5 {
+            let type: NSEvent.EventType = i == 0 ? .leftMouseDown : i == 5 ? .leftMouseUp : .leftMouseDragged
+            let dx = CGFloat(min(i, 4)) * 20
+            let point = CGPoint(x: web.bounds.midX - 40 + dx, y: web.bounds.midY + dx / 4)
+            guard let ev = NSEvent.mouseEvent(with: type, location: web.convert(point, to: nil),
+                modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: fenetre.windowNumber,
+                context: nil, eventNumber: i, clickCount: 1, pressure: i == 5 ? 0 : 1)
+            else { throw Echec("Événement souris indisponible") }
+            fenetre.sendEvent(ev)
+            try await Task.sleep(for: .milliseconds(38))
+        }
+    }
+
+    private func voitureBar(_ format: String, _ id: String) async throws {
+        let prefixe = "\(format) · bar \(id) · "
+        let serie = id == "patrick" ? id : "atlantique"
+        let toile = "#regard canvas"
+        let volume = """
+            location.pathname === '/histoire/\(serie)/bar/' &&
+            q('[data-periode=\(id)][aria-current=page]') && q('[data-mode=volume][aria-pressed=true]') &&
+            q('#deplacement:not([hidden])') && q('#tirage[hidden]') &&
+            q('#regard:not([aria-busy]) canvas:not([hidden])')?.getContext('webgl2')?.isContextLost() === false
+            """
+        etape = prefixe + "accès"
+        if id == "patrick" {
+            try await verifier("cliquer('[data-caisse=\"4\"]')")
+            try await verifier("param('voiture')==='4' && cliquer('#patrimoine .ph-entree')")
+        } else {
+            try await verifier("cliquer('#patrimoine .ph-retour')")
+            try await verifier("""
+                q('#studio.st-pret[data-mode=historique][data-modele=\(id)]') &&
+                q('#st-raccord[hidden]') && cliquer('[data-page-st=bord]')
+                """)
+        }
+        try await verifier("""
+            \(volume) && q('[data-vue=ensemble][aria-current=true]') &&
+            Array.from(document.querySelectorAll('[data-vue]'), el=>el.dataset.vue).join() === 'ensemble,kiosque,office,repas,detail'
+            """)
+        let entree = try await pixels(toile)
+        etape = prefixe + "guichet"
+        try await verifier("cliquer('[data-vue=kiosque]')")
+        try await verifier("param('vue')==='kiosque' && !param('camera') && q('[data-vue=kiosque][aria-current=true]')")
+        let guichet = try await pixels(toile)
+        try comparer(entree, guichet)
+        etape = prefixe + "rotation"
+        try await tourner()
+        try await verifier("param('camera')?.split(',').length===6")
+        let rotation = try await pixels(toile)
+        try comparer(guichet, rotation)
+        etape = prefixe + "déplacement dans l’allée"
+        try await verifier("""
+            (() => {
+              const s=q('#avancer')
+              s.value=625
+              for (const e of ['input','change']) s.dispatchEvent(new Event(e,{bubbles:true}))
+              return true
+            })()
+            """)
+        try await verifier("""
+            q('#avancer').valueAsNumber===625 && cranBar()===625 &&
+            cliquer('[data-action=avancer]')
+            """)
+        try await verifier("""
+            q('#avancer').valueAsNumber>625 && cranBar()===q('#avancer').valueAsNumber
+            """)
+        let marche = try await pixels(toile)
+        try comparer(rotation, marche)
+        etape = prefixe + "retour au cadrage par son URL"
+        guard let web = vue, let lien = web.url,
+              let cran = try await web.evaluateJavaScript("document.querySelector('#avancer').valueAsNumber") as? Int
+        else { throw Echec("Coordonnées de la vue introuvables") }
+        charge = false
+        web.reload()
+        try await verifier("""
+            \(volume) && q('#avancer').valueAsNumber===\(cran) && cranBar()===\(cran) && param('vue')==='kiosque'
+            """)
+        let restaure = try await pixels(toile)
+        let difference = ecart(marche, restaure)
+        guard web.url == lien, difference < 2 else { throw Echec("Cadrage perdu · écart moyen \(difference)") }
+        etape = prefixe + "tirages"
+        try await verifier("cliquer('[data-mode=photo]')")
+        for vue in ["kiosque", "detail"] {
+            if vue == "detail" { try await verifier("cliquer('[data-vue=detail]')") }
+            try await verifier("""
+                param('mode')==='photo' && param('vue')==='\(vue)' && !param('camera') &&
+                q('[data-mode=photo][aria-pressed=true]') && q('#regard canvas[hidden]') &&
+                q('#deplacement[hidden]') && q('#tirage:not([hidden])') && q('[data-vue=\(vue)][aria-current=true]') &&
+                image('#epreuve:not([hidden])', 'bar-\(vue).webp', '../../../historique/photos/\(id)/')
+                """)
+        }
+        etape = prefixe + "retour à la voiture 4"
+        try await verifier("cliquer('[data-mode=volume]')")
+        try await verifier("\(volume) && param('vue')==='detail' && !param('mode') && cliquer('#retour')")
+        try await verifier("""
+            location.hash==='#patrimoine' && param('modele')==='\(id)' && param('voiture')==='4' &&
+            q('#ph-volume[data-modele=\(id)][aria-busy=false] canvas[data-mouvement=non]') &&
+            q('#patrimoine .ph-entree:not([hidden])')
+            """)
+        print("OK · \(format) · bar \(id) · guichet, rotation, déplacement, URL, tirages et retour")
         fflush(stdout)
     }
 
@@ -235,6 +348,11 @@ final class RecetteMaquettes: NSObject, WKNavigationDelegate {
           img.currentSrc === new URL(dossier + nom, location.href).href &&
           img.getBoundingClientRect().width > 0
       }
+      function cranBar() {
+        const {debut,fin} = JSON.parse(q('#parcours').textContent).allee
+        const x = Number(param('camera')?.split(',')[0])
+        return Math.round((x-debut)*1000/(fin-debut))
+      }
       function cliquer(s) {
         const b = q(s)
         if (!b || b.disabled) return false
@@ -244,7 +362,7 @@ final class RecetteMaquettes: NSObject, WKNavigationDelegate {
         b.click()
         return true
       }
-      window.recette = {erreurs,q,param,modele,image,cliquer}
+      window.recette = {erreurs,q,param,modele,image,cliquer,cranBar}
     })()
     """#
 
@@ -252,7 +370,7 @@ final class RecetteMaquettes: NSObject, WKNavigationDelegate {
         let limite = ContinuousClock.now + .seconds(60)
         let code = """
         (() => {
-          const {erreurs,q,param,modele,image,cliquer} = window.recette
+          const {erreurs,q,param,modele,image,cliquer,cranBar} = window.recette
           if (erreurs.length) return erreurs.join(' / ')
           if (q('#st-erreur:not([hidden]), #repli:not([hidden]), body.indisponible')) return '3D indisponible'
           return Boolean(\(test))
@@ -272,11 +390,11 @@ final class RecetteMaquettes: NSObject, WKNavigationDelegate {
 
     // Le tampon WebGL est effacé après composition. Mesurer la vue composée
     // au milieu du canevas, hors légende et commandes, sans conserver d'image.
-    private func pixels() async throws -> [UInt8] {
+    private func pixels(_ cible: String = "#plateau canvas") async throws -> [UInt8] {
         try await Task.sleep(for: .milliseconds(350))
         try await verifier("true")
         guard let web = vue, let rect = try await web.evaluateJavaScript("""
-            (()=>{const r=document.querySelector('#plateau canvas').getBoundingClientRect()
+            (()=>{const r=document.querySelector('\(cible)').getBoundingClientRect()
             return [r.x,r.y,r.width,r.height]})()
             """) as? [Double], rect.count == 4 else { throw Echec("Canevas introuvable") }
         let config = WKSnapshotConfiguration()
@@ -299,9 +417,13 @@ final class RecetteMaquettes: NSObject, WKNavigationDelegate {
         return niveaux
     }
 
-    private func comparer(_ avant: [UInt8], _ apres: [UInt8]) throws {
+    private func ecart(_ avant: [UInt8], _ apres: [UInt8]) -> Double {
         let somme = zip(avant, apres).reduce(0) { $0 + abs(Int($1.0) - Int($1.1)) }
-        let ecart = Double(somme) / Double(avant.count)
+        return Double(somme) / Double(avant.count)
+    }
+
+    private func comparer(_ avant: [UInt8], _ apres: [UInt8]) throws {
+        let ecart = ecart(avant, apres)
         guard ecart > 2 else { throw Echec("Image inchangée · écart moyen \(ecart)") }
     }
 

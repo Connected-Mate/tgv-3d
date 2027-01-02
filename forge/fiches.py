@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Éditer les neuf pages statiques et le plan du site à partir du catalogue local."""
+"""Éditer les onze pages statiques et le plan du site à partir du catalogue local."""
 from __future__ import annotations
 
 import argparse
 from html import escape as e
 import json
 import epoque
+import visites
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -306,6 +307,8 @@ def produire():
         chemin='histoire/'+rame['chemin']+'/'
         pages.append(chemin)
         yield chemin+'index.html',epoque.fiche(SITE,GIT,CREDIT,CC,code,anciens)
+        pages.append(chemin+'bar/')
+        yield chemin+'bar/index.html',visites.fiche(SITE,GIT,CREDIT,CC,code,epoque.SERIES,anciens)
     xml=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     xml += [f'  <url><loc>{SITE}{page}</loc></url>' for page in pages]
     yield 'sitemap.xml','\n'.join(xml+['</urlset>',''])
@@ -323,4 +326,4 @@ if __name__=='__main__':
         else:
             cible.parent.mkdir(parents=True,exist_ok=True)
             cible.write_text(html,encoding='utf-8')
-    print('9 pages de collection et 10 URL canoniques')
+    print('11 pages de collection et 12 URL canoniques')

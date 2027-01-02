@@ -21,7 +21,7 @@ LIMITE = 975_000_000
 ORIGINE = "https://raw.githubusercontent.com/Connected-Mate/tgv-3d/"
 FICHIERS = {"index.html", "README.md", "sitemap.xml", "LICENSE", "LICENCES.md",
             "forge/PHOTOGRAPHIES.md", "forge/BARS-ET-CABINES.md", archive.CATALOGUE, archive.MANIFESTE,
-            inventaire.INDEX_HISTORIQUE, "forge/HISTOIRE.md"}
+            inventaire.INDEX_HISTORIQUE, "forge/HISTOIRE.md", "forge/BARS-HISTORIQUES.md"}
 
 
 def git(racine, *args):
@@ -55,10 +55,24 @@ def gerer_vues(collection):
 def adapter_html(nom, html, revision):
     if not re.fullmatch(r"[a-f0-9]{40}", revision):
         raise ValueError("Révision Git invalide")
-    if nom == "index.html":
+    if nom == "index.html" or nom in archive.PAGES_BAR:
         if html.count('<html lang="fr">') != 1 or 'data-revision=' in html:
             raise ValueError("Entrée de la vitrine inattendue")
-        return html.replace('<html lang="fr">', f'<html lang="fr" data-revision="{revision}">')
+        html = html.replace('<html lang="fr">', f'<html lang="fr" data-revision="{revision}">')
+    if nom in archive.PAGES_BAR:
+        # Le GLB de la visite, les téléchargements et le balisage structuré
+        # doivent pointer vers la même révision, même après une mise à jour.
+        rame = archive.PAGES_BAR[nom]
+        base = ORIGINE + revision + "/"
+        attendus = {n for n in inventaire.HISTORIQUE if n.startswith(f"historique/{rame}-bar.")}
+        attendus.update(n for n in inventaire.PHOTOS_BAR if n.startswith(f"historique/photos/{rame}/"))
+        motif = re.compile(r'href="\.\./\.\./\.\./(historique/[^"]+)" download(?=\s|>)')
+        liens = motif.findall(html)
+        if (len(liens) != len(attendus) or set(liens) != attendus
+                or html.count('href="../../../historique/') != len(attendus)):
+            raise ValueError("Téléchargements de la voiture-bar absents, en double ou inattendus dans " + nom)
+        html = motif.sub(lambda m: f'href="{base}{m[1]}" target="_blank" rel="noopener"', html)
+        return html.replace(fiches.GIT + "/raw/refs/heads/main/", base)
     if nom in archive.HISTOIRE and nom.endswith("/index.html") and nom.count("/") == 2:
         base = ORIGINE + revision + "/"
         # Les tirages et les maquettes sont de la même révision que la fiche.
@@ -84,12 +98,15 @@ def adapter_html(nom, html, revision):
 def choisir(noms, collection):
     locaux, distants = gerer_vues(collection)
     absents = (locaux | distants | FICHIERS | archive.PAGES | archive.STUDIO | inventaire.HISTORIQUE
-               | inventaire.PHOTOS | inventaire.MINIATURES) - noms
+               | inventaire.PHOTOS | inventaire.MINIATURES | archive.VISITE_BAR
+               | inventaire.PHOTOS_BAR | inventaire.MINIATURES_BAR | inventaire.LUMIERE_BAR) - noms
     if absents:
         raise ValueError("Fichiers de consultation absents de Git • " + ", ".join(sorted(absents)))
     inclus = {f for f in noms if f.startswith(("vitrine/", "glb/")) or f in FICHIERS
               or f in locaux or (f in archive.PAGES and f != "rames/textes.json")}
-    for nom in inclus:
+    # Les grands fichiers historiques restent sur le dépôt, mais les liens
+    # vers eux sont aussi publiés. Contrôler leur liste avant le déploiement.
+    for nom in inclus | {f for f in noms if f.startswith(("historique/", "histoire/"))}:
         archive.autoriser(nom)
     if sum(n.startswith("glb/") for n in inclus) != inventaire.ATTENDUS[".glb"]:
         raise ValueError("Les 43 GLB de la collection sont nécessaires")

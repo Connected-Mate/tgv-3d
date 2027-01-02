@@ -46,9 +46,11 @@ Les dates situent une mise en service ou une rénovation. À partir du repère R
 
 ## Modèles et tirages
 
-Les fiches de [Patrick](https://connected-mate.github.io/tgv-3d/histoire/patrick/) et de [l’Atlantique gris et bleu](https://connected-mate.github.io/tgv-3d/histoire/atlantique/) donnent accès aux tirages 4K. Dans chaque album, l’image du bar montre la face extérieure de la quatrième voiture. Les tirages sont des rendus de la maquette. Les aperçus de 1 024 × 576 pixels sont réduits avec le filtre de Lanczos pour limiter le moiré sur les ventelles. Les photographies d’archives restent consultables chez leurs auteurs.
+Les fiches de [Patrick](https://connected-mate.github.io/tgv-3d/histoire/patrick/) et de [l’Atlantique gris et bleu](https://connected-mate.github.io/tgv-3d/histoire/atlantique/) donnent accès aux tirages 4K. Dans chaque album extérieur, l’image du bar montre la face latérale de la quatrième voiture. Les tirages sont des rendus de la maquette. Les aperçus de 1 024 × 576 pixels sont réduits avec le filtre de Lanczos pour limiter le moiré sur les ventelles. Les photographies d’archives restent consultables chez leurs auteurs.
 
-Les fichiers [GLB, USDZ et Blender](../historique/) conservent leurs textures et leur animation. Leurs tailles et leurs empreintes sont regroupées dans [un inventaire séparé](../historique/fichiers.json). Les [instructions pour Blender](COLLECTION.md#les-deux-rames-historiques) permettent de reconstituer les deux projets à partir des GLB.
+Pour accéder à l’intérieur, entrez dans la [voiture-bar de Patrick](https://connected-mate.github.io/tgv-3d/histoire/patrick/bar/) ou celle de [l’Atlantique](https://connected-mate.github.io/tgv-3d/histoire/atlantique/bar/). Chacune offre cinq tirages 4K en plus de la promenade en 3D. Le [dossier de fabrication](BARS-HISTORIQUES.md) regroupe les références de Michel Henri et les commandes de rendu.
+
+Les fichiers [GLB, USDZ et Blender](../historique/) des rames complètes conservent leurs textures et leur animation. Leurs tailles et leurs empreintes sont regroupées dans [un inventaire séparé](../historique/fichiers.json). Les [instructions pour Blender](COLLECTION.md#les-deux-rames-historiques) permettent de reconstituer les deux projets à partir des GLB.
 
 Pour tester les fichiers depuis la racine du dépôt, utiliser Python avec NumPy.
 
@@ -66,4 +68,4 @@ python3 -B forge/serie_usdz.py --glb historique --sortie ../usdz-historiques --s
 
 ## Limites de la visite
 
-Les photographies couvrent plusieurs rames et plusieurs dates. Les teintes, les petits marquages et certains équipements de toiture restent des interprétations. Sur les deux modèles historiques, les portes sont animées. Le mobilier se découvre depuis le quai à travers les vitrages, dans les modèles complets. La taille des sièges, le détail des tissus et la position des accessoires sont estimés d’après les images disponibles. Seules les cinq rames INOUI proposent une visite intérieure.
+Les photographies couvrent plusieurs rames et plusieurs dates. Les teintes, les petits marquages et certains équipements de toiture restent des interprétations. Sur les deux modèles historiques, les portes sont animées. Le mobilier se découvre depuis le quai à travers les vitrages, dans les modèles complets. La taille des sièges, le détail des tissus et la position des accessoires sont estimés d’après les images disponibles. Les scènes détaillées de la voiture 4 sont indépendantes des rames complètes. Les dimensions des meubles et les équipements hors champ restent estimés.

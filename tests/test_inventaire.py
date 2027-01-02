@@ -74,6 +74,25 @@ class Inventaire(unittest.TestCase):
         self.lancer("--partiel", "--verifier")
         self.assertEqual(original, self.manifeste.read_bytes())
 
+    def test_maquettes_historiques_et_bars(self):
+        modeles = {f"historique/{id}{suffixe}.{ext}" for id in ("patrick", "argent")
+                   for suffixe in ("", "-bar") for ext in ("glb", "usdz", "blend")}
+        for nom in modeles:
+            self.ajouter(nom)
+        self.ajouter("historique/photos/patrick/bar.webp")
+        self.ajouter("historique/photos/patrick/bar-ensemble.webp")
+        self.ajouter("historique/lumiere/patrick-reflet.hdr")
+        self.lancer("--historique")
+        index = self.racine / "historique/fichiers.json"
+        original = index.read_bytes()
+        self.assertEqual(set(json.loads(original)), modeles)
+        self.lancer("--historique", "--verifier")
+        self.ajouter("historique/argent-bar.usdz", b"xyz")
+        self.lancer("--historique", "--verifier", succes=False)
+        (self.racine / "historique/patrick-bar.blend").unlink()
+        self.lancer("--historique", succes=False)
+        self.assertEqual(index.read_bytes(), original)
+
     def test_differences(self):
         fichier = self.ajouter("glb/m.glb")
         self.lancer("--partiel")

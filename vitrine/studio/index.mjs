@@ -85,7 +85,9 @@ export async function lancer(root,echec){
     for(const [i,p]of places.entries()){
       const x=Math.min(scene.w-r[i]-3,Math.max(p.x,suite+r[i],r[i]+3))
       const y=Math.min(bas,Math.max(haut,p.y+(minimal?12:19)))
-      p.b.style.left=x+'px';p.b.style.top=y+'px'
+      // Conserver les fractions de pixel projetées par la caméra. Arrondir au pixel
+      // CSS décale les libellés de plusieurs pixels physiques sur écran dense.
+      p.b.style.transform=`translate3d(${x}px,${y}px,0) translateX(-50%)`
       const ok=p.visible&&Math.abs(x-p.x)<64&&p.y<bas+57&&p.y>haut-36&&x-r[i]>suite-2&&bas>haut
       p.b.style.visibility=ok?'visible':'hidden'
       if(ok)suite=x+r[i]
@@ -324,5 +326,3 @@ export async function lancer(root,echec){
     window.regie={scene,choisir,masquer,arreter,cadrage,afficher}
   }
 }
-
-

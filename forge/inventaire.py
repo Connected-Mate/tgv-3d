@@ -17,11 +17,19 @@ RACINE = Path(__file__).resolve().parents[1]
 SEUIL = 100 * 1024 * 1024
 ATTENDUS = {".glb": 43, ".usdz": 44, ".blend": 13, ".mp4": 2}
 ANCIENNES = ("patrick", "argent")
-HISTORIQUE = {f"historique/{id}.{ext}" for id in ANCIENNES for ext in ("glb", "blend", "usdz")}
+HISTORIQUE = {f"historique/{rame}{suffixe}.{ext}" for rame in ANCIENNES
+              for suffixe in ("", "-bar") for ext in ("glb", "blend", "usdz")}
 INDEX_HISTORIQUE = "historique/fichiers.json"
 PRISES = ("avant", "face", "cabine", "profil", "raccord", "porte", "bar", "nuit")
 PHOTOS = {f"historique/photos/{rame}/{vue}.webp" for rame in ANCIENNES for vue in PRISES}
 MINIATURES = {f"vitrine/memoire/{rame}/{vue}.webp" for rame in ANCIENNES for vue in PRISES}
+# Le tirage « bar » de la rame entière reste distinct des cinq vues intérieures.
+PRISES_BAR = ("ensemble", "kiosque", "office", "repas", "detail")
+PHOTOS_BAR = {f"historique/photos/{rame}/bar-{vue}.webp" for rame in ANCIENNES for vue in PRISES_BAR}
+MINIATURES_BAR = {f"vitrine/memoire/{rame}/bar-{vue}.webp" for rame in ANCIENNES for vue in PRISES_BAR}
+LUMIERE_BAR = {"historique/lumiere/prairie.webp"} | {
+    f"historique/lumiere/{rame}-{carte}" for rame in ANCIENNES for carte in ("carte.webp", "reflet.hdr")
+}
 DOSSIERS = ("glb", "usdz", "blender", "blender/studio", "films")
 ACTIF = re.compile(
     r"glb/[^./\\][^/\\]*\.glb|usdz/[^./\\][^/\\]*\.usdz|"
@@ -86,7 +94,7 @@ def lire(manifeste, *, historique=False):
                 and re.fullmatch("[0-9a-f]{64}", ligne["sha256"])):
             raise ValueError(f"Entrée invalide pour {cle!r}")
     if historique and (donnees.keys() != HISTORIQUE or any(v["publication"] for v in donnees.values())):
-        raise ValueError("Six maquettes historiques dans les limites de Git sont nécessaires.")
+        raise ValueError(f"Les {len(HISTORIQUE)} fichiers 3D historiques doivent tenir dans les limites de Git.")
     if brut != encoder(donnees):
         raise ValueError("Format de fichiers.json non conforme ou clés en double")
     return donnees
@@ -106,29 +114,41 @@ def ecrire(manifeste, donnees):
 
 
 def reperer_anciennes(racine):
-    # Les tirages sont archivés à part. Seules les six maquettes entrent dans
-    # cet inventaire. Refuser les répertoires imprévus et les liens.
+    # Seules les maquettes entrent dans l’inventaire. La sélection du ZIP et
+    # celle de Pages vérifient la présence de tous les tirages et éclairages.
+    def ignorer(f):
+        return f.name == ".DS_Store" and not f.is_symlink() and f.is_file()
+
     d = racine / "historique"
     if d.is_symlink() or not d.is_dir():
         raise ValueError("Dossier historique absent ou lié")
     trouve = set()
+    tirages = PHOTOS | PHOTOS_BAR
     for f in d.iterdir():
-        if f.name == ".DS_Store":
+        if ignorer(f):
             continue
-        if f.name == "photos" and f.is_dir() and not f.is_symlink():
+        if f.name == "lumiere" and not f.is_symlink() and f.is_dir():
+            for carte in f.iterdir():
+                if ignorer(carte):
+                    continue
+                if (carte.is_symlink() or not carte.is_file()
+                        or carte.relative_to(racine).as_posix() not in LUMIERE_BAR):
+                    raise ValueError(f"Éclairage historique inattendu {carte.name}")
+            continue
+        if f.name == "photos" and not f.is_symlink() and f.is_dir():
             for album in f.iterdir():
-                if album.name == ".DS_Store":
+                if ignorer(album):
                     continue
                 if album.is_symlink() or not album.is_dir() or album.name not in ANCIENNES:
                     raise ValueError(f"Album historique inattendu {album.name}")
                 for photo in album.iterdir():
-                    if photo.name == ".DS_Store":
+                    if ignorer(photo):
                         continue
                     if (photo.is_symlink() or not photo.is_file()
-                            or photo.relative_to(racine).as_posix() not in PHOTOS):
+                            or photo.relative_to(racine).as_posix() not in tirages):
                         raise ValueError(f"Tirage historique inattendu {photo.name}")
             continue
-        if not f.is_file() or f.is_symlink():
+        if f.is_symlink() or not f.is_file():
             raise ValueError("Le dossier historique ne doit contenir que des fichiers ordinaires.")
         if f.name != "fichiers.json":
             trouve.add(f.relative_to(racine).as_posix())
@@ -140,7 +160,7 @@ def reperer_anciennes(racine):
 def executer(racine, verifier=False, partiel=False, sans_publication=False, historique=False):
     if historique:
         if partiel or sans_publication:
-            raise ValueError("Le mode historique exige les six maquettes.")
+            raise ValueError("Le mode historique exige les deux rames et leurs voitures-bars dans les trois formats.")
         index = racine / INDEX_HISTORIQUE
         valeurs = {k: empreinte(f) for k, f in reperer_anciennes(racine).items()}
         if any(v["publication"] for v in valeurs.values()):
@@ -150,8 +170,8 @@ def executer(racine, verifier=False, partiel=False, sans_publication=False, hist
                 raise ValueError("Une maquette historique a changé.")
         else:
             ecrire(index, valeurs)
-        print("Les six maquettes historiques ont été vérifiées." if verifier
-              else "Les six maquettes historiques ont été inventoriées.")
+        action = "vérifiés" if verifier else "inventoriés"
+        print(f"{len(valeurs)} fichiers 3D historiques {action}.")
         return
     manifeste = racine / "vitrine/fichiers.json"
     if manifeste.parent.is_symlink() or manifeste.is_symlink():
@@ -182,7 +202,7 @@ def executer(racine, verifier=False, partiel=False, sans_publication=False, hist
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--historique", action="store_true", help="traiter uniquement les deux rames historiques")
+    parser.add_argument("--historique", action="store_true", help="traiter les deux rames historiques et leurs voitures-bars")
     parser.add_argument("--verifier", action="store_true", help="contrôler le manifeste sans écrire")
     parser.add_argument("--partiel", action="store_true", help="accepter une collection en préparation")
     parser.add_argument("--sans-publication", action="store_true",

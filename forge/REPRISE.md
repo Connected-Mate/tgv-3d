@@ -6,7 +6,9 @@ Pour une rame animée, emporter un seul fichier, par exemple `glb/m.glb`, `usdz/
 
 Choisissez `historique/patrick` pour le Sud-Est orange ou `historique/argent` pour l’Atlantique 361 de 1990. Chaque nom existe avec les extensions `.glb`, `.usdz` et `.blend`. Ces rames sont indépendantes de la flotte INOUI et suivent le même axe longitudinal X. Pour les centrer, déplacez ensemble toutes les racines du modèle et les modules de voie de −100,095 m ou −118,795 m respectivement.
 
-Dans le dossier `historique/photos/`, chaque album contient huit rendus 3840 × 2160. La page [Histoire](../histoire/) les légende et renvoie aux sources. Les originaux et leurs adaptations doivent être crédités selon les [conditions de réutilisation](../LICENCES.md).
+Pour la voiture-bar seule, ouvrez `historique/patrick-bar` ou `historique/argent-bar` dans le format de votre choix. Le repère local est en mètres, X vers la voiture 5. Le sol de la salle est à Z = 0 dans Blender et à Y = 0 en GLB et en USDZ. Le [guide des bars historiques](BARS-HISTORIQUES.md) détaille les cadrages et la lumière.
+
+Dans le dossier `historique/photos/`, chaque album contient huit vues extérieures de 3 840 × 2 160 pixels et cinq vues du bar de 3 840 pixels de large. La page [Histoire](../histoire/) les légende et renvoie aux sources. Les originaux et leurs adaptations doivent être crédités selon les [conditions de réutilisation](../LICENCES.md).
 
 ## Réexporter le poste du TGV M
 
@@ -65,7 +67,7 @@ Pour animer la rame remontée, démarrer à la même image tous les clips de 12 
 
 ## Reprendre la flotte
 
-Les voies et les caténaires de `blender/flotte.blend` sont masquées à l’ouverture. `usdz/flotte.usdz` contient les cinq trains seuls. Pour compléter un clone, récupérer la [flotte USDZ de la version 1.5](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.5/flotte.usdz).
+Les voies et les caténaires de `blender/flotte.blend` sont masquées à l’ouverture. `usdz/flotte.usdz` contient les cinq trains seuls. Pour compléter un clone, récupérer la [flotte USDZ de la version 1.6](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.6/flotte.usdz).
 
 À partir de la version 1.2, chaque rame est sur la même voie dans les deux fichiers. Le changement de verticale inverse le signe de la coordonnée latérale. En reprenant une scène USDZ plus ancienne, vérifier la position des modèles autres que le TGV M avant de réutiliser les caméras.
 

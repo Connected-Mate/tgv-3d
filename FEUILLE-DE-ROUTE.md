@@ -6,7 +6,7 @@ Projet et dépôt indépendants, sans affiliation avec le groupe SNCF.
 
 La collection INOUI réunit cinq rames à l’échelle du mètre. Les portes et leurs marchepieds sont animés. On peut déjà explorer le poste de conduite, les salles et le bar de chaque famille, ou récupérer une voiture pour un autre projet.
 
-## Les intérieurs dans la version 1.5
+## Les intérieurs INOUI
 
 Les cinq rames proposent 36 modèles indépendants, dont 16 salons, 10 fauteuils, cinq bars et cinq postes de conduite. Les [231 points de vue](README.md#monter-à-bord) montrent les gorges lumineuses, les liseuses, les coutures et les tablettes. La photothèque propose 130 vues d’intérieur, disponibles en paysage et en portrait.
 
@@ -28,7 +28,9 @@ Les espaces visitables montrent aujourd’hui des aménagements représentatifs.
 
 La [frise](https://connected-mate.github.io/tgv-3d/?mode=historique&modele=patrick#studio) permet de retrouver la même rame en livrée INOUI, comme sur [cette photo prise à Nantes le 25 novembre 2021](https://commons.wikimedia.org/wiki/File:TGV_Atlantique_n361_en_gare_de_Nantes.jpg), et de poursuivre jusqu’au TGV M. Les deux modèles d’époque sont fournis séparément avec leurs accès animés et leurs tirages 4K.
 
-Les modèles complets montrent le mobilier depuis l’extérieur. Les [photographies d’époque](forge/HISTOIRE.md) ont servi à restituer les barres d’appui, les comptoirs et les fauteuils. Pour rendre ces intérieurs visitables, il reste à retrouver les plans cotés des salles et des cabines, à préciser les équipements derrière les comptoirs et à vérifier les circulations avec les portes ouvertes.
+Depuis la version 1.6, on peut se déplacer dans les bars de [Patrick](https://connected-mate.github.io/tgv-3d/histoire/patrick/bar/) et de [l’Atlantique](https://connected-mate.github.io/tgv-3d/histoire/atlantique/bar/). Les deux modèles de la voiture 4 se téléchargent séparément avec leurs [sources et dix tirages 4K](forge/BARS-HISTORIQUES.md).
+
+Les prochaines études portent sur les postes de conduite et les salons de ces deux générations. Les photographies datées et les plans d’origine aideront à distinguer les équipements de série des modifications apportées lors des rénovations.
 
 ## Suivre les ajouts
 

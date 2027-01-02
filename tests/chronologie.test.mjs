@@ -46,9 +46,12 @@ test('Patrick et la 361 ont la bonne longueur sans reprendre les photos et salon
     assert.equal(collection.reseau.caisses[3].porte,84.325)
     assert.notEqual(rame.caisses[0],collection[base].caisses[0])
     assert.deepEqual(rame.images,[])
-    for(const page of ['volume','photos','fichiers','bord'])
+    for(const page of ['volume','photos','fichiers'])
       assert.equal(lienRame(id,page),'?mode=historique&modele='+id+'#patrimoine')
     for(const monde of mondes){
+      const bar=new URL(lienRame(id,'bord',monde),racine)
+      assert.equal(bar.pathname,new URL('histoire/'+(id==='patrick'?'patrick':'atlantique')+'/bar/',racine).pathname)
+      assert.equal(bar.searchParams.get('decor'),monde==='studio'?null:monde)
       const fiche=new URL(lienRame(id,'volume',monde),racine)
       assert.equal(fiche.hash,'#patrimoine')
       assert.deepEqual(lireStudio(fiche.searchParams),{mode:'historique',id,monde})

@@ -17,7 +17,7 @@ SERIES = {
             ('Du prototype au Sud-Est', 'https://patrimoine.sncf.com/2024/10/31/le-premier-tgv-ne-date-pas-de-1981-mais-de-1971/'),
             ('Les plans de Patrick et Sophie', 'https://docrail.fr/il-y-a-40-ans-le-tgv/'),
             ('La rame 53 en 1985', 'https://commons.wikimedia.org/wiki/File:02.08.85_Paris-Gare-de-Lyon_TGV_53.jpg'),
-            ('Le bar en 1981', 'https://www.archives.sncf.com/archive/interieur-de-la-voiture-bar-du-tgv-sud-est/'),
+            ('Le bar en 1981', 'https://www.archives.sncf.com/interieur-de-la-voiture-bar-du-tgv-sud-est/'),
             ('Les bogies du Sud-Est', 'https://cgvf.fr/wp-content/uploads/2023/09/Bogie-des-TGV-PSE-2012.pdf'),
         ],
         'photos':[
@@ -191,6 +191,7 @@ def fiche(site, git, credit, cc, code, inventaire):
           <p>{r['chapo']}</p>
           <div class="actions">
             <a class="bouton clair" href="{rel}{url(code,'patrimoine')}">Explorer la rame <span aria-hidden="true">↗</span></a>
+            <a href="bar/">Visiter le bar <span aria-hidden="true">↗</span></a>
             <a href="#fichiers">Télécharger ↓</a>
           </div>
         </div>

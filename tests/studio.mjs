@@ -38,6 +38,13 @@ async function attendre(p,id,decor='studio'){
   if(id==='trio'){
     assert.deepEqual(await p.locator('[data-choix]:visible').evaluateAll(l=>l.map(b=>b.dataset.choix).sort()),
       ['atlantique','duplex','m'])
+    // Un bouton déplacé en left/top saute d'un pixel CSS à la fois lors du
+    // tramage, même si le DOM conserve une position fractionnaire.
+    const erreur=await p.locator('[data-choix]:visible').evaluateAll(boutons=>boutons.some(b=>{
+      const s=getComputedStyle(b)
+      return s.transform==='none'||parseFloat(s.left)!==0||parseFloat(s.top)!==0
+    }))
+    assert(!erreur,'Les étiquettes du trio doivent suivre la caméra en précision subpixel')
   }else{
     assert.equal(await p.locator('#st-titre').textContent(),rames[id])
     assert.equal(await p.locator('[data-choix]:visible').count(),0)

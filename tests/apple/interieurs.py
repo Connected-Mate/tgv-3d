@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rendre les 36 modèles USDZ intérieurs depuis les points de vue du site."""
+"""Rendre les USDZ intérieurs depuis les points de vue du site."""
 import argparse
 import json
 import math
@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import struct
 import subprocess
+import sys
 import tempfile
 
 ICI = Path(__file__).resolve().parent
@@ -22,10 +23,25 @@ def valider_chemin(cle):
     return source
 
 
+def bar_ancien():
+    sys.path.insert(0, str(RACINE / 'forge'))
+    from bar.prises import PRISES
+    def repere(p):
+        return [p[0], p[2], -p[1]]
+    return {
+        code + '-bar': [
+            dict(eye=repere(oeil), target=repere(cible), fov=math.degrees(2 * math.atan(18 / (1.6 * f))))
+            for oeil, cible, f, _, _ in angles.values()
+        ]
+        for code, angles in PRISES.items()
+    }
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('sortie', type=Path, help='Nouveau dossier à créer hors du dépôt')
-    p.add_argument('--toutes-les-vues', action='store_true', help='Essayer les 231 cadrages')
+    p.add_argument('--toutes-les-vues', action='store_true', help='Essayer tous les cadrages du lot')
+    p.add_argument('--historique', action='store_true', help='Essayer les deux voitures-bars historiques')
     args = p.parse_args()
     dossier = args.sortie.resolve()
     if dossier.is_relative_to(RACINE):
@@ -33,13 +49,21 @@ def main():
     vues = json.loads((RACINE / 'vitrine' / 'objectifs.json').read_text(encoding='utf-8'))
     if len(vues) != 36 or sum(map(len, vues.values())) != 231:
         p.error('Vérifier que les vues correspondent à cette édition.')
+    if args.historique:
+        vues = bar_ancien()
+        assert set(vues) == {'patrick-bar', 'argent-bar'} and all(len(v) == 5 for v in vues.values())
     selections = {}
     for cle, angles in sorted(vues.items()):
-        source = valider_chemin(cle)
+        if args.historique:
+            source = RACINE / 'historique' / (cle + '.usdz')
+            if source.is_symlink() or not source.is_file():
+                raise ValueError(f'USDZ absent — {cle}')
+        else:
+            source = valider_chemin(cle)
         choix = 0
         if '-salon-' in cle:
             choix = 6 if cle.startswith('oceane-') else 7 if cle.endswith('-1') else 1
-        if cle.endswith('-bar'):
+        if cle.endswith('-bar') and not args.historique:
             choix = 2
         for i in range(len(angles)) if args.toutes_les_vues else [choix]:
             cadre = angles[i]

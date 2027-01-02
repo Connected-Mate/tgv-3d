@@ -38,7 +38,10 @@ async function attendre(p,id,mode='historique',monde='studio'){
     assert.equal(await $('.st-date span').textContent(),etape.texte)
     assert.equal(await $('[data-s=avant]').isDisabled(),id==='patrick')
     assert.equal(await $('[data-s=apres]').isDisabled(),id==='m')
-    assert.equal(await $('[data-page-st=bord]').isVisible(),!anciennes.includes(id))
+    const bord=$('[data-page-st=bord]')
+    assert(await bord.isVisible())
+    assert.equal(await bord.getAttribute('href'),lienRame(id,'bord',monde))
+    assert.equal(await bord.textContent(),anciennes.includes(id)?'Voiture-bar':'À bord')
     assert.equal(await $('[data-s=retour]').isVisible(),false)
     assert((await p.title()).startsWith(String(etape.annee)))
   }

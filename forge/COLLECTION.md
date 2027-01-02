@@ -25,6 +25,8 @@ Les modules LGV sont masqués au départ. Pour les voir, afficher les colonnes *
 
 ## Les deux rames historiques
 
+Les instructions ci-dessous concernent les rames entières. Pour retrouver les scènes de la voiture 4, leurs éclairages et leurs cinq caméras, suivez le [guide des bars historiques](BARS-HISTORIQUES.md).
+
 Les fichiers [patrick.blend](../historique/patrick.blend) et [argent.blend](../historique/argent.blend) sont autonomes. Ils gardent les mêmes unités, repères et séquences que les rames INOUI. Chacun s’ouvre seul avec l’axe de la rame à Y = 0. La voie n’est pas incluse. Le Sud-Est a 16 accès et l’Atlantique en a 20.
 
 Pour reconstruire uniquement les deux rames, se placer à la racine du dépôt. Les dossiers de sortie doivent être libres.

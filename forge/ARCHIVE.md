@@ -10,7 +10,7 @@ python3 -B forge/archive.py --sans-film
 python3 -B forge/archive.py --sans-film ../tgv-3d.zip
 ```
 
-Le mode `--sans-film` exclut la visite longue de 48 secondes. Il exige les 43 GLB, 44 USDZ et 13 fichiers Blender de la collection INOUI et de ses modules. Les deux rames historiques ajoutent deux GLB, deux USDZ, deux fichiers Blender et seize tirages 4K dans `historique/`. Les sept aperçus du studio et les fichiers de décor sont comptés à part. Les vidéos de la visite longue dans `films/` doivent être absentes du disque, de HEAD et du manifeste. Leurs affiches JPG doivent aussi être absentes de HEAD. Ce mode ne retire aucun fichier. Les deux copies légères dans `vitrine/studio/boucles/` font partie de la visionneuse dans les deux éditions.
+Le mode `--sans-film` exclut la visite longue de 48 secondes. Il exige les 43 GLB, 44 USDZ et 13 fichiers Blender de la collection INOUI et de ses modules. Les deux rames historiques et leurs voitures-bars ajoutent quatre GLB, quatre USDZ, quatre fichiers Blender et 26 tirages 4K dans `historique/`. Le dossier `historique/lumiere/` contient les deux cartes d’éclairement, les deux panoramas de réflexion et le paysage commun aux bars. Les sept aperçus du studio et les fichiers de décor sont comptés à part. Les vidéos de la visite longue dans `films/` doivent être absentes du disque, de HEAD et du manifeste. Leurs affiches JPG doivent aussi être absentes de HEAD. Ce mode ne retire aucun fichier. Les deux copies légères dans `vitrine/studio/boucles/` font partie de la visionneuse dans les deux éditions.
 
 Pour ajouter les deux cadrages de la visite longue, utiliser le mode par défaut.
 
@@ -25,7 +25,7 @@ La sélection part de HEAD et exclut les deux fichiers de configuration Git. Les
 
 Le catalogue `vitrine/collection.json` doit répertorier 74 vues distinctes par rame, soit 370 vues pour les cinq rames. Le contrôle exige les trois fichiers WebP de chaque vue (paysage, portrait `-tel` et miniature `-mini`), la vue de couverture de chaque motrice et les deux planches de profil par rame. Une image présente sur disque mais absente du commit bloque la création du ZIP.
 
-Dans les deux éditions, les tailles et les empreintes SHA-256 des 100 modèles et modules de la collection INOUI et des six fichiers 3D historiques doivent correspondre à leurs inventaires respectifs. Par défaut, le contrôle exige aussi les deux films `films/flotte.mp4` et `films/flotte-mobile.mp4`, leurs empreintes et leurs tailles dans l’inventaire, ainsi que leurs affiches JPG du même nom dans HEAD. Après extraction, ouvrir la photothèque et, pour l’édition avec films, lire les deux formats.
+Dans les deux éditions, les tailles et les empreintes SHA-256 des 100 modèles et modules de la collection INOUI et des douze fichiers 3D historiques doivent correspondre à leurs inventaires respectifs. Par défaut, le contrôle exige aussi les deux films `films/flotte.mp4` et `films/flotte-mobile.mp4`, leurs empreintes et leurs tailles dans l’inventaire, ainsi que leurs affiches JPG du même nom dans HEAD. Après extraction, ouvrir la photothèque et, pour l’édition avec films, lire les deux formats.
 
 Le filtre refuse les liens symboliques, les chemins inattendus et certains motifs de données privées. Relire les sources avant diffusion reste nécessaire.
 

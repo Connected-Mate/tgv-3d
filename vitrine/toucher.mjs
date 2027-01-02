@@ -2,7 +2,7 @@
 import * as T from 'three'
 
 let empreinte
-function grain(){
+export function grain(){
   if(empreinte)return empreinte
   const n=128,taille=n*n,base=new Float32Array(taille),pixels=new Uint8ClampedArray(4*taille)
   let a=10281

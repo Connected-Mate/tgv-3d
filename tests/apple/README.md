@@ -30,3 +30,13 @@ Les arguments indiquent le répertoire des modèles, le dossier de sortie à cr�
 Pour chaque caméra, le test compare la vue de 800 × 608 pixels à celle de 0 s. Un écart strictement supérieur à 8 niveaux sur au moins un canal RVB compte comme une modification. Quand les deux côtés sont fermés, moins de 0,1 % des pixels de la vue doivent changer. Lors d’une ouverture, le test examine aussi le bas du vantail, sous les vitres, pour éviter de détecter le mouvement derrière la vitre opposée. Dans ce rectangle de 400 × 70 pixels situé à 200 pixels du bord gauche et 380 du haut, moins de 0,1 % des pixels doivent changer du côté fermé. Du côté ouvert, plus de 2 % des pixels doivent changer dans le rectangle et sur la vue entière. Tout échec est signalé par rame, côté et instant. Ce contrôle par sondage ne valide pas chaque ouvrant ni les instants intermédiaires.
 
 SceneKit lit les modèles en mètres, axe Y vertical, avec un éclairage fixe. Storm utilise une caméra USDA superposée sans modifier le modèle. L’éclairage des deux moteurs diffère. L’appréciation des matériaux reste visuelle et ces essais ne couvrent ni Coup d’œil ni RealityKit.
+
+## Voitures-bars de 1981 et de 1989
+
+Depuis la racine du dépôt, vérifiez les dix cadrages dans SceneKit sur macOS en choisissant un nouveau répertoire de sortie.
+
+```sh
+python3 -B tests/apple/interieurs.py ../controle-bars --historique --toutes-les-vues
+```
+
+Le test utilise les fichiers `historique/patrick-bar.usdz` et `historique/argent-bar.usdz`. Les [scènes de détail](../../forge/BARS-HISTORIQUES.md) intègrent les ombres dans les matériaux. Les reflets restent sensibles à l’éclairage du lecteur.

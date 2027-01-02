@@ -52,7 +52,7 @@ html:not(.sur-plateau) #studio,.sur-plateau body>:not(#studio){display:none!impo
 #st-commande{z-index:3;opacity:0}
 #st-commande button{
   position:absolute;padding:8px 17px;border-radius:30px;font-weight:630;letter-spacing:-.015em;font-size:14px;
-  background:#0f151c9c;border:1px solid #e8f4ff4a;backdrop-filter:blur(12px);transform:translate(-50%,0);
+  background:#0f151c9c;border:1px solid #e8f4ff4a;backdrop-filter:blur(12px);top:0;left:0;will-change:transform;
   display:flex;align-items:center;gap:8px;white-space:nowrap;box-shadow:0 6px 12px #0f14191c
 }
 #st-commande button i{height:6px;aspect-ratio:1;border-radius:50%;background:#eef1f4}

@@ -98,6 +98,7 @@ export async function explorer(root){
     <div id="ph-volume"></div>
     <div class="ph-attente" aria-hidden="true" hidden></div>
     <div class="ph-nom"><p></p><h1></h1><span></span></div>
+    <a class="ph-entree" hidden>Entrer dans le bar ${dessin('suivant',16)}</a>
     <div class="ph-outils" role="group" aria-label="Caméra et éclairage">
       ${icone('plus','Zoom avant (+)')}${icone('moins','Zoom arrière (−)')}${icone('miroir','Voir l’autre côté (F)')}
       ${icone('lune','Éclairage de nuit (N)','soir')}${icone('rails','Afficher la voie (V)','voie')}
@@ -195,6 +196,9 @@ export async function explorer(root){
     choix.value=point;choix.disabled=!actif
     $('.ph-angles label span').textContent=angles[point]
     $('.ph-centre strong').textContent=point==='ensemble'?mesures(r.length):libelle(r,numero)
+    const entree=$('.ph-entree')
+    entree.hidden=!actif||numero!==4||!['voiture','porte'].includes(point)
+    if(!entree.hidden)entree.href='histoire/'+(r.id==='patrick'?'patrick':'atlantique')+'/bar/'+(decor==='studio'?'':'?decor='+decor)
     for(const b of tous('[data-caisse]')){
       etat(b,point!=='ensemble'&&Number(b.dataset.caisse)===numero)
       b.disabled=!actif

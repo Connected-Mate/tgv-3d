@@ -13,6 +13,7 @@ import subprocess
 import tempfile
 import zipfile
 
+import epoque
 import inventaire
 
 
@@ -26,8 +27,10 @@ FILMS = {"films/flotte.mp4", "films/flotte-mobile.mp4"}
 CINEMA = FILMS | {f.removesuffix(".mp4") + ".jpg" for f in FILMS}
 RACINE = {"README.md", "servir.mjs", "index.html", "LICENSE", "LICENCES.md"}
 PUBLICATION = {"FEUILLE-DE-ROUTE.md", "CONTRIBUTING.md", "PUBLICATION.md", "sitemap.xml"}
-HISTOIRE = {"histoire/index.html", "histoire/collection.css", "histoire/patrick/index.html",
-            "histoire/atlantique/index.html"}
+PAGES_BAR = {f"histoire/{rame['chemin']}/bar/index.html": code for code, rame in epoque.SERIES.items()}
+HISTOIRE = {"histoire/index.html", "histoire/collection.css"} | set(PAGES_BAR) | {
+    f"histoire/{rame['chemin']}/index.html" for rame in epoque.SERIES.values()
+}
 PAGES = HISTOIRE | {"rames/index.html", "rames/catalogue.css", "rames/textes.json"} | {
     f"rames/tgv-{rame}/index.html" for rame in RAMES
 }
@@ -44,8 +47,13 @@ STUDIO = (
     | {f"vitrine/studio/{nom}.mjs" for nom in ("index", "scene", "chronologie", "plateau", "exterieur", "travelling", "lointain", "clip", "prise", "terrain/accotements", "terrain/lisiere")}
     | {"vitrine/studio/studio.css"}
 )
+VISITE_BAR = {"vitrine/visite-bar.css", "vitrine/visite-bar.mjs", "vitrine/lumiere-bar.mjs",
+              "vitrine/parcours-bar.mjs", "vitrine/verre-bar.mjs", "vitrine/miroir-bar.mjs",
+              "vitrine/reglette-bar.mjs"}
 REQUIS = (RACINE | CINEMA | STUDIO | inventaire.HISTORIQUE
           | inventaire.PHOTOS | inventaire.MINIATURES
+          | VISITE_BAR | inventaire.PHOTOS_BAR | inventaire.MINIATURES_BAR | inventaire.LUMIERE_BAR
+          | {"forge/bar/studio.py", "forge/visites.py"}
           | {"vitrine/album-historique.mjs", "vitrine/album-historique.css"}
           | {inventaire.INDEX_HISTORIQUE, "forge/HISTOIRE.md", "forge/epoque.py", "forge/ouvrants-historiques.json",
              "vitrine/patrimoine.mjs", "vitrine/patrimoine.css"}

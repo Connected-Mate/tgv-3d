@@ -100,6 +100,40 @@ class Archive(unittest.TestCase):
         with self.assertRaises(ValueError):
             archive.autoriser("vitrine/memoire/patrick/brouillon.webp")
 
+    def test_bars(self):
+        vues = ("ensemble", "kiosque", "office", "repas", "detail")
+        fichiers = {f"{code}/bar-{vue}.webp" for code in ("patrick", "argent") for vue in vues}
+        self.assertEqual(inventaire.PHOTOS_BAR, {"historique/photos/" + n for n in fichiers})
+        self.assertEqual(inventaire.MINIATURES_BAR, {"vitrine/memoire/" + n for n in fichiers})
+        self.assertEqual(inventaire.LUMIERE_BAR, {
+            "historique/lumiere/prairie.webp", "historique/lumiere/argent-carte.webp",
+            "historique/lumiere/patrick-carte.webp", "historique/lumiere/argent-reflet.hdr",
+            "historique/lumiere/patrick-reflet.hdr",
+        })
+        for nom in ("historique/lumiere/argent-reflet.webp", "historique/photos/argent/bar-menu.webp",
+                    "historique/lumiere/cache/plan.hdr", "historique/patrick-bar.blend1"):
+            with self.subTest(nom=nom):
+                fichier = self.racine / nom
+                self.ajouter(nom)
+                with self.assertRaises(ValueError):
+                    inventaire.reperer_anciennes(self.racine)
+                with self.assertRaises(ValueError):
+                    archive.autoriser(nom)
+                fichier.unlink()
+                if fichier.parent.name == "cache":
+                    fichier.parent.rmdir()
+        for nom in ("historique/lumiere/argent-reflet.hdr", "historique/lumiere",
+                    "historique/photos/patrick/bar-detail.webp", "historique/argent-bar.glb"):
+            with self.subTest(lien=nom):
+                chemin = self.racine / nom
+                hors_depot = self.racine.parent / chemin.name
+                chemin.rename(hors_depot)
+                chemin.symlink_to(hors_depot)
+                with self.assertRaises(ValueError):
+                    inventaire.reperer_anciennes(self.racine)
+                chemin.unlink()
+                hors_depot.rename(chemin)
+
     def test_zip(self):
         self.ajouter(".env")
         self.ajouter("planches/.DS_Store")
@@ -111,7 +145,7 @@ class Archive(unittest.TestCase):
             self.assertEqual(z.getinfo(archive.PREFIXE + "glb/0.glb").compress_type, zipfile.ZIP_DEFLATED)
             self.assertEqual(sum("/planches/" in nom for nom in z.namelist()), 1120)
             for dossier in ("historique/photos", "vitrine/memoire"):
-                self.assertEqual(sum("/" + dossier + "/" in nom for nom in z.namelist()), 16)
+                self.assertEqual(sum("/" + dossier + "/" in nom for nom in z.namelist()), 26)
             self.assertEqual({nom.removeprefix(archive.PREFIXE) for nom in z.namelist() if nom.endswith(".mp4")},
                              archive.BOUCLES | archive.FILMS)
         with self.assertRaises(FileExistsError):
@@ -127,8 +161,9 @@ class Archive(unittest.TestCase):
             noms = {k.removeprefix(archive.PREFIXE) for k in z.namelist()}
             self.assertEqual(sum(bool(inventaire.ACTIF.fullmatch(k)) for k in noms), 100)
             self.assertEqual(sum(k.startswith("glb/") for k in noms), 43)
-            self.assertEqual(sum(k.endswith(".glb") for k in noms), 53)
+            self.assertEqual(sum(k.endswith(".glb") for k in noms), 55)
             self.assertTrue(inventaire.HISTORIQUE <= noms)
+            self.assertTrue(inventaire.LUMIERE_BAR | inventaire.PHOTOS_BAR | inventaire.MINIATURES_BAR <= noms)
             self.assertTrue(archive.STUDIO <= noms)
             self.assertEqual({nom for nom in noms if nom.endswith(".mp4")}, archive.BOUCLES)
             self.assertFalse(any(k.startswith("films/") for k in noms))
@@ -165,6 +200,12 @@ class Archive(unittest.TestCase):
                     "planches/reseau-studio-fond-vue-1-mini.webp",
                     "planches/oceane-raccord.png", "planches/duplex-longueur.webp",
                     "rames/tgv-m/index.html", "rames/catalogue.css",
+                    "histoire/patrick/bar/index.html", "histoire/atlantique/bar/index.html",
+                    "historique/argent-bar.glb", "historique/photos/patrick/bar-kiosque.webp",
+                    "vitrine/memoire/argent/bar-office.webp", "historique/lumiere/prairie.webp",
+                    "forge/bar/studio.py", "forge/visites.py", "vitrine/visite-bar.css",
+                    "vitrine/visite-bar.mjs", "vitrine/lumiere-bar.mjs", "vitrine/parcours-bar.mjs",
+                    "vitrine/miroir-bar.mjs", "vitrine/verre-bar.mjs", "vitrine/reglette-bar.mjs",
                     "vitrine/studio/modeles/m.glb", "vitrine/studio/terrain/feuillu.glb",
                     "vitrine/studio/terrain/chemin-n.webp", "vitrine/studio/terrain/lisiere.mjs",
                     "vitrine/studio/panoramas/alpes.hdr",
