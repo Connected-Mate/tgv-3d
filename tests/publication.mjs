@@ -57,6 +57,16 @@ try{
     assert.equal(infos.url,canonique)
     assert.equal(infos['@type'],k?'3DModel':'CollectionPage')
     if(k){
+      const id=url.split('tgv-')[1].split('/')[0]
+      const ciblePhoto=new URL(await p.locator('.reportage a[data-visite*="espace="]').getAttribute('data-visite'),p.url())
+      assert.equal(ciblePhoto.searchParams.get('rame'),id)
+      assert.equal(ciblePhoto.searchParams.get('espace'),['m','duplex','atlantique'].includes(id)?'bar':'salon-1')
+      assert.equal(Number(ciblePhoto.searchParams.get('vue')),({m:6,duplex:1})[id]||0)
+      const grosPlan=new URL(await p.locator('.visites a:last-child').getAttribute('href'),p.url())
+      assert.equal(grosPlan.searchParams.get('rame'),id)
+      assert.equal(grosPlan.searchParams.get('espace'),id==='reseau'?'salon-2':'salon-1')
+      assert.equal(Number(grosPlan.searchParams.get('vue')),({m:7,oceane:6})[id]||5)
+      assert.equal(grosPlan.hash,'#volume')
       assert.equal(infos.encoding.length,3)
       assert.equal(infos.image.length,6)
       assert.equal(await p.locator('.selection a[data-visite*="photo="][href$=".webp"] img[alt]').count(),3)

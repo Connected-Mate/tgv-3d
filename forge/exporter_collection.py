@@ -1,4 +1,9 @@
-"""Importer les cinq rames GLB et leurs animations avec Blender 5.2 en arrière-plan."""
+"""Importer avec Blender 5.2 la flotte INOUI ou, à part, les deux rames historiques.
+
+Pour les deux rames historiques seules, employer --historique --glb ../historique
+--sortie ../reconstruction. Ajouter --verifier pour relire les deux bibliothèques
+en comparant leur animation et leurs images aux GLB d'origine.
+"""
 import argparse
 import os
 from pathlib import Path
@@ -73,7 +78,8 @@ def organiser(s, code):
             cible = moteurs[int(x > .1)]
         elif code == 'm' or numero:
             n = i if code == 'm' else int(numero[1])
-            titre = f'Voiture R{n:02d}' + (' · Le Bar' if 'Le Bar' in o.name else '')
+            bar = 'Le Bar' in o.name or (code in test.HISTORIQUE and n == 4)
+            titre = f'Voiture R{n:02d}' + (' · Le Bar' if bar else '')
             cible = collection(voitures, titre)
         else:
             cible = bogies
@@ -91,7 +97,7 @@ def organiser(s, code):
     bpy.context.view_layer.objects.active = None
 
 
-def cadrer(s, longueur, porte):
+def cadrer(s, longueur, porte, code=None):
     vues = collection(s.collection, 'Points de vue')
     def camera(nom, origine, cible, focale):
         obj = bpy.data.objects.new(nom, bpy.data.cameras.new(nom))
@@ -111,9 +117,22 @@ def cadrer(s, longueur, porte):
     flotte = bool(bpy.data.libraries)
     cible = (7., 0., 1.9)
     origine = (-29., -16., 11.) if flotte else (-8., -8., 3.8)
+    if code in test.HISTORIQUE:
+        cible, origine = (6.1, 0., 1.93), (-8., -8., 2.55)
     nez = camera('03 · Avant', origine, cible, 48)
-    if flotte:
+    if flotte or code in test.HISTORIQUE:
         s.camera = nez
+    if code in test.HISTORIQUE:
+        # Le côté gauche montre les cinq jours hauts du Sud-Est ou les
+        # doubles baies et le lettrage du portillon de l'Atlantique.
+        if code == 'patrick':
+            position, regard = (83.2, -12.65, 3.2), (85.45, -1.45, 1.97)
+        else:
+            position, regard = (95.35, -16.9, 3.1), (93., -1.45, 1.97)
+        camera('04 · Voiture-bar R04', position, regard, 50)
+        profil = camera('05 · Profil M1', (11.075, -24, 2.45), (11.075, 0, 2.45), 50)
+        profil.data.type = 'ORTHO'
+        profil.data.ortho_scale = 24.7
 
     for ecran in bpy.data.screens:
         for zone in ecran.areas:
@@ -142,7 +161,7 @@ def cadrer(s, longueur, porte):
 
 def enregistrer(nom):
     bpy.ops.wm.save_as_mainfile(filepath=nom, compress=True, relative_remap=False, copy=True)
-    if Path(nom).stem in test.AXES:
+    if Path(nom).stem in test.AXES or Path(nom).stem in test.HISTORIQUE:
         gain = compacter(Path(nom), test.portable)
         print(f'{nom} · gain sans perte {gain} octets', flush=True)
     test.ouvrir(Path(nom))
@@ -160,7 +179,7 @@ def importer(code, source):
         image.filepath_raw = '//' + image.name + '.' + image.file_format.lower()
         for fichier in image.packed_files:
             fichier.filepath = image.filepath_raw
-    cadrer(s, test.LONGUEUR[code], s.objects['Porte_R01_G'].matrix_world.translation)
+    cadrer(s, test.LONGUEUR[code], s.objects['Porte_R01_G'].matrix_world.translation, code)
     enregistrer(code + '.blend')
     test.rame(code, source)
 
@@ -248,18 +267,26 @@ def reprendre(racine, inventaire, source, code):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--glb', type=Path, help='Dossier des cinq rames GLB')
+    parser.add_argument('--glb', type=Path, help='Dossier des rames GLB animées')
     parser.add_argument('--sortie', type=Path, required=True)
     parser.add_argument('--reutiliser', type=Path,
                         help='Racine de la collection précédente, inventaire et rames Blender vérifiés')
     parser.add_argument('--voie', type=Path, help='Dossier source des deux modules Blender facultatifs')
     parser.add_argument('--liee', action='store_true', help='Conserver les liens externes au lieu d’intégrer les bibliothèques')
     parser.add_argument('--verifier', action='store_true', help='Relire seulement les fichiers existants')
+    parser.add_argument('--historique', action='store_true',
+                        help='Patrick et Atlantique gris et bleu, deux fichiers autonomes hors flotte')
     args = parser.parse_args(sys.argv[sys.argv.index('--')+1:])
     if not bpy.app.background or not shutil.which('zstd'):
         parser.error('Prévoir Blender en arrière-plan et zstd dans le PATH.')
     if not args.glb and not args.verifier:
         parser.error('Indiquer --glb pour créer la collection.')
+    if args.historique:
+        if not args.glb:
+            parser.error('Indiquer --glb pour comparer les deux rames historiques à leurs sources.')
+        if args.voie or args.liee or args.reutiliser:
+            parser.error('--voie, --liee et --reutiliser sont réservés à la flotte INOUI.')
+    rames = test.HISTORIQUE if args.historique else test.AXES
     source = args.glb.resolve() if args.glb else None
     sortie = args.sortie.resolve()
     precedente = args.reutiliser.resolve() if args.reutiliser else None
@@ -270,25 +297,31 @@ def main():
         inventaire = lire(precedente / 'vitrine/fichiers.json')
     if args.verifier:
         if source:
-            for code in test.AXES:
+            for code in rames:
                 test.ouvrir(sortie/(code+'.blend'))
                 test.rame(code, source/(code+'.glb'))
+        if args.historique:
+            return
         test.ouvrir(sortie/'flotte.blend')
         modules = bool(args.voie) or 'Voies' in bpy.data.collections
         test.flotte(modules, liee=args.liee, voisins=sortie if source else None)
         return
     modules = args.voie.resolve() if args.voie else None
-    noms = [code + '.blend' for code in (*test.AXES, 'flotte')]
+    noms = [code + '.blend' for code in rames]
+    if not args.historique:
+        noms.append('flotte.blend')
     if modules:
         noms += ['voie.blend', 'catenaire.blend']
-    if any((sortie/nom).exists() for nom in noms):
+    if any((sortie/nom).exists() or (sortie/nom).is_symlink() for nom in noms):
         parser.error('Choisir un dossier de sortie sans fichiers homonymes.')
+    if args.historique and any(not (source / (code+'.glb')).is_file() for code in rames):
+        parser.error('Le dossier --glb doit contenir patrick.glb et argent.glb.')
     sortie.mkdir(parents=True, exist_ok=True)
     origine = Path.cwd()
     with tempfile.TemporaryDirectory(prefix='.collection-', dir=sortie) as tmp:
         try:
             os.chdir(tmp)
-            for code in test.AXES:
+            for code in rames:
                 glb = source / (code+'.glb')
                 if precedente and reprendre(precedente, inventaire, glb, code):
                     continue
@@ -297,7 +330,8 @@ def main():
                 for nom in ('voie.blend', 'catenaire.blend'):
                     shutil.copyfile(modules/nom, nom)
                     test.portable(Path(nom))
-            flotte(bool(modules), liee=args.liee)
+            if not args.historique:
+                flotte(bool(modules), liee=args.liee)
             for nom in noms:
                 os.link(nom, sortie/nom)
         finally:

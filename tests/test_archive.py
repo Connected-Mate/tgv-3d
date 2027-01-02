@@ -72,11 +72,33 @@ class Archive(unittest.TestCase):
         donnees = {k: inventaire.empreinte(v) for k, v in inventaire.recenser(self.racine).items()}
         self.ajouter(archive.MANIFESTE, inventaire.encoder(donnees))
         self.indexer(archive.MANIFESTE)
+        anciens = {k: inventaire.empreinte(self.racine / k) for k in inventaire.HISTORIQUE}
+        self.ajouter(inventaire.INDEX_HISTORIQUE, inventaire.encoder(anciens))
+        self.indexer(inventaire.INDEX_HISTORIQUE)
 
     def retirer(self, noms):
         for nom in noms:
             del self.arbre[nom]
             (self.racine / nom).unlink()
+
+    def test_albums(self):
+        self.assertEqual(set(inventaire.reperer_anciennes(self.racine)), inventaire.HISTORIQUE)
+        self.assertEqual(len(inventaire.PHOTOS), 16)
+        self.assertEqual(len(inventaire.MINIATURES), 16)
+        a = "historique/photos/patrick/source.jpg"
+        self.ajouter(a)
+        with self.assertRaisesRegex(ValueError, "Tirage historique inattendu"):
+            inventaire.reperer_anciennes(self.racine)
+        (self.racine / a).unlink()
+        q = "historique/photos/patrick/raccord.webp"
+        self.retirer([q])
+        with self.assertRaises(ValueError):
+            archive.plan(self.racine)
+        (self.racine / q).symlink_to("face.webp")
+        with self.assertRaisesRegex(ValueError, "Tirage historique inattendu"):
+            inventaire.reperer_anciennes(self.racine)
+        with self.assertRaises(ValueError):
+            archive.autoriser("vitrine/memoire/patrick/brouillon.webp")
 
     def test_zip(self):
         self.ajouter(".env")
@@ -88,6 +110,8 @@ class Archive(unittest.TestCase):
             self.assertEqual(z.read(archive.PREFIXE + archive.FLOTTE), b"x" * 101)
             self.assertEqual(z.getinfo(archive.PREFIXE + "glb/0.glb").compress_type, zipfile.ZIP_DEFLATED)
             self.assertEqual(sum("/planches/" in nom for nom in z.namelist()), 1120)
+            for dossier in ("historique/photos", "vitrine/memoire"):
+                self.assertEqual(sum("/" + dossier + "/" in nom for nom in z.namelist()), 16)
             self.assertEqual({nom.removeprefix(archive.PREFIXE) for nom in z.namelist() if nom.endswith(".mp4")},
                              archive.BOUCLES | archive.FILMS)
         with self.assertRaises(FileExistsError):
@@ -103,7 +127,8 @@ class Archive(unittest.TestCase):
             noms = {k.removeprefix(archive.PREFIXE) for k in z.namelist()}
             self.assertEqual(sum(bool(inventaire.ACTIF.fullmatch(k)) for k in noms), 100)
             self.assertEqual(sum(k.startswith("glb/") for k in noms), 43)
-            self.assertEqual(sum(k.endswith(".glb") for k in noms), 49)
+            self.assertEqual(sum(k.endswith(".glb") for k in noms), 53)
+            self.assertTrue(inventaire.HISTORIQUE <= noms)
             self.assertTrue(archive.STUDIO <= noms)
             self.assertEqual({nom for nom in noms if nom.endswith(".mp4")}, archive.BOUCLES)
             self.assertFalse(any(k.startswith("films/") for k in noms))
@@ -141,7 +166,8 @@ class Archive(unittest.TestCase):
                     "planches/oceane-raccord.png", "planches/duplex-longueur.webp",
                     "rames/tgv-m/index.html", "rames/catalogue.css",
                     "vitrine/studio/modeles/m.glb", "vitrine/studio/terrain/feuillu.glb",
-                    "vitrine/studio/terrain/chemin-n.webp", "vitrine/studio/panoramas/alpes.hdr",
+                    "vitrine/studio/terrain/chemin-n.webp", "vitrine/studio/terrain/lisiere.mjs",
+                    "vitrine/studio/panoramas/alpes.hdr",
                     "vitrine/studio/affiches/foret.webp", "vitrine/studio/affiches/trio.webp",
                     "films/flotte.jpg", "films/flotte-mobile.jpg",
                     "films/flotte.mp4", "films/flotte-mobile.mp4"):

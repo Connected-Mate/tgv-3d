@@ -48,6 +48,34 @@ def donnees(tableau, constructeur=Vt.Vec3fArray, dtype=np.float32):
     return constructeur.FromNumpy(np.ascontiguousarray(tableau, dtype=dtype))
 
 
+def ecrire_normales(dest, n, *, hauteur=False):
+    """Coder des directions tangentes unitaires dans une image RVB brute."""
+    import OpenImageIO as oiio
+    n /= np.linalg.norm(n, axis=2, keepdims=True)
+    pixels = np.rint(127.5 * (1 + n)).astype(np.uint8)
+    spec = oiio.ImageSpec(n.shape[1], n.shape[0], 3, oiio.UINT8)
+    # Les PNG dérivés de hauteurs conservent leur encodage d'origine.
+    # Dans les deux cas, le lecteur USD accède directement aux valeurs brutes.
+    if not hauteur:
+        spec.attribute("oiio:ColorSpace", "linear")
+        spec.attribute("png:compressionLevel", 7)
+    out = oiio.ImageOutput.create(str(dest))
+    exige(out and out.open(str(dest), spec), f"Création impossible de {dest.name}")
+    try:
+        exige(out.write_image(pixels), "Échec de l'écriture du relief")
+    finally:
+        exige(out.close(), f"Fermeture impossible de {dest.name}")
+
+
+def normales(src, dest, amplitude):
+    # glTF multiplie X et Y après décodage, puis normalise. Préparer cette
+    # direction avant l'encodage afin de réserver scale et bias au passage
+    # standard de [0, 1] à [-1, 1] dans le lecteur USD.
+    n = pigments.lire(src)[:, :, :3].astype(np.float32) / 127.5 - 1
+    n[:, :, :2] *= amplitude
+    ecrire_normales(dest, n)
+
+
 def relief(src, dest, force, echelle, wrap):
     """Approximation du relief par les pentes locales de la hauteur en mètres."""
     import OpenImageIO as oiio
@@ -66,15 +94,7 @@ def relief(src, dest, force, echelle, wrap):
     # La coordonnée verticale de l'image est orientée vers le bas.
     n = np.stack((-dx * force * h.shape[1] * echelle[0],
                    dy * force * h.shape[0] * echelle[1], np.ones_like(h)), axis=-1)
-    n /= np.linalg.norm(n, axis=2, keepdims=True)
-    pixels = np.rint(127.5 * (1 + n)).astype(np.uint8)
-    out = oiio.ImageOutput.create(str(dest))
-    exige(out and out.open(str(dest), oiio.ImageSpec(*h.shape[::-1], 3, oiio.UINT8)),
-          f"Création impossible de {dest.name}")
-    try:
-        exige(out.write_image(pixels), "Échec de l'écriture du relief")
-    finally:
-        out.close()
+    ecrire_normales(dest, n, hauteur=True)
 
 
 class Images:
@@ -130,7 +150,7 @@ class Images:
             self.fichiers[cle] = nom
         return self.fichiers[cle]
 
-    def ajouter(self, modele, info, force=None):
+    def ajouter(self, modele, info, force=None, amplitude=1.):
         d = modele.doc
         texture = d["textures"][info["index"]]
         image = d["images"][texture["source"]]
@@ -139,16 +159,23 @@ class Images:
         ext = {"image/png": "png", "image/jpeg": "jpg"}[image["mimeType"]]
         source = modele.bloc(image["bufferView"])
         echelle = transformation(info)[1]
-        cle = hashlib.sha256(source).digest(), force, echelle if force else None, wrap if force else None
+        # Une même carte peut servir à la coque et à la sellerie à des
+        # intensités différentes. Les cartes à l'échelle 1 restent intactes.
+        pente = force is not None
+        cle = (hashlib.sha256(source).digest(), amplitude, force,
+               echelle if pente else None, wrap if pente else None)
         if cle not in self.fichiers:
-            suffixe = "png" if force else ext
+            suffixe = "png" if pente or amplitude != 1 else ext
             nom = f"textures/t{len(self.fichiers):03d}.{suffixe}"
             cible = self.dossier / nom
             cible.parent.mkdir(exist_ok=True)
-            if force:
-                hauteur = self.dossier / ("hauteur." + ext)
-                hauteur.write_bytes(source)
-                relief(hauteur, cible, force, echelle, wrap)
+            if pente or amplitude != 1:
+                entree = self.dossier / ("relief." + ext)
+                entree.write_bytes(source)
+                if pente:
+                    relief(entree, cible, force, echelle, wrap)
+                else:
+                    normales(entree, cible, amplitude)
             else:
                 cible.write_bytes(source)
             self.fichiers[cle] = nom
@@ -218,7 +245,8 @@ class Materiau:
                     sampler = d["samplers"][tex0["sampler"]] if "sampler" in tex0 else {}
                     wrap = tuple(WRAP[sampler.get(k, 10497)] for k in ("wrapS", "wrapT"))
             else:
-                path, wrap = images.ajouter(modele, info, force)
+                amplitude = info.get("scale", 1.) if normal else 1.
+                path, wrap = images.ajouter(modele, info, force, amplitude)
             if tr not in self.uv:
                 self.uv[tr] = "st" if not self.uv else f"st{len(self.uv)}"
             st = self.uv[tr]
@@ -228,10 +256,11 @@ class Materiau:
             entree(tex, "st", T.Float2, self.lecteur(st, T.Float2, (0., 0.)))
             entree(tex, "wrapS", T.Token, wrap[0])
             entree(tex, "wrapT", T.Token, wrap[1])
-            if facteur is not None:
-                entree(tex, "scale", T.Float4, facteur)
             if normal:
-                entree(tex, "bias", T.Float4, (-facteur[0]/2, -facteur[1]/2, -1., 0.))
+                entree(tex, "scale", T.Float4, (2., 2., 2., 1.))
+                entree(tex, "bias", T.Float4, (-1., -1., -1., 0.))
+            elif facteur is not None:
+                entree(tex, "scale", T.Float4, facteur)
             return tex
 
         def scalaire(nom, info, facteur, canal=1):
@@ -282,8 +311,8 @@ class Materiau:
         if "normalTexture" in mat or "EXT_materials_bump" in ext:
             bump = ext.get("EXT_materials_bump", {})
             info = mat.get("normalTexture", bump.get("bumpTexture"))
-            s = info.get("scale", 1.)
-            tex = texture("Normales", info, (2*s, 2*s, 2., 1.), True, bump.get("bumpFactor"))
+            force = None if "normalTexture" in mat else bump.get("bumpFactor", 1.)
+            tex = texture("Normales", info, None, normal=True, force=force)
             entree(surface, "normal", T.Normal3f, tex.CreateOutput("rgb", T.Float3))
 
     def shader(self, nom, schema):

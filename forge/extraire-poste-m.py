@@ -1,11 +1,14 @@
 r"""Extraire le poste de conduite avec Blender 5.2 et son NumPy intégré.
 
-Pour reconstruire le GLB, indiquer le chemin du fichier source de cabine
-et lancer depuis la racine du dépôt. La sortie indiquée sera remplacée.
+Depuis la racine du dépôt, sélectionner la scène de cabine dans le studio
+du TGV M. Choisir une sortie libre, car le GLB indiqué sera remplacé.
 
     blender -b --factory-startup --disable-autoexec --offline-mode -t 2 \
-        "TGV M — En cabine.blend" --python-exit-code 1 \
-        -P forge/extraire-poste-m.py -- glb/m-poste.glb
+        blender/studio/m.blend -S "11 · Le poste de conduite" \
+        --python-exit-code 1 -P forge/extraire-poste-m.py -- ../m-poste.glb
+
+Avec un fichier source de cabine à scène unique, remplacer le chemin
+du studio par celui du fichier et omettre l’option -S et son argument.
 
 Pour mettre à jour uniquement les quatre vues, modifier VUES ci-dessous
 puis lancer python3 -B forge/objectifs.py --check. Le fichier .blend
@@ -16,6 +19,7 @@ Les repères des vues sont exprimés dans ce même système (champ vertical).
 La scène d'origine n'est jamais enregistrée.
 """
 import json
+import runpy
 from pathlib import Path
 import struct
 import sys
@@ -25,9 +29,9 @@ import numpy as np
 
 
 VUES = {
-    "Seuil": ((.167, 1.59, -.48), (1.283, 1.144, -.07), 64.0),
+    "Seuil": ((.181, 1.8, -.397), (1.483, 1.029, -.01), 62.9),
     "Au pupitre": ((.979, 1.318, 0), (2.274, 1.151, 0), 58.3),
-    "Afficheurs": ((1.054, 1.196, .061), (1.654, .907, -.063), 38.4),
+    "Afficheurs": ((.959, 1.19, -.025), (1.767, .94, -.008), 55.7),
     "Fauteuil": ((1.443, 1.228, .477), (.59, 1.028, -.072), 62.1),
 }
 
@@ -149,6 +153,25 @@ def verifier(chemin, nombre):
     print(nombre, "maillages,", len(doc['images']), "images,", taille, "octets")
 
 
+def noms_du_poste(scene, objets):
+    """Retrouver les noms de la cabine avant son assemblage dans le studio."""
+    scene.name = "TGV INOUI – Nouvelle génération"
+    for mat in {o.active_material for o in objets}:
+        # Des matériaux de la rame extérieure portent le même nom. Blender
+        # ajoute alors un suffixe à ceux de la cabine lors de l'assemblage.
+        nom, _, suffixe = mat.name.rpartition(".")
+        if suffixe.isdigit() and nom in {"Aluminium", "Caoutchouc", "Inox poli"}:
+            mat.rename(nom, mode="ALWAYS")
+        # L'exporteur glTF lit le nom du fichier, générique dans le studio.
+        # L'image incorporée conserve le nom d'origine de l'écran ou du tissu.
+        for noeud in mat.node_tree.nodes:
+            if noeud.type != 'TEX_IMAGE':
+                continue
+            image = noeud.image
+            if image and image.packed_file and image.name.startswith("cabine-"):
+                image.filepath_raw = "//" + image.name
+
+
 def extraire(chemin):
     scene = bpy.context.scene
     scene.cycles.device = 'CPU'
@@ -158,14 +181,17 @@ def extraire(chemin):
                "Verrière · balai et store_", "Pupitre · exposition_")
     objets = [o for o in scene.objects if o.type == 'MESH' and o.name.startswith(groupes)]
     if len(objets) != 57 or any(len(o.material_slots) != 1 for o in objets):
-        raise ValueError("Version de cabine non reconnue. Vérifier les groupes du fichier source.")
+        raise ValueError("Vérifier la scène active du poste de conduite et les groupes de la cabine.")
+    if len(bpy.data.scenes) > 1:
+        noms_du_poste(scene, objets)
+    runpy.run_path(str(Path(__file__).with_name("sellerie_conduite.py")))["installer"](scene)
     bpy.ops.object.select_all(action='DESELECT')
     for o in objets:
         o.select_set(True)
     materiaux(objets)
     bpy.context.view_layer.update()
     bpy.ops.export_scene.gltf(
-        filepath=str(chemin), export_format='GLB', use_selection=True,
+        filepath=str(chemin), export_format='GLB', use_selection=True, use_active_scene=True,
         export_yup=True, export_animations=False, export_lights=False,
         export_cameras=False, export_texcoords=True, export_normals=True,
         export_image_format='AUTO', export_extras=False)

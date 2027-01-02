@@ -7,9 +7,14 @@ import struct
 import numpy as np
 
 FAMILLES = ('m', 'oceane', 'duplex', 'reseau', 'atlantique')
-SERIES = dict(m='1005', oceane='857', duplex='215', reseau='543', atlantique='361')
-LONGUEURS = dict(m=201.896, oceane=200.19, duplex=200.19, reseau=200.19, atlantique=237.59)
-TITRES = dict(m='TGV M', oceane='TGV Océane', duplex='TGV Duplex', reseau='TGV Réseau', atlantique='TGV Atlantique')
+ATELIER_HISTORIQUE = 'TGV 3D · collection historique'
+HISTORIQUES = ('patrick','argent')
+SIMPLE = ('reseau','atlantique',*HISTORIQUES)
+SERIES = dict(m='1005', oceane='857', duplex='215', reseau='543', atlantique='361', patrick='01', argent='361')
+LONGUEURS = dict(m=201.896, oceane=200.19, duplex=200.19, reseau=200.19, atlantique=237.59,
+                patrick=200.19, argent=237.59)
+TITRES = dict(m='TGV M', oceane='TGV Océane', duplex='TGV Duplex', reseau='TGV Réseau', atlantique='TGV Atlantique',
+              patrick='TGV Sud-Est Patrick', argent='TGV Atlantique argent et bleu')
 COMPOSANTES = {"SCALAR":1,"VEC2":2,"VEC3":3,"VEC4":4,"MAT4":16}
 FORMAT = {5126:'<f4',5125:'<u4',5123:'<u2',5121:'u1',5122:'<i2',5120:'i1'}
 
@@ -62,7 +67,8 @@ class Modele:
             assert len(self.doc['buffers'])==1 and raw[24+n:28+n]==b'BIN\0'
             self.binaire=bytearray(raw[28+n:28+n+self.doc['buffers'][0]['byteLength']])
             assert not self.doc.get('skins'),'Les personnages articulés ne sont pas pris en charge.'
-        self.doc['asset']['generator']='TGV INOUI · atelier des maquettes'
+        if self.doc['asset'].get('generator')!=ATELIER_HISTORIQUE:
+            self.doc['asset']['generator']='TGV INOUI · atelier des maquettes'
         self.matieres={}
         self.bibliotheque={}
         self.node=self.doc['nodes']

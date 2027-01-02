@@ -2,7 +2,7 @@ import {dessin} from './icones.mjs'
 import {brut,github as depot,revision} from './chemins.mjs'
 
 const $=s=>document.querySelector(s)
-const edition='v1.4'
+const edition='v1.5'
 const version=depot+'/releases/download/'+edition+'/'
 const numero=n=>String(n).padStart(2,'0')
 const mo=n=>(n/1e6).toLocaleString('fr-FR',{maximumFractionDigits:n>=1e7?0:1})+' Mo'

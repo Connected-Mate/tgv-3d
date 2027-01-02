@@ -1,3 +1,4 @@
+import {brut} from './chemins.mjs'
 import {dessin} from './icones.mjs'
 import {profil} from './silhouettes.mjs'
 
@@ -151,7 +152,15 @@ export function observerProfil(rames, rame, position = 0) {
       if (e.target===image) etat.textContent = 'Planche indisponible. Choisissez une autre vue.'
     }
     table.prepend(image)
-    lien.href = new URL('../planches/'+rame.id+(raccord?'-raccord.png':'-longueur.webp'),import.meta.url)
+    const chemin='planches/'+rame.id+(raccord?'-raccord.png':'-longueur.webp')
+    if(!raccord&&brut){
+      lien.href=brut+chemin
+      lien.target='_blank'
+      lien.rel='noopener'
+    }else{
+      lien.href=new URL('../'+chemin,import.meta.url)
+      lien.removeAttribute('target')
+    }
     lien.title = 'Télécharger la planche · '+(raccord?'PNG':'WebP')
     image.src = lien.href
   }

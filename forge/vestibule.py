@@ -4,15 +4,19 @@ La cote des accès vient de la paire d'ouvrants. Le détail intérieur est une
 évocation, à partir des ambiances de la collection, des photographies Lacroix
 et de la porte vitrée Océane (refs/tgv-oceane-luggage-large.jpg). Les portes
 de salle sont fixes. Les rames à étage montrent le départ de l'escalier.
+Pour les deux rames historiques, voir les vues et limites dans HISTOIRE.md.
 Les faces de parement s'utilisent avec doubleSided = true.
 """
 from math import cos, sin, pi
 import numpy as np
+from modele import HISTORIQUES, SIMPLE
 from decouper import profondeur_sas
 
 
 # Parement, sous-bassement, sol, prise de main, lumière.
 _TEINTES = {
+    'patrick':    ('E3D8C1', 'A6552D', '53463D', 'BFC3CA', 'FFE5BA'),
+    'argent':     ('CCCCD2', '4B6584', '343B4C', 'BBBFC2', 'FFE8C5'),
     'm':          ('E3DED2', '8C1839', '763343', '292636', 'FFF1D8'),
     'duplex':     ('C5C6C1', '486071', '44525D', 'DBAC42', 'FFEDD0'),
     'oceane':     ('D5CFC6', 'AB263D', '514D4B', 'C4C9CA', 'FFF0D7'),
@@ -84,7 +88,7 @@ def vestibule(portes):
     if (a['cote'], b['cote']) != (-1,1) or any(a[k]!=b[k] for k in ('rame','voiture','x')):
         raise ValueError("Paire d'ouvrants opposés attendue")
     rame = a['rame']
-    simple = rame in ('reseau','atlantique')
+    simple = rame in SIMPLE
     horizon = rame == 'm'
     peau, soubassement, sol, main, lumiere = _TEINTES[rame]
     palette = {
@@ -100,6 +104,16 @@ def vestibule(portes):
         'a': ('Palier · alarme','C82835',.12,.34,.06),
         't': ('Palier · voyant ouverture','76FFAB',.12,.32,1.25)
     }
+    ancien = rame in HISTORIQUES
+    if ancien:
+        palette['v'] = ('Palier · verre fumé',
+                        '45362D' if rame=='patrick' else '2F4042',.34,.192,.014)
+        palette['t'] = ('Palier · touche de commande',
+                        'D6B275' if rame=='patrick' else 'CDD0BE',.2,.36,.0)
+        palette['h'] = ('Palier · aluminium satiné',
+                        'B8A88A' if rame=='patrick' else 'B3B7B6',.81,.294,.015)
+        palette['d'] = ('Palier · plafonnier',
+                        'FFE9C7' if rame=='patrick' else 'FFF0CA',.025,.32,2.1)
     demi = min(p['largeur'] for p in (a,b))*.5
     seuil = max(max(p['bas'],p['seuil']) for p in (a,b))+.012
     h = min(p['haut'] for p in (a,b))-.045-seuil
@@ -156,12 +170,17 @@ def vestibule(portes):
                       arrondi(t1,z-.082),arrondi(t0,z-.082)]
             angle = (t0+t1)*.5
             g.plan('p',points[::s],(-s*sin(angle),-cos(angle),0))
+        if ancien:
+            continue
         x = demi*(.50 if horizon else .42)
         L = .064 if horizon else .045
         bloc('j',s*x-L-.014,s*x+L+.014,plafond-.016,plafond+.004,-z+.102,z-.102)
         plaque('l',1,plafond-.018,-z+.116,z-.116,s*x-L,s*x+L,-1)
         for k in (-1,1):
             plaque('i',1,plafond-.019,k*.418,k*.428,s*x-L-.005,s*x+L+.005,-1)
+
+    if ancien:
+        _plafond_ancien(g,rame,plafond,z)
 
     for s in (-1,1):
         escalier = not simple and s == rampe
@@ -203,6 +222,15 @@ def vestibule(portes):
                 boitier('a',mur-.055,mur-.019,1.255,1.279,u-.06,u+.06)
                 for yy in (1.365,1.383,1.401):
                     cote('a',mur-.024,yy,yy+.006,u-.041,u+.041)
+            elif ancien:
+                # Plaque en métal satiné, tête isolante et vis à fente.
+                # La commande d’origine n’est pas lisible sur les photographies.
+                boitier('h',mur-.014,mur+.001,.93,1.076,u-.042,u+.042)
+                for yy in (.942,1.064):
+                    disque('i',s,mur-.015,yy,u,.004,10)
+                    cote('j',mur-.016,yy-.0008,yy+.0008,u-.003,u+.003)
+                for j,(mat,r) in enumerate((('j',.031),('h',.025),('t',.018))):
+                    disque(mat,s,mur-.016-.003*j,1.002,u,r,20)
             else:
                 boitier('i',mur-.019,mur+.001,.94,1.148,u-.056,u+.056)
                 for j,(mat,r) in enumerate((('j',.045),('t',.036),('j',.029),('i',.023))):
@@ -214,7 +242,9 @@ def vestibule(portes):
                 for j in range(4):
                     cote('j',mur-.021,1.085+.011*j,1.089+.011*j,u-.029,u+.029)
 
-        if escalier:
+        if ancien:
+            _separation_ancienne(g,rame,s,mur,zone,h,plafond,rehausse,rampe,a['voiture'])
+        elif escalier:
             _escalier(g,s,demi,zone,h,plafond)
         else:
             # Deux vantaux, pans coupés du vitrage et sérigraphie de contraste.
@@ -236,6 +266,128 @@ def vestibule(portes):
             boitier('i',mur-.009,mur+.022,rehausse-.004,rehausse+.007,-zone+.006,zone-.006)
             cote('b',mur+.029,haut+.022,haut+.04,-.083,.083)
     return g.livrer(palette)
+
+
+def _arrondi(a,b,largeur,hauteur,rayon):
+    """Contour dans le plan du diffuseur ou du vitrage, dans le sens direct."""
+    for i,(u,v) in enumerate(((1,1),(-1,1),(-1,-1),(1,-1))):
+        for j in range(5):
+            angle = (i+j*.25)*pi*.5
+            yield (a+u*(largeur*.5-rayon)+rayon*cos(angle),
+                   b+v*(hauteur*.5-rayon)+rayon*sin(angle))
+
+
+def _plafond_ancien(g,rame,h,z):
+    # Le bandeau central de la brochure Alsthom et les plafonniers de la
+    # circulation Atlantique, vus depuis le quai. Les cotes sont estimées.
+    pse = rame=='patrick'
+    def applique(mat,y,u,l,p,r):
+        g.plan(mat,[(x,y,v) for x,v in _arrondi(0,u,l,p,r)],(0,-1,0))
+    limite = z-.148
+    if pse:
+        g.bloc('v',-.171,.171,h-.015,h+.001,-limite,limite)
+        for k in (-1,1):
+            g.bloc('h',k*.17,k*.181,h-.017,h,-limite,limite)
+        for j in range(-3,4):
+            u = j*.338
+            applique('j',h-.016,u,.143,.143,.071)
+            applique('h',h-.018,u,.129,.129,.064)
+            applique('d',h-.020,u,.100,.100,.049)
+            # Perçages d’aération répartis de part et d’autre du globe.
+            for k in (-1,1):
+                for i in (-1,0,1):
+                    g.plaque('j',1,h-.016,u+i*.038-.007,u+i*.038+.007,k*.117,k*.136,-1)
+    else:
+        g.bloc('p',-.196,.196,h-.012,h+.001,-limite,limite)
+        for k in (-1,1):
+            g.bloc('h',k*.184,k*.192,h-.016,h,-limite,limite)
+        for u in (-.807,0,.807):
+            applique('h',h-.014,u,.298,.276,.034)
+            applique('j',h-.016,u,.260,.202,.04)
+            applique('l',h-.018,u,.222,.162,.042)
+            applique('d',h-.021,u,.207,.145,.039)
+
+
+def _separation_ancienne(g,rame,s,mur,zone,h,plafond,sol,rampe,voiture):
+    """Parement de la cloison vu du quai, avec une baie fixe teintée."""
+    pse = rame=='patrick'
+    def cadre(mat,x,a,b,u,v):
+        g.plaque(mat,0,s*(mur+x),a,b,u,v,-s)
+    def vitre(mat,x,y,largeur,hauteur,r):
+        pts=[(s*(mur+x),v,u) for u,v in _arrondi(0,y,largeur,hauteur,r)]
+        g.plan(mat,pts[::s],(-s,0,0))
+    g.bloc('j',s*(mur+.025),s*(mur+.04),-.006,plafond+.004,-zone-.01,zone+.01)
+    haut = h-.043
+    for k in (-1,1):
+        g.bloc('h',s*(mur-.009),s*(mur+.035),-.005,haut+.024,k*(zone-.025),k*(zone+.026))
+        cadre('i',-.010,sol+.003,haut+.024,k*(zone-.011),k*(zone-.005))
+        cadre('j',-.011,sol+.004,haut-.01,k*(zone-.018),k*(zone-.014))
+    cadre('c' if pse else 'h',.021,sol,haut,-zone+.035,zone-.035)
+    cadre('i',.018,sol+.015,sol+.098,-zone+.036,zone-.036)
+    # Large vitrage sans les bandes de pastilles des rames rénovées.
+    bas = .225 if pse else .118
+    hauteur = haut-.064-bas
+    y = bas+.5*hauteur
+    vitre('j',.014,y,.686,hauteur,.034)
+    vitre('h',.011,y,.668,hauteur-.017,.03)
+    vitre('v',.009,y,.645,hauteur-.045,.024)
+    if not pse:
+        # Frise horizontale visible sur la voiture de seconde à Berlin en 1991.
+        for j in (-1,0,1):
+            cadre('p',.007,1.033+j*.024,1.040+j*.024,-.319,.319)
+    # Prise verticale en bord de glace. La platine est fraisée dans le profil.
+    u = -s*.298
+    cadre('j',.005,.818,1.055,u-.022,u+.022)
+    cadre('h',.003,.828,1.045,u-.016,u+.016)
+    cadre('j',.002,.850,1.022,u-.009,u+.009)
+    for yy in (.836,1.036):
+        cadre('i',.001,yy-.003,yy+.003,u-.004,u+.004)
+    # Garniture du linteau et guide au ras du sol.
+    g.bloc('h',s*(mur-.018),s*(mur+.029),haut,haut+.061,-zone+.023,zone-.023)
+    cadre('j',-.019,haut+.007,haut+.016,-zone+.032,zone-.032)
+    g.bloc('i',s*(mur-.009),s*(mur+.022),sol-.004,sol+.007,-zone+.006,zone-.006)
+    if s!=rampe or (not pse and voiture==4):
+        return
+    # La brochure "Comfort" situe un plan de repérage aux entrées de salle.
+    # Silhouettes des places, sans numéro inventé. Pas de salon dans le bar A.
+    u = -s*.524
+    g.bloc('h',s*(mur-.011),s*(mur+.002),1.142,1.492,u-.094,u+.094)
+    cadre('b',-.012,1.151,1.483,u-.084,u+.084)
+    cadre('v',-.013,1.434,1.482,u-.083,u+.083)
+    cadre('c',-.014,1.401,1.414,u-.066,u+.066)
+    # Le nombre de repères tient compte du kiosque, des rangs incomplets
+    # et des places de seconde dans la voiture-bar mixte du Sud-Est.
+    rangees = _places_du_plan(rame, voiture)
+    if s < 0:
+        rangees = [(d,g) for g,d in reversed(rangees)]
+    pas = .215 / len(rangees)
+    for j,(gauche,droite) in enumerate(rangees):
+        y = 1.17+j*pas
+        for direction,n in ((-1,gauche),(1,droite)):
+            for i in range(n):
+                centre = u+direction*(.050-i*.024)
+                cadre('v',-.014,y,y+pas*.62,centre-.009,centre+.009)
+
+
+def _places_du_plan(rame, voiture):
+    if rame=='patrick':
+        if voiture==1:
+            return [(1,1)]+[(1,2)]*11
+        if voiture<=3:
+            return [(2,1)]*12+[(1,1)]
+        if voiture==4:
+            return [(1,2)]+[(2,2)]*8
+    elif voiture==1:
+        return [(2,2)]*2+[(2,1)]*12
+    elif voiture<=3:
+        return [(2,1)]*12
+    elif voiture==4:
+        return []
+    elif voiture in (8,9):
+        return [(2,2)]*14
+    elif voiture==10:
+        return [(2,2)]*17+[(1,0)]+[(2,2)]*2
+    return [(2,2)]*15
 
 
 def _escalier(g,s,demi,zone,h,plafond):

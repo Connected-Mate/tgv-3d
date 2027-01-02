@@ -21,7 +21,7 @@ import argparse
 import json
 from pathlib import Path
 import numpy as np
-from modele import Modele, FAMILLES
+from modele import Modele, FAMILLES, HISTORIQUES
 
 def contacts(a, b, delta):
     """Intervalle de contact de chaque paire de triangles, sur a + t * delta, 0 <= t <= 1.
@@ -320,7 +320,7 @@ def mesure(p,d,porte,marche):
 def verifier(glb,catalogue,rame,detail=False):
     m = Modele(glb/(rame+'.glb'))
     portes = [d for d in catalogue if d['rame']==rame]
-    n = dict(m=9,oceane=8,duplex=8,atlantique=10,reseau=8)[rame]
+    n = dict(m=9,oceane=8,duplex=8,atlantique=10,reseau=8,patrick=8,argent=10)[rame]
     codes = {(k,s) for k in range(1,n+1) if k!=4 or rame not in ('oceane','duplex')
              for s in (-1,1)}
     exiger(len(portes)==len(codes) and {(d['voiture'],d['cote']) for d in portes}==codes,
@@ -360,7 +360,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('glb',type=Path)
     parser.add_argument('baies',type=Path)
-    parser.add_argument('--rames',choices=FAMILLES,nargs='+',default=FAMILLES)
+    parser.add_argument('--rames',choices=FAMILLES+HISTORIQUES,nargs='+',default=FAMILLES)
     parser.add_argument('--detail',action='store_true')
     args = parser.parse_args()
     catalogue = json.loads(args.baies.read_text(encoding='utf-8'))

@@ -1,3 +1,4 @@
+import {toucher} from './toucher.mjs'
 import {polirRoue} from './bandage.mjs'
 import {patinerRoulement} from './patine-roulement.mjs'
 import {essieux} from './assise.mjs'
@@ -161,8 +162,9 @@ export function preparer(modele,exterieur,spec) {
     // La peinture suit la coque. C’est le panneau qui projette l’ombre.
     if(exterieur&&nom.startsWith('identite ')&&m.map&&m.alphaTest>0)m.transparent=true
     const imprime=exterieur&&marque&&m.transparent
-    o.castShadow=!imprime&&(!m.transparent||m.alphaTest>.15)
+    o.castShadow=!imprime&&(!m.transparent||m.alphaTest>.15||nom==='toile de store')
     o.receiveShadow=imprime||!m.transparent
+    if(!exterieur&&nom==='toile de store'){o.renderOrder=3;m.depthWrite=false;m.forceSinglePass=true}
     if(uniques.has(m))return
     uniques.add(m)
     if(exterieur&&m.transparent&&marque) {
@@ -179,6 +181,14 @@ export function preparer(modele,exterieur,spec) {
     if(exterieur&&m.transparent&&!marque) {
       m.depthWrite=false
       m.forceSinglePass=true
+    }
+    if(!exterieur){
+      if(nom==='cristal'){m.depthWrite=false;m.forceSinglePass=true}
+      if(nom==='clair frigo'){
+        m.opacity=.064;m.depthWrite=false;m.roughness=.118
+        m.metalness=.161;m.forceSinglePass=true
+      }
+      toucher(m)
     }
     if(exterieur&&!roulement.has(m)&&!polirRoue(m)){vernir(m,spec);filtrerGrille(m,spec)}
     if(m.emissive?.getHex()||m.emissiveMap){
@@ -206,8 +216,7 @@ export class Lumiere {
     this.sol.position.y=-.027
     this.sol.renderOrder=-4
     this.sol.receiveShadow=true
-    this.appoint=new T.PointLight(0xfff0d9,0,4)
-    scene.add(cle,cle.target,this.fond,this.contre,this.sol,this.appoint)
+    scene.add(cle,cle.target,this.fond,this.contre,this.sol)
     renderer.toneMapping=T.NeutralToneMapping
     renderer.shadowMap.enabled=true
     renderer.shadowMap.type=T.PCFSoftShadowMap
@@ -228,6 +237,32 @@ export class Lumiere {
     }finally{gen.dispose();hdr.dispose()}
   }
   orienter(x,champ,forcer=false) {
+    if(this.fauteuil){
+      if(this.origine==='assise'&&!forcer)return
+      this.origine='assise'
+      const {cle}=this,c=cle.shadow.camera
+      cle.target.position.set(-.164,.59,0)
+      cle.position.set(1.82,3.83,this.soir?-1.98:2.73)
+      c.left=-1.24;c.right=1.24;c.bottom=-1.18;c.top=1.18
+      c.near=.5;c.far=9
+      c.updateProjectionMatrix()
+      this.renderer.shadowMap.needsUpdate=true
+      return
+    }
+    if(this.salle){
+      // La nappe de soleil est fixée à la voiture. En tournant la tête, on
+      // ne recentre ni la projection ni les ombres des montants sur le tissu.
+      if(this.origine==='salle'&&!forcer)return
+      this.origine='salle'
+      const {cle}=this,c=cle.shadow.camera
+      cle.target.position.set(0,1.12,0)
+      cle.position.set(-11.25,5.97,14)
+      c.left=-8.52;c.right=8.52;c.bottom=-3.64;c.top=3.64
+      c.near=.3;c.far=33
+      c.updateProjectionMatrix()
+      this.renderer.shadowMap.needsUpdate=true
+      return
+    }
     const extension=borne(Math.ceil(champ/6)*3.9,10,151)
     const origine=Math.round(x/4)*4
     if(!forcer&&this.origine===origine&&this.extension===extension)return
@@ -250,24 +285,57 @@ export class Lumiere {
     c.updateProjectionMatrix()
     this.renderer.shadowMap.needsUpdate=true
   }
-  regler({interieur=false,fauteuil=false,soir=false,feux=true,voie=false}) {
+  regler({interieur=false,fauteuil=false,bar='',soir=false,feux=true,voie=false}) {
     const {scene,renderer,cle,contre,fond,sol}=this
     this.soir=soir;this.interieur=interieur;this.feux=feux
     const salle=interieur&&!fauteuil
-    this.salle=salle
+    this.salle=salle;this.fauteuil=fauteuil
+    sol.material.opacity=fauteuil?.012:.066
     sol.visible=!salle;sol.position.y=voie&&!interieur?-.742:fauteuil?-.001:interieur?-.032:-.026
     scene.environmentRotation.y=soir?-.26:.16
-    scene.environmentIntensity=salle?(soir?.075:.265):soir?.62:.87
-    renderer.toneMappingExposure=salle?(soir?1.162:1.12):soir?1.04:.922
-    cle.color.set(soir?0xffbe88:salle?0xfff5e1:0xfff5e7)
-    cle.intensity=salle?(soir?.45:1.37):soir?.54:1.25
-    cle.castShadow=!salle
+    scene.environmentIntensity=salle?(soir?.103:.374):soir?.62:.87
+    renderer.toneMappingExposure=salle?(soir?1.116:1.064):soir?1.04:.922
+    cle.color.set(salle?(soir?0x92abd7:0xfff6e8):soir?0xffbe88:0xfff5e7)
+    cle.intensity=salle?(soir?.386:3.12):soir?.54:1.25
+    cle.shadow.bias=salle?-.000189:-.00015
+    cle.shadow.normalBias=salle?.00645:.0085
     contre.color.set(soir?0x92b7ff:0xc2d7ed)
-    contre.intensity=salle?.42:soir?.92:.69
-    fond.color.set(soir?0x859dcc:salle?0xffedd5:0xfffbf4)
-    fond.groundColor.set(soir?0x434d67:salle?0xc2bbc5:0x9ca8b8)
-    fond.intensity=salle?(soir?.61:1.65):soir?.34:.53
-    this.appoint.intensity=salle&&feux?(soir?.51:.29):0
+    contre.intensity=salle?(soir?.171:.48):soir?.92:.69
+    fond.color.set(soir?0x859dcc:salle?0xf9fcff:0xfffbf4)
+    fond.groundColor.set(soir?0x434d67:salle?0xe4dcd3:0x9ca8b8)
+    fond.intensity=salle?(soir?.534:2.08):soir?.34:.53
+    // Au bar Océane, les grands diffuseurs des deux rives prennent le
+    // relais du soleil sur le comptoir crème et la laque de la canopée.
+    if(bar&&salle&&!soir){
+      if(bar==='oceane'){
+        cle.intensity=.351
+        fond.intensity=1.227
+        scene.environmentIntensity=.321
+      }else if(bar==='atlantique'||bar==='reseau'){
+        cle.intensity=.572
+        fond.intensity=1.584
+        scene.environmentIntensity=.357
+      }else if(bar==='duplex'){
+        cle.intensity=1.739
+        fond.intensity=1.831
+      }else if(bar==='m'){
+        cle.intensity=1.766
+        fond.intensity=2.14
+      }
+    }
+    if(fauteuil){
+      // Éclairer le tissu depuis la face avant du siège. Le reflet froid au
+      // dos détache le bord de la coque, aussi en vue de côté.
+      cle.color.set(soir?0xffdec6:0xfff6eb)
+      cle.intensity=soir?1.13:1.885
+      cle.shadow.normalBias=.00185;cle.shadow.bias=-.000096
+      contre.position.set(-3.1,2.1,-1.7)
+      contre.color.set(soir?0xb6cbff:0xeff4ff)
+      contre.intensity=soir?1.14:1.71
+      fond.intensity=soir?.523:.812
+      scene.environmentIntensity=soir?.39:.595
+      renderer.toneMappingExposure=soir?1.041:1.109
+    }else contre.position.set(6,5,-4)
     for(const {m,intensite,coef} of this.sources) m.emissiveIntensity=feux?intensite*(soir?coef:1):0
     this.origine=null
     const k=++this.sequence
@@ -277,7 +345,6 @@ export class Lumiere {
     }).catch(()=>{this.ciels.delete(soir)})
   }
   actualiser(camera,centre) {
-    if(this.salle)this.appoint.position.copy(camera.position)
     const angle=camera.isOrthographicCamera?(camera.right-camera.left)/camera.zoom:
       2*camera.position.distanceTo(centre)*Math.tan(T.MathUtils.degToRad(camera.fov*.5))*camera.aspect
     this.orienter(centre.x,angle)

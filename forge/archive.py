@@ -26,24 +26,30 @@ FILMS = {"films/flotte.mp4", "films/flotte-mobile.mp4"}
 CINEMA = FILMS | {f.removesuffix(".mp4") + ".jpg" for f in FILMS}
 RACINE = {"README.md", "servir.mjs", "index.html", "LICENSE", "LICENCES.md"}
 PUBLICATION = {"FEUILLE-DE-ROUTE.md", "CONTRIBUTING.md", "PUBLICATION.md", "sitemap.xml"}
-PAGES = {"rames/index.html", "rames/catalogue.css", "rames/textes.json"} | {
+HISTOIRE = {"histoire/index.html", "histoire/collection.css", "histoire/patrick/index.html",
+            "histoire/atlantique/index.html"}
+PAGES = HISTOIRE | {"rames/index.html", "rames/catalogue.css", "rames/textes.json"} | {
     f"rames/tgv-{rame}/index.html" for rame in RAMES
 }
 # La boucle de consultation reste locale, y compris sans la visite de 48 secondes.
 BOUCLES = {f"vitrine/studio/boucles/{sens}.mp4" for sens in ("paysage", "vertical")}
 # Les aperçus et le feuillu ne font pas partie des modèles téléchargeables.
 STUDIO = (
-    {f"vitrine/studio/modeles/{rame}.glb" for rame in RAMES}
+    {f"vitrine/studio/modeles/{rame}.glb" for rame in RAMES | set(inventaire.ANCIENNES)}
     | BOUCLES
     | {"vitrine/studio/terrain/feuillu.glb"}
     | {f"vitrine/studio/terrain/{carte}.webp" for carte in ("chemin", "chemin-n", "pre", "pre-n", "herbier")}
     | {f"vitrine/studio/panoramas/{decor}.{ext}" for decor in ("foret", "alpes") for ext in ("hdr", "webp")}
     | {f"vitrine/studio/affiches/{nom}.webp" for nom in ("studio", "foret", "alpes", "trio", "trio-mobile")}
-    | {f"vitrine/studio/{nom}.mjs" for nom in ("index", "scene", "plateau", "exterieur", "travelling", "lointain", "clip", "prise", "terrain/accotements")}
+    | {f"vitrine/studio/{nom}.mjs" for nom in ("index", "scene", "chronologie", "plateau", "exterieur", "travelling", "lointain", "clip", "prise", "terrain/accotements", "terrain/lisiere")}
     | {"vitrine/studio/studio.css"}
 )
-REQUIS = (RACINE | CINEMA | STUDIO
-          | {MANIFESTE, CATALOGUE, "forge/inventaire.py", "forge/PHOTOGRAPHIES.md", "vitrine/collection.mjs",
+REQUIS = (RACINE | CINEMA | STUDIO | inventaire.HISTORIQUE
+          | inventaire.PHOTOS | inventaire.MINIATURES
+          | {"vitrine/album-historique.mjs", "vitrine/album-historique.css"}
+          | {inventaire.INDEX_HISTORIQUE, "forge/HISTOIRE.md", "forge/epoque.py", "forge/ouvrants-historiques.json",
+             "vitrine/patrimoine.mjs", "vitrine/patrimoine.css"}
+          | {MANIFESTE, CATALOGUE, "forge/inventaire.py", "forge/PHOTOGRAPHIES.md", "forge/BARS-ET-CABINES.md", "vitrine/collection.mjs",
              "vitrine/photos.mjs", "vitrine/fichiers.mjs"})
 EXTENSIONS = {
     "forge": ".md .py .swift .mjs .json .zsh .plist",
@@ -68,7 +74,7 @@ def autoriser(nom):
     if nom in PUBLICATION | PAGES | LICENCES | REQUIS or inventaire.ACTIF.fullmatch(nom):
         return
     dossier, _, reste = nom.partition("/")
-    if nom.startswith("vitrine/studio/") or not reste or Path(nom).suffix not in EXTENSIONS.get(dossier, "").split():
+    if nom.startswith(("vitrine/studio/", "vitrine/memoire/")) or not reste or Path(nom).suffix not in EXTENSIONS.get(dossier, "").split():
         raise ValueError(f"Fichier hors collection {nom}")
 
 
@@ -157,7 +163,10 @@ def plan(racine, *, sans_film=False):
         raise ValueError("Les modèles et films du disque, du manifeste et de la sélection diffèrent.")
     if {k for k, v in manifeste.items() if v["publication"]} != {FLOTTE}:
         raise ValueError("Seule la flotte USDZ est attendue en publication séparée.")
-    return commit, fichiers, manifeste
+    anciens = inventaire.lire(racine / inventaire.INDEX_HISTORIQUE, historique=True)
+    if inventaire.reperer_anciennes(racine).keys() != anciens.keys():
+        raise ValueError("Inventaire historique incomplet")
+    return commit, fichiers, manifeste | anciens
 
 
 def transferer(source, nom, oid, attendu, sortie):

@@ -1,8 +1,8 @@
 {
   "blender/atlantique.blend": {
-    "octets": 17123777,
+    "octets": 17121287,
     "publication": false,
-    "sha256": "79e7caec16344ee4afe3d8bd7cc2b52493d9aa939ad52e37cb79cb8579a73e3f"
+    "sha256": "6c7a0a24e730edddf7e6fa805393424d050cf9c2b609b62d6a79d7689bf19654"
   },
   "blender/catenaire.blend": {
     "octets": 1042468,
@@ -10,14 +10,14 @@
     "sha256": "c6c6be9f986616e649646815e4d42d24b0dc7ea17df9c3ad521c6a2690c95323"
   },
   "blender/duplex.blend": {
-    "octets": 17079053,
+    "octets": 17367607,
     "publication": false,
-    "sha256": "407ff476e76bde65766f4362704972810c17427381bd8e463d72f172d0b74404"
+    "sha256": "cdc81f2555226260ee70bd73b83301cb60a50f6bbd36a486b404e7543c05fb0f"
   },
   "blender/flotte.blend": {
-    "octets": 73944887,
+    "octets": 75254638,
     "publication": false,
-    "sha256": "51c75f412de55ec3c5587fc5fa4ca34836be94a1dfcba58089db9907d85fa7b0"
+    "sha256": "b363621f890c1d37cb3c62fdbbeef6602997a54e36ce25b8e404cd8f48e4597f"
   },
   "blender/m.blend": {
     "octets": 15967083,
@@ -25,39 +25,39 @@
     "sha256": "56da4ff8101cea378534082f68e5f7dc932aecdfb9a1e0851141229441a31a1a"
   },
   "blender/oceane.blend": {
-    "octets": 16182993,
+    "octets": 17780702,
     "publication": false,
-    "sha256": "ea20ba9941d1e515fbb8e9f5f6511f30e9a97d90c852d3f67d02297001f2c258"
+    "sha256": "a7dd9cf2323e0768bf36fb22a80d4d4553c3b8a2c424dcd5bacec16d7d11f3fb"
   },
   "blender/reseau.blend": {
-    "octets": 14978928,
+    "octets": 15366003,
     "publication": false,
-    "sha256": "bb37eac276f101e69989d9694ba6d34cef439b1eb116761d5857dc037b3a6630"
+    "sha256": "15b5e065b6b5a1a3456c546f82cd2ce9627ccf69238aa3fd4b78ea5463f14d8a"
   },
   "blender/studio/atlantique.blend": {
-    "octets": 71395634,
+    "octets": 102356565,
     "publication": false,
-    "sha256": "5934772b2b3563775391f83381b2e73ed95b98972cbcec1eb3f894ddebd0f1f5"
+    "sha256": "11f643923d367d3f2b48f6a1637b458f8fa384e565a911688820941204403b52"
   },
   "blender/studio/duplex.blend": {
-    "octets": 73434630,
-    "publication": false,
-    "sha256": "f1d20759555d78ee6318c39d68e31cca0a1d975378f9f045012d33d2ef418f43"
+    "octets": 103929555,
+    "publication": true,
+    "sha256": "49de025c1bba980fa9bdfc06de2beaac0e249632ea6c04e14b36b35ebd2dc600"
   },
   "blender/studio/m.blend": {
-    "octets": 93825460,
+    "octets": 96710847,
     "publication": false,
-    "sha256": "efe5747961b900f232b4b4dc9614f854643c574d78eabea79bead3ac7e401440"
+    "sha256": "e629cbe05b9c5d6d0b87ed260de1a2350919b5926040c80318ee00404bd85b6e"
   },
   "blender/studio/oceane.blend": {
-    "octets": 72892267,
+    "octets": 76189746,
     "publication": false,
-    "sha256": "3b2ed4e4d96b5f30f139c91f8fbb9031aacbb751835e3aa02a1a2c2e45369788"
+    "sha256": "bb574eab4716d1afedbfbfe2b074f9b8d5c0f7bcf987618e9306a9b30f4bf735"
   },
   "blender/studio/reseau.blend": {
-    "octets": 69202566,
+    "octets": 99238890,
     "publication": false,
-    "sha256": "7291950602ccbd8574b23cd6d3052fdc4d4a27c117b2db7850d34976f32bbd1d"
+    "sha256": "96ae7a21e81c7562e3bc4871c133df75e4264ea2f255b61185717b5eb5440d1f"
   },
   "blender/voie.blend": {
     "octets": 8271864,
@@ -65,39 +65,39 @@
     "sha256": "1af41fd21c5782b5c507220b567572ed3e834b68de5f84806d16f34f487bb399"
   },
   "glb/atlantique-bar.glb": {
-    "octets": 10340448,
+    "octets": 10308248,
     "publication": false,
-    "sha256": "7bfb8ade9edc57e6aa92b3614a0f1a8aa7713e80668ee7c373be40a151193466"
+    "sha256": "2e4118a86b7bd9bc82a5a28c034ca92576d432be0da6a52872e04b616a07a27b"
   },
   "glb/atlantique-fauteuil-1.glb": {
-    "octets": 3562900,
+    "octets": 3332568,
     "publication": false,
-    "sha256": "d289c98a7cc2548f5856dae9488fabd732ff9ff77f87b7d6b5306b046a248dad"
+    "sha256": "20b9e115fd278fea2e467ccb3e180b1cfef426c4f5fa3a27bbac2c68408d771c"
   },
   "glb/atlantique-fauteuil-2.glb": {
-    "octets": 3411372,
+    "octets": 3338180,
     "publication": false,
-    "sha256": "0eaf39fd567d2d7efb5ed9fff2d7af0513e2727c714ac145f52ae147f52c6a84"
+    "sha256": "4c3e687df7b6942370df947b31fed3d240ab6d9d712273ee986897c179f0ca72"
   },
   "glb/atlantique-poste.glb": {
-    "octets": 10533836,
+    "octets": 7890820,
     "publication": false,
-    "sha256": "8719e9abecd6144b3461da70066dd9d70583faf858512d26a2f75b0bfd67f02f"
+    "sha256": "1f7c09b33749e3b70eff684ad12946785cef28d7cf2848c579f876f1b02158a7"
   },
   "glb/atlantique-salon-1.glb": {
-    "octets": 11844308,
+    "octets": 10986600,
     "publication": false,
-    "sha256": "7ef425ea67f0b33297dd3ba6f0c0518c43152d68596d2fc95511461faebbdf66"
+    "sha256": "8c744ff5401949b674e0361a43cfc1820d4d9ae75e06dad93b429acf64894ec0"
   },
   "glb/atlantique-salon-2.glb": {
-    "octets": 11351576,
+    "octets": 11257044,
     "publication": false,
-    "sha256": "8274d4f5dda57cce68a925ba2f8f7d66a4a55eb605e5bf47a31a424f9d4d8deb"
+    "sha256": "c4399decfeeda043cd6d4c00b2c25f904dd1e41609e87e4b13b2c384a89e9d4d"
   },
   "glb/atlantique.glb": {
-    "octets": 72988276,
+    "octets": 74346868,
     "publication": false,
-    "sha256": "b3a1549d8bef3eaa03f0a726db7045b3762f687007e87fa74883685cb3464877"
+    "sha256": "e72e4e80867ebfd9f3c8075e29470503f2923043965d0bcc2f6f07592c18ecb2"
   },
   "glb/catenaire.glb": {
     "octets": 1232336,
@@ -105,89 +105,89 @@
     "sha256": "7b393c5568169bbfd12d769d5260f6d3cdacd0bb83aac89f7df82406f6f7c3a2"
   },
   "glb/duplex-bar.glb": {
-    "octets": 10804176,
+    "octets": 9983324,
     "publication": false,
-    "sha256": "39cdcbc54a9498c343720dd5b69507b177028189b3cd7c57551538a4ba60e6dc"
+    "sha256": "89f542c7d9d7eae94bba44a9271df0bd1163f182bb0b1576433f945b426c8758"
   },
   "glb/duplex-fauteuil-1.glb": {
-    "octets": 2296480,
+    "octets": 2311740,
     "publication": false,
-    "sha256": "2e606edb3dadde04a6aef2afe0fd4b87bfce4c1c557313376b72b5553fbc8c2d"
+    "sha256": "038ca3d0edc9acb18c50ad1363ab8a305d0474113ebc8cc3cedc3048e1db1b70"
   },
   "glb/duplex-fauteuil-2.glb": {
-    "octets": 2320352,
+    "octets": 2366564,
     "publication": false,
-    "sha256": "6782a175d8cfb0d21b7fcc47928e5766bbedb837d0a3558809148d9fe87c9982"
+    "sha256": "0f5927f30b9da14c5f08df6c094f9832dc997f9d152a11c56a54526f1297e02c"
   },
   "glb/duplex-poste.glb": {
-    "octets": 8529892,
+    "octets": 9181492,
     "publication": false,
-    "sha256": "bc0b5bf5feab0ba6a3f9fc105f1d6d5ede471f601b051c75fb6422bc224b9380"
+    "sha256": "c68bc48c2615a2cf465fa6488555427c2ebac6b2fd856051bbddea3a1a28982b"
   },
   "glb/duplex-salon-1.glb": {
-    "octets": 12552916,
+    "octets": 11405232,
     "publication": false,
-    "sha256": "b1fd40adf72b47ffb307e8efbd8e5ca7f262fabe6d241c6f2d019514d34ba2ce"
+    "sha256": "768628be1eab70095039afda29301e5601588dfc02dacc5988776582ad27c4a8"
   },
   "glb/duplex-salon-2.glb": {
-    "octets": 11767560,
+    "octets": 10557940,
     "publication": false,
-    "sha256": "c58dc44f709e0472edffccb305e56de89a3ba7e2d0ad6cb529c22b5ab06a0f3a"
+    "sha256": "304a32c341a2dd9cce219860cacc6d3da6d29fed4b9bb53b55278cd26b98326d"
   },
   "glb/duplex-salon-bas-1.glb": {
-    "octets": 12612152,
+    "octets": 11467320,
     "publication": false,
-    "sha256": "6b9041cdbd58357668eb31c5559917b9154aa7f18978a71f7db3228201022179"
+    "sha256": "67c2a45678f8487a9e31567aff128b3095520ee2222cb04854695d5f87ba640b"
   },
   "glb/duplex-salon-bas-2.glb": {
-    "octets": 11774356,
+    "octets": 10555148,
     "publication": false,
-    "sha256": "468f2b76021bd36def2250857ae4dbd4c9fc0cf3eae88a5ede2ebce7af6fd282"
+    "sha256": "49f9a7362f74369c988088e91d01ecf182ff5ae01fcecb8b0c2223a84ac2caf8"
   },
   "glb/duplex.glb": {
-    "octets": 70187656,
+    "octets": 71211892,
     "publication": false,
-    "sha256": "0241d2e2aa8215b16ba877d63283b341d54af5dbdbbfe8675f9faed56781aced"
+    "sha256": "c1a02a945d4adc018674f5c3c970d42be69aab98e41db8535c74c2e1391760cb"
   },
   "glb/m-bar.glb": {
-    "octets": 32706308,
+    "octets": 33968988,
     "publication": false,
-    "sha256": "02222fae75e259033f7c897ec284bc52835bc38aac8638b1ecf5d5cb511fa112"
+    "sha256": "e76d145178322e36b14ead06ec04b2755fd6d4b0fb81dcff430e9a231f3d578b"
   },
   "glb/m-fauteuil-1.glb": {
-    "octets": 2089440,
+    "octets": 2371536,
     "publication": false,
-    "sha256": "74ec76361783bd8537e3047e4df5c7fa3afa23550d5856ca985d03a92e1d552b"
+    "sha256": "7e91ffa695506b7887aeefac247ca2bdd253de456fcf70d628d0085ea0477d3b"
   },
   "glb/m-fauteuil-2.glb": {
-    "octets": 2207696,
+    "octets": 2098428,
     "publication": false,
-    "sha256": "d0301677b315a748571e377220c1a55e9a6eccbc6580d642304608307b1e26ca"
+    "sha256": "72a6f7e62e196f51af5bd853e879b2d0927a7431c2aa0ad92a44241eeb077681"
   },
   "glb/m-poste.glb": {
-    "octets": 16715404,
+    "octets": 16005852,
     "publication": false,
-    "sha256": "7c64ac5bee41a9d5c0c91bd82103cb412326682754bcff8495df2c12e664d67f"
+    "sha256": "3fe4e5bd9cf4ab1294250f6a59f203f273f415f86c70c3eb2b0bd6c195426741"
   },
   "glb/m-salon-1.glb": {
-    "octets": 16183976,
+    "octets": 17012476,
     "publication": false,
-    "sha256": "e00eeeec499304886b334a09d1516305ca7ac38217d5351839ff48c9b1f2701b"
+    "sha256": "d9a9c6df21e148f71dd6282f1578dc67a37420d8da76832971f279382a915056"
   },
   "glb/m-salon-2.glb": {
-    "octets": 14896092,
+    "octets": 15601640,
     "publication": false,
-    "sha256": "f3e51a1f6b4504d7d0f5e8c4cd172062731325cc774a7284945ac2cc26a28739"
+    "sha256": "88ec78102cc4995146eb321b4b41c62abf987e99d7fc0b21e6cc4f881497aba1"
   },
   "glb/m-salon-bas-1.glb": {
-    "octets": 16391092,
+    "octets": 17219596,
     "publication": false,
-    "sha256": "d9e81feca0b7d2bad4974d4357fa1722ef93b0076a5531349c430da0b2ad5e3c"
+    "sha256": "a21dc7c98e7670b1c52445ce95c052292948bc423a11441007ab45c373f54a9b"
   },
   "glb/m-salon-bas-2.glb": {
-    "octets": 15089444,
+    "octets": 15795000,
     "publication": false,
-    "sha256": "3c054610ca0600098427bc573888603a46a769d6776d427350963bbf3eaa8303"
+    "sha256": "c25cac0817592fee74621d38409d10e5bce960b2c6f63b8a78130906487adc40"
   },
   "glb/m.glb": {
     "octets": 54094344,
@@ -195,84 +195,84 @@
     "sha256": "8e8ab7610001ab011603a70c0c637c5731d8730904a808ef66e8203d9c740090"
   },
   "glb/oceane-bar.glb": {
-    "octets": 11364696,
+    "octets": 8073108,
     "publication": false,
-    "sha256": "f02c75cf91695e78a2ae5c90db98995150e51831ae3799a0dda89229502f3a09"
+    "sha256": "92a885db83852e7c237a64d57213170c31689ec3bd6f77717af2ead05bdb7b11"
   },
   "glb/oceane-fauteuil-1.glb": {
-    "octets": 3883472,
+    "octets": 3452424,
     "publication": false,
-    "sha256": "3f290cc5df8c01bb3714771a0420e8b9f372f87f104e1f4a20f8830fca3381fd"
+    "sha256": "c60ec4313745ef22ad2fe0833c059f1161169b00a18a8bf7a9fc5a2190e14790"
   },
   "glb/oceane-fauteuil-2.glb": {
-    "octets": 3473132,
+    "octets": 3291484,
     "publication": false,
-    "sha256": "d9f0de5936e4e33de5704d539c89f976b0214ebd902af9b7f2f08d47cde95824"
+    "sha256": "d568f840f2311ae192dd9cdc38d2a29d3940e62dd193490f4031fc0b22d13e20"
   },
   "glb/oceane-poste.glb": {
-    "octets": 8758284,
+    "octets": 9249552,
     "publication": false,
-    "sha256": "f09a3ab8529c9bb8458d524179cc3620b2be5127397ba11b1c1e12ce7886dfca"
+    "sha256": "abb9eff6e5a2f0c94910394a3f17acb4429af6bdaa1a92c9c96148751705ebc5"
   },
   "glb/oceane-salon-1.glb": {
-    "octets": 14166436,
+    "octets": 13913888,
     "publication": false,
-    "sha256": "158ca699b551666060a0515b129ce2654be0ffdd7803ac6e583c0c96826256bb"
+    "sha256": "b51d1c682c4767c04db68f102f81f064aae6507d3f88a4c25749fe00c120a774"
   },
   "glb/oceane-salon-2.glb": {
-    "octets": 11228288,
+    "octets": 11001336,
     "publication": false,
-    "sha256": "6f281fd8ca9e420d4a83e66f3ca4851dd915f00ff1716ea68741295644b0692f"
+    "sha256": "2db98a8c0ac3e44479155c0ae113c52bd78bc3dcb0839035e1263ce264e38272"
   },
   "glb/oceane-salon-bas-1.glb": {
-    "octets": 14169560,
+    "octets": 13917008,
     "publication": false,
-    "sha256": "41abe24f816bf3b282f30fcab18d44a4bd178a999bcd52db4f2179a8ecce55b2"
+    "sha256": "16afc6c411d32be87026df671a1c84f6b85e0f8bf2ee9cd7b0d5f677a12c0c52"
   },
   "glb/oceane-salon-bas-2.glb": {
-    "octets": 11232952,
+    "octets": 11006000,
     "publication": false,
-    "sha256": "fb790966251e9df1cdd6b48665ba80795d157f2bf3d160a0582c2ea4aa719b21"
+    "sha256": "010a529eb804544b02d7e8cebbf6486771387278e42db7314adbcd6644efa686"
   },
   "glb/oceane.glb": {
-    "octets": 71861672,
+    "octets": 72890232,
     "publication": false,
-    "sha256": "4bf31bc0e6a3448e1998a99bf06fab30e7b02f1f0ec29f5675daa7c8fd73d42d"
+    "sha256": "65962a775aab3c1fb2fc81cf63446dc68346e1c078a3958dc28d73a342b14879"
   },
   "glb/reseau-bar.glb": {
-    "octets": 10340444,
+    "octets": 10335948,
     "publication": false,
-    "sha256": "2a36b4a9ca129b172c39ac47234b071f93bef7391baee6b231f65eb92374cb99"
+    "sha256": "cb3aeba9bff63044dd07eb005c7cbe52445f6b7275eb3f36e7af109b93683f8e"
   },
   "glb/reseau-fauteuil-1.glb": {
-    "octets": 3473836,
+    "octets": 3320488,
     "publication": false,
-    "sha256": "187594f9b0d51413d36492f3198c527bcec3f8f525f28e36424fd8b7eda8f6df"
+    "sha256": "90093ce6d659eb70fd758af8b4f815c569c72b339d7e19005553ad9333173a9d"
   },
   "glb/reseau-fauteuil-2.glb": {
-    "octets": 3347132,
+    "octets": 3333732,
     "publication": false,
-    "sha256": "5bab611b33200f8814d74c80fd75d66fd4b2c36d1e570ef5f56ee0748314ad9e"
+    "sha256": "96a2dba42905b297be11d957cc55f043d2bedc61e3ed38d523c0cb07c65eb142"
   },
   "glb/reseau-poste.glb": {
-    "octets": 10447192,
+    "octets": 7972408,
     "publication": false,
-    "sha256": "13e6eff5ec32c211eb83c3cdd4546640bbe0773c6feba18fa98b49eac7199b84"
+    "sha256": "a11b3453048bc24b428ae0438fcd01f76113b89732ba89857d787c1d8df150ec"
   },
   "glb/reseau-salon-1.glb": {
-    "octets": 11663100,
+    "octets": 11595568,
     "publication": false,
-    "sha256": "856fcec57a37175c0288d8f30e32b82cf78d1b8772143165a10fd1ea50cd03ff"
+    "sha256": "393cb897cf2334ed2ce9128b3b7bb545719555ec1531f558206791365f9cf629"
   },
   "glb/reseau-salon-2.glb": {
-    "octets": 11894228,
+    "octets": 11922532,
     "publication": false,
-    "sha256": "2b09712eaf3d75c690f9f607afa2e6c01f51e9e2ff0722a30f881ed207d5630e"
+    "sha256": "a7bfa4115b573f30b8133dd36b328fd9284944849d0a59bd241652e535239d32"
   },
   "glb/reseau.glb": {
-    "octets": 68702992,
+    "octets": 69941736,
     "publication": false,
-    "sha256": "89bad8492824374ddfa75e3cca054938e95a52365f9be9632eb451f32538e833"
+    "sha256": "72f858f4bc07a204e9d824ec94d87ee9ef9d8bba96173fcc93d7691c0e3fc3c6"
   },
   "glb/voie.glb": {
     "octets": 11748856,
@@ -280,39 +280,39 @@
     "sha256": "eb3a6339d79138dd8c5c7212ce94b27db14e66bf34250efe9d348bd1f26a15af"
   },
   "usdz/atlantique-bar.usdz": {
-    "octets": 9992897,
+    "octets": 10079799,
     "publication": false,
-    "sha256": "c13232c49afec34b63d202bfda8a0cee8f2cb96867a8703f4dca1bc66f861ccf"
+    "sha256": "fe70b24c764cb6cee075ed03523bec880045868c9caf6fb6cdfa6d1ff8af79d3"
   },
   "usdz/atlantique-fauteuil-1.usdz": {
-    "octets": 5639752,
+    "octets": 5381678,
     "publication": false,
-    "sha256": "b6257fe909c5b851b1db2eb342db2f9da165b540b58599e47590d595b5e5d4b8"
+    "sha256": "ab0e812aeb362bf10bea99a1c85c51aea09a95a5272db163a306e35a7321016d"
   },
   "usdz/atlantique-fauteuil-2.usdz": {
-    "octets": 5590448,
+    "octets": 6205875,
     "publication": false,
-    "sha256": "8cdb12fb49bb93f1487e7c096d830d8b74b0a67363bae1b36278ccd0e9e88dc0"
+    "sha256": "fc3c005a21af66659acd28e0b74e9374bf598e4316505aa4c34e763f7f04875b"
   },
   "usdz/atlantique-poste.usdz": {
-    "octets": 10594290,
+    "octets": 8028597,
     "publication": false,
-    "sha256": "f86b3959dcc67087c4a346023d1d9fe16b558cecefeda6dc06ba7a112ed87ae7"
+    "sha256": "b4511f566543ecb728fc7b456735ce58a2d17fc130ad7180a31b2408cbb34e43"
   },
   "usdz/atlantique-salon-1.usdz": {
-    "octets": 16150970,
+    "octets": 15687348,
     "publication": false,
-    "sha256": "984fba34aca3a92d81dc57cb2f5e7c618160c59d68c6893c9ba826f4e001e467"
+    "sha256": "0985d59fbae727f93646e0fc858d50a29e394f8634a0e5e10575402af64caa21"
   },
   "usdz/atlantique-salon-2.usdz": {
-    "octets": 17932972,
+    "octets": 19675288,
     "publication": false,
-    "sha256": "85cdd7ab134aaf0d1addde1e9c9fc62b69383e027639453f251aa9e2b4678c69"
+    "sha256": "4d353524c6736fd54d76ce43b5e13ed5f4696488b44f293fb067e2476bbf6979"
   },
   "usdz/atlantique.usdz": {
-    "octets": 63118784,
+    "octets": 64236009,
     "publication": false,
-    "sha256": "f002538892be89561a606ed38848d8edb919c04d18e62ddfe55e2d9234c7915b"
+    "sha256": "24f3c892aef1b9ff2dcdec323029c82a3a26bdfffa200feeb22dfdc67b196918"
   },
   "usdz/catenaire.usdz": {
     "octets": 1179892,
@@ -320,94 +320,94 @@
     "sha256": "f7ed2625cf8d0b52ef9ccc3baad8570380cd9b7deaed88efe58908a4ab711d45"
   },
   "usdz/duplex-bar.usdz": {
-    "octets": 10468259,
+    "octets": 9702785,
     "publication": false,
-    "sha256": "150bea6ba2ab56a92662cd5d05e47cbbce4fa5f518f1015330cd6e961a153679"
+    "sha256": "b057b3c65e3a3ea7fb479557c504adb88f8ab62d9646517ae88ed7ac56eccdfe"
   },
   "usdz/duplex-fauteuil-1.usdz": {
-    "octets": 9654218,
+    "octets": 8454912,
     "publication": false,
-    "sha256": "362624be688882e24abe1f983140d190e8f3690ca5660ef2fcb7f6ffb82640ee"
+    "sha256": "552c4fcabf7067b397df9d5d53489a2ada14908bbb715b5ddffb9423cf79c093"
   },
   "usdz/duplex-fauteuil-2.usdz": {
-    "octets": 10593940,
+    "octets": 10614011,
     "publication": false,
-    "sha256": "138c8024f3119e1bc88585ab4c1ea5711100f4766524e49f1d569263ebd0ee66"
+    "sha256": "d863bce3e56f187eba51e90eb21d871114b78924d961c2715a1678ed86435fb7"
   },
   "usdz/duplex-poste.usdz": {
-    "octets": 8607000,
+    "octets": 9391911,
     "publication": false,
-    "sha256": "9812b1d1a096720b8509d519564c906fddcbef2eac7a34859eee8b83050d9784"
+    "sha256": "cd080530c146301dfb990d1e9b6bbb73b06fb29f0ffcb954bf12937c211757f1"
   },
   "usdz/duplex-salon-1.usdz": {
-    "octets": 16463178,
+    "octets": 14694432,
     "publication": false,
-    "sha256": "0e276606249545cf5483bab79948d101a0eea8aeaeb7acd3da1237c60727f2f5"
+    "sha256": "bfd8f6f931e797d760a6f092834c6fd1dffaef01c07ad6dde3a34b50100a95a0"
   },
   "usdz/duplex-salon-2.usdz": {
-    "octets": 14946006,
+    "octets": 14647714,
     "publication": false,
-    "sha256": "ae81ee709afd291e81b042766ba9ec350042add225c764ede37bd1f12b7727d0"
+    "sha256": "4fdd75ea13e2d28b8365d5e376acb0ef284f12a5b225bd084fd1292dbc8168d4"
   },
   "usdz/duplex-salon-bas-1.usdz": {
-    "octets": 15985503,
+    "octets": 14025767,
     "publication": false,
-    "sha256": "42157ed8b26edf81c5fbe96217bef6df7031e13afefaca8276e0828b243d3c64"
+    "sha256": "81b0a31b0d5f6f0d7642bbb4f579326543f7aee1dc82c9da03f995fc2c9ba612"
   },
   "usdz/duplex-salon-bas-2.usdz": {
-    "octets": 14952319,
+    "octets": 14649069,
     "publication": false,
-    "sha256": "d1dfc2ae14701c917bcd29d5fd9da75da8e9dcad306a8b6bda3f4dec426d72ed"
+    "sha256": "a5e279be9ef30854829f9850ed460a634052c88a058a99af77e1b86e085ff7f0"
   },
   "usdz/duplex.usdz": {
-    "octets": 58028619,
+    "octets": 59166868,
     "publication": false,
-    "sha256": "ffda36e2825a175d5f115137b55e5d89a59d6949b5cebe24b84b8349e38f3caa"
+    "sha256": "f627c8e9c865c2a615281692cbd1340a131e495f060f3ad31dc09817a6b0ef81"
   },
   "usdz/flotte.usdz": {
-    "octets": 206574235,
+    "octets": 212129837,
     "publication": true,
-    "sha256": "2d65b835f5b3993513a8babcedc6c1475281d7a61b6f4ee9b3dd5e5cb465666f"
+    "sha256": "c6861897a2de265817f7453c8492e7505aaa166ee5cfb4145a84f1cc18528870"
   },
   "usdz/m-bar.usdz": {
-    "octets": 27872929,
+    "octets": 30706951,
     "publication": false,
-    "sha256": "c1055baf20ddaeec81c8f7ad85d6124d129d2bc1aca77c92d743cc1accbd43a2"
+    "sha256": "a642eabfffff56b67730ace8b93042ea7d56246de16e44964d37eb82ae24af46"
   },
   "usdz/m-fauteuil-1.usdz": {
-    "octets": 1298553,
+    "octets": 5909001,
     "publication": false,
-    "sha256": "80195e6ee3a8bfb3f5f83b3956563cb32c6e146dc39c4f22c75d6ea9724f7dfd"
+    "sha256": "d43d1ca9205f729ecf26bd3d244dbfa6d8ac315b0ffcce577aa1744f2249e988"
   },
   "usdz/m-fauteuil-2.usdz": {
-    "octets": 1393986,
+    "octets": 4335702,
     "publication": false,
-    "sha256": "d3ac698c3918f85c12ba0b29bf28a58d7a5115f4d51c8571b85728000f16f1f2"
+    "sha256": "6b95e4ab358c03d3c76b6a07776a731adcc21945b40c6cc05aed31db70b63f3e"
   },
   "usdz/m-poste.usdz": {
-    "octets": 12838593,
+    "octets": 12506994,
     "publication": false,
-    "sha256": "b0a7ee3292c1e50f142a2085a9f3026763c74ae1d186601f32d682dce832541a"
+    "sha256": "d3f36712048829a1b5e3dc8c7143c01726a08246c58eb84c8910afabd001d22d"
   },
   "usdz/m-salon-1.usdz": {
-    "octets": 10952613,
+    "octets": 20716388,
     "publication": false,
-    "sha256": "38faea50a154a158b787a11fb20440ec8bb577fcb0b7970096c190196929fa88"
+    "sha256": "344d6c1fd33259f2dc15d85c24b3c8ea281a0984c63becd116b8d82186444671"
   },
   "usdz/m-salon-2.usdz": {
-    "octets": 10041507,
+    "octets": 15918712,
     "publication": false,
-    "sha256": "b7caec0e2d2c548a6cc3687e7edb91e1b9bde5fe8925b603d3c39566d7849b24"
+    "sha256": "ae8339481a6d2dd9b36303358376efe3d4da6209012eb4a8ae1402299fbd0d02"
   },
   "usdz/m-salon-bas-1.usdz": {
-    "octets": 11094699,
+    "octets": 20858549,
     "publication": false,
-    "sha256": "c9cbdee7693ae54677fa41e2d716a763caebc7053bfea30129e57a4b6ed84e0d"
+    "sha256": "7392e9f2bfcee0e4d552b2d2a8f28b731926d3215ac5089c2a0d31a1825ce902"
   },
   "usdz/m-salon-bas-2.usdz": {
-    "octets": 10170406,
+    "octets": 16047806,
     "publication": false,
-    "sha256": "1378918760201dbfc2e9bfb2314fd3fdb415fed57e954dca69ce01b41f740a96"
+    "sha256": "610f3877c47bbc68228b36de0d71ae6d3765966ef3a4c937daec92911e438a20"
   },
   "usdz/m.usdz": {
     "octets": 46843645,
@@ -415,84 +415,84 @@
     "sha256": "dd88442a0d89ed5d10e4911adef900bdf2f783a5ac9ccaf58705f703021fc719"
   },
   "usdz/oceane-bar.usdz": {
-    "octets": 10997044,
+    "octets": 7801972,
     "publication": false,
-    "sha256": "8b98d95f3e3e447233ad3d0eb8e28d9174e672be91ef3c12fef1ba4e4be52187"
+    "sha256": "baaacbba86997c80f18225d43ea0ea26f82f1fb6a6cd5a5b0c4c29787b715ef8"
   },
   "usdz/oceane-fauteuil-1.usdz": {
-    "octets": 6683675,
+    "octets": 6449804,
     "publication": false,
-    "sha256": "bbd6b8165d2f15bfe3beb04fcf8602e68fe97ecb6f7988419dff8a9b2d62b426"
+    "sha256": "9681be1de0ec4732b914e93a6397e71fe24d3b24f714908083d6cbb5e75389f5"
   },
   "usdz/oceane-fauteuil-2.usdz": {
-    "octets": 7059466,
+    "octets": 6686912,
     "publication": false,
-    "sha256": "31ba1e357dcbcae3204192379e1276bc630a42d745cb6e539412038ecc7bca36"
+    "sha256": "783d81455969a8d42bbd5aac9bb4f415e331d93f815643cdf8481246316ada1a"
   },
   "usdz/oceane-poste.usdz": {
-    "octets": 8833430,
+    "octets": 9451440,
     "publication": false,
-    "sha256": "83b0d8a3d422cc744907c7985b38313f399ebfae65b1b4a542282e3915438f40"
+    "sha256": "33170810a40d6cd328b6943b5a6ff3935d7148cb5d08ece404a57b0445f74727"
   },
   "usdz/oceane-salon-1.usdz": {
-    "octets": 27041519,
+    "octets": 27666210,
     "publication": false,
-    "sha256": "4ae5b2d5e0a28a135df0df66e9bd08a16ef3db9b78be087518568f707f4bcf53"
+    "sha256": "c70d04e8d5de7c016fda39275a2912ab12d11be17601196c758e34388e9b3083"
   },
   "usdz/oceane-salon-2.usdz": {
-    "octets": 14806078,
+    "octets": 14813575,
     "publication": false,
-    "sha256": "e8c3863178eea338f5aae0b73773c8ce1aa0f143cd330bbc00adec71e5c7ec4b"
+    "sha256": "94c4c02fbfa8636b70cfd68dcfc544372e48f4422b4151229241f9216851f87e"
   },
   "usdz/oceane-salon-bas-1.usdz": {
-    "octets": 27043198,
+    "octets": 27667889,
     "publication": false,
-    "sha256": "362b9bbab78ab6d990d13badcf48475fd4bf131d4289d12dd2822ab3b6988d92"
+    "sha256": "b5e044d8fc5038abd528933b62bc65b54f31a4857b7aeb8def5b3311d7e64f12"
   },
   "usdz/oceane-salon-bas-2.usdz": {
-    "octets": 14809272,
+    "octets": 14816769,
     "publication": false,
-    "sha256": "1292073fedd6155b9d150334a51080c7c7e9652b54ee79bb62e4a873cd2fbe2b"
+    "sha256": "fb0f63da24178cdcfe23713bf4a3356aaf212e1df635c96590af1dd00ed5f323"
   },
   "usdz/oceane.usdz": {
-    "octets": 58253141,
+    "octets": 59403772,
     "publication": false,
-    "sha256": "2e378474e64273c3b7808efddf3d8568f3e9e5e661fe5e87a177d47ab12a78c2"
+    "sha256": "a4b67f079e6afab453900cf7b2e4993495d1c2c14a279597201d3b10ef4ddc38"
   },
   "usdz/reseau-bar.usdz": {
-    "octets": 9992895,
+    "octets": 10111085,
     "publication": false,
-    "sha256": "9db5d7b9aa8618feb10991f775b774e44cba12788dfcd333392506c3a10c72bb"
+    "sha256": "512a0276aec1ae0ae6b87d61f561294177bf03d3250e8789cc57e4a20f94d60a"
   },
   "usdz/reseau-fauteuil-1.usdz": {
-    "octets": 5067780,
+    "octets": 5310203,
     "publication": false,
-    "sha256": "77903c6ef0e2c26fd24050b43d562eaa3178a589495eb99120dfcd41c248c034"
+    "sha256": "8e9e87041aff288dd60219edab6776c78ff4ab9784d72cf4be7fa6422976eda8"
   },
   "usdz/reseau-fauteuil-2.usdz": {
-    "octets": 5040679,
+    "octets": 5545625,
     "publication": false,
-    "sha256": "a92d2a77cff0b1c6558ef9e8c0e8013082a8862d0e9e884a7e053cda08e166f1"
+    "sha256": "a53deb8dfa46ecb83ab8d8c41b67dfeb336b7757135bed0d82ed48ce423c9675"
   },
   "usdz/reseau-poste.usdz": {
-    "octets": 10484852,
+    "octets": 8103209,
     "publication": false,
-    "sha256": "905d6987a8223e3cb3dbacb4d31c67419cce9f6ea7e450e01f7177b013b67688"
+    "sha256": "096cef559ab016de684ae188a0ea64d1bbe0dd3a85c088fc30fe97bd8914d643"
   },
   "usdz/reseau-salon-1.usdz": {
-    "octets": 15965698,
+    "octets": 15985297,
     "publication": false,
-    "sha256": "c839f520b9997fc9a3fe12de77c59f50be22f0b9563689108c1c52700cf7b95c"
+    "sha256": "95dcbab04016e54b0c56127cdac4bd3209964c72af213b2922e1497517ce4089"
   },
   "usdz/reseau-salon-2.usdz": {
-    "octets": 19591366,
+    "octets": 21229936,
     "publication": false,
-    "sha256": "ba16e651d798cfb60c7d6b4aedfec2284b9b7f129410e23baa8470960ca2b690"
+    "sha256": "f98a7b3108b00e20fcd1faa3fc7082004cbb59ff3848a245acd5f24dd6c90833"
   },
   "usdz/reseau.usdz": {
-    "octets": 58989760,
+    "octets": 60119620,
     "publication": false,
-    "sha256": "2325c21d0e932e955c389205129b3c09c716150947f2b71110e455608e68aa34"
+    "sha256": "0d20476097a85570f98863bbf0495bda0cac1121ceb8def18b6455af3d87b667"
   },
   "usdz/voie.usdz": {
     "octets": 11351210,

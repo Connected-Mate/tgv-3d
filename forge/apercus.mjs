@@ -1,11 +1,11 @@
-// Aperçus fixes de la motrice M1 et des remorques R01 et R02.
+// Aperçus fixes des deux motrices et de toutes les remorques de chaque rame.
 // TGV 3D, © 2026, CC BY 4.0. Crédits détaillés dans LICENCES.md.
 // https://github.com/Connected-Mate/tgv-3d · https://creativecommons.org/licenses/by/4.0/
 // Adaptations : sélection, fusion et simplification des maillages, grain de
 // la peinture moyenné. Les marques et dessins de tiers restent réservés.
 // Les portes et les organes mécaniques restent dans leur position de repos.
-// Le repère d’origine est inchangé. Le studio prolonge la rame avec des formes
-// allégées à partir de R03. Pour le détail de chaque voiture, utiliser les originaux.
+// Les caisses conservent leurs repères et leurs équipements propres, bar compris.
+// Pour le détail des pièces et les portes animées, utiliser les originaux.
 //
 // Fabrication hors ligne avec Node >= 20 et le Three.js r180 de la vitrine.
 // meshoptimizer 0.23.0 d’Arseny Kapoulkine (MIT), décodeur inclus dans la vitrine.
@@ -18,6 +18,7 @@
 // les fichiers existants à l’octet près sans toucher au dossier de destination.
 // node apercus.mjs <racine de la bibliothèque> <répertoire de destination>
 // node apercus.mjs <racine de la bibliothèque> <répertoire de destination> --verifier
+// Ajouter --historique pour lire les deux GLB de historique/ seuls.
 // Three.js r180 lit ces GLB avec GLTFLoader.setMeshoptDecoder().
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs'
 import {join, resolve} from 'node:path'
@@ -28,8 +29,9 @@ const {MeshoptSimplifier: simplifier, MeshoptEncoder: encodeur} = await import(p
   ? pathToFileURL(resolve(process.env.MESHOPTIMIZER_DIR, 'index.js'))
   : 'meshoptimizer')
 
-const [racine, dossier, mode] = process.argv.slice(2)
-assert(racine && dossier && (!mode || mode === '--verifier'), 'Indiquer la racine et le répertoire de destination')
+const [racine, dossier, ...options] = process.argv.slice(2)
+const mode=options.includes('--verifier'), historique=options.includes('--historique')
+assert(racine && dossier && options.every(a=>['--verifier','--historique'].includes(a)), 'Indiquer la racine et le répertoire de destination')
 const source = chemin => join(resolve(racine), chemin)
 const moduleLocal = chemin => import(pathToFileURL(source('vitrine/'+chemin)))
 const {ouvrirGlb} = await moduleLocal('prelever.mjs')
@@ -37,6 +39,12 @@ const {reperer} = await moduleLocal('reperer.mjs')
 const {Matrix4, Matrix3, Vector3} = await moduleLocal('three/three.core.min.js')
 const {MeshoptDecoder: decodeur} = await moduleLocal('three/libs/meshopt_decoder.module.js')
 const catalogue = JSON.parse(readFileSync(source('vitrine/collection.json')))
+let selection=['m','duplex','atlantique','reseau','oceane']
+if (historique) {
+  const {anciennes,rameHistorique}=await moduleLocal('studio/chronologie.mjs')
+  selection=anciennes
+  for (const id of selection) catalogue[id]=rameHistorique(id,catalogue)
+}
 await Promise.all([simplifier.ready, encodeur.ready, decodeur.ready])
 const meshopt='EXT_meshopt_compression'
 const poidsWeb=b=>gzipSync(b,{level:5}).length
@@ -67,7 +75,13 @@ function finition(m) {
 // de la caisse avec un écart minuscule. Garder leur triangulation.
 function tolerance(m, voiture) {
   if (m.pbrMetallicRoughness?.baseColorTexture || /Marquage|Identite|Livrée/.test(m.name)) return 0
-  if (/Freins|Jante|Disque|Frette|Bogie|Lacet|Caoutchouc$|Acier Panto|Bras Laque|Portee Rectifiee|Noir Mat|Salon ·/.test(m.name)) return voiture ? .035 : .015
+  // Sur les vantaux, les changements de teinte sont inscrits aux sommets.
+  // Une seule soudure entre deux bandes étalerait la peinture sur toute la porte.
+  if (/^Finition · (FFFFFF|E8C456)$|^Filet · carmillon$/.test(m.name)) return 0
+  // Les sources des liseuses et les rampes du bar sont de très faible section.
+  if (m.name === 'Salon · liseuses et rampes') return 0
+  if (/^(Jante|Frette|Disque)/.test(m.name)) return .011
+  if (/Freins|Bogie|Lacet|Caoutchouc$|Acier Panto|Bras Laque|Portee Rectifiee|Noir Mat|Salon ·/.test(m.name)) return voiture ? .035 : .015
   if (voiture) return (m.alphaMode || m.extras?.finiTGV) ? .005 : .012
   if (/Joint EPDM/.test(m.name)) return .00012
   if (/Inox|Joints|Carbone|Aluminium|Poignee|Gravures/.test(m.name)) return .003
@@ -124,7 +138,11 @@ function transformer(modele, p, monde, materiau, voiture, nom) {
     const cible=3*Math.floor(faces.length/3*(err>=.015 ? .035 : err>=.006 ? .10 : .25))
     const options=err>=.006?['ErrorAbsolute','Prune']:['ErrorAbsolute']
     const xyz=new Float32Array(pos)
-    if (!voiture && (materiau.extras?.finiTGV || /Joints|Gravures/.test(materiau.name))) {
+    if (/^(Jante|Frette|Disque)/.test(materiau.name)) {
+      // Ne pas effacer la table ni le boudin au passage de la voie.
+      const fixes=Uint8Array.from({length:pos.length/3},(_,j)=>pos[j*3+1]<.004 ? 1 : 0)
+      faces=simplifier.simplifyWithAttributes(faces,xyz,3,new Float32Array(norm),3,[.001,.001,.001],fixes,cible,err,['ErrorAbsolute'])[0]
+    } else if (!voiture && (materiau.extras?.finiTGV || /Joints|Gravures/.test(materiau.name))) {
       // La pointe épouse exactement les trappes, joints et filets du capot.
       const fixes=Uint8Array.from({length:pos.length/3},(_,j)=>pos[j*3]<7.6 ? 1 : 0)
       faces=simplifier.simplifyWithAttributes(faces,xyz,3,new Float32Array(norm),3,[.0001,.0001,.0001],fixes,cible,err,options)[0]
@@ -159,24 +177,56 @@ function rassembler(lot, piece) {
   }
 }
 
-// Les petits flux et les normales répétées sont souvent plus légers sous gzip seul.
-// INDICES conserve l’ordre exact des trois sommets de chaque triangle.
+// Les 3 coordonnées flottantes de chaque sommet restent intactes. Les
+// normales utilisent 16 bits par axe et chaque face conserve son orientation.
 function compacter(gl,bin) {
   const comptes=new Map(gl.accessors.map(a=>[a.bufferView,a.count]))
+  const normales=new Map(gl.meshes.flatMap(m=>m.primitives.map(p=>gl.accessors[p.attributes.NORMAL])).map(a=>[a.bufferView,a]))
+  const quantif='KHR_mesh_quantization'
+  gl.extensionsUsed.push(quantif)
   const blocs=[]
   let taille=0,reserve=0
   for(const [i,v] of gl.bufferViews.entries()) {
-    let b=bin.subarray(v.byteOffset,v.byteOffset+v.byteLength)
+    const depart=v.byteOffset
+    let b=bin.subarray(depart,depart+v.byteLength)
     v.byteOffset=taille
     const count=comptes.get(i)
     if(count && b.length>=256) {
-      const byteStride=b.length/count, mode=v.target===34963?'INDICES':'ATTRIBUTES'
+      const normale=normales.get(i)
+      let filtre
+      if(normale){
+        const n=new Float32Array(b.buffer,b.byteOffset,b.byteLength/4)
+        const tuples=Float32Array.from({length:count*4},(_,j)=>j%4===3?0:n[(j>>>2)*3+j%4])
+        b=encodeur.encodeFilterOct(tuples,count,8,16)
+        filtre='OCTAHEDRAL'
+      }
+      const byteStride=b.length/count, mode=v.target===34963?'TRIANGLES':'ATTRIBUTES'
       const code=encodeur.encodeGltfBuffer(b,count,byteStride,mode)
-      if(code.length<b.length && poidsWeb(code)+128<poidsWeb(b)) {
+      if(normale||code.length+64<b.length) {
         const copie=Buffer.alloc(b.length)
-        decodeur.decodeGltfBuffer(copie,count,byteStride,code,mode)
-        assert(copie.equals(b),'Décodage différent pour la vue '+i)
-        v.extensions={[meshopt]:{buffer:0,byteOffset:taille,byteLength:code.length,byteStride,count,mode}}
+        decodeur.decodeGltfBuffer(copie,count,byteStride,code,mode,filtre)
+        if(normale){
+          const n=new Float32Array(bin.buffer,bin.byteOffset+depart,v.byteLength/4)
+          const relu=new Int16Array(copie.buffer,copie.byteOffset,count*4)
+          for(let j=0;j<count;j++){
+            const ecart=Math.hypot(n[3*j]-relu[4*j]/32767,n[3*j+1]-relu[4*j+1]/32767,n[3*j+2]-relu[4*j+2]/32767)
+            if(ecart>.00011||!Number.isFinite(ecart))throw Error('Normale '+i+' '+j+' '+ecart)
+          }
+          v.byteLength=b.length
+          v.byteStride=8
+          Object.assign(normale,{componentType:5122,normalized:true})
+        }else if(mode==='TRIANGLES'){
+          // L’encodeur peut choisir n’importe quel premier sommet de la face.
+          const type=byteStride===2?Uint16Array:Uint32Array
+          const a=new type(b.buffer,b.byteOffset,count),r=new type(copie.buffer,copie.byteOffset,count)
+          for(let j=0;j<count;j+=3){
+            const k=a[j]===r[j]?0:a[j+1]===r[j]?1:2
+            assert(a[j+k]===r[j]&&a[j+(k+1)%3]===r[j+1]&&a[j+(k+2)%3]===r[j+2])
+          }
+        }else assert(copie.equals(b),'Décodage différent pour la vue '+i)
+        const description={buffer:0,byteOffset:taille,byteLength:code.length,byteStride,count,mode}
+        if(filtre)description.filter=filtre
+        v.extensions={[meshopt]:description}
         v.buffer=1
         v.byteOffset=reserve
         reserve+=(b.length+3)&~3
@@ -192,15 +242,15 @@ function compacter(gl,bin) {
     // Le second tampon décrit l’espace décompressé, sans copie dans le fichier.
     gl.buffers.push({byteLength:reserve,extensions:{[meshopt]:{fallback:true}}})
     gl.extensionsUsed.push(meshopt)
-    gl.extensionsRequired=[meshopt]
+    gl.extensionsRequired=[meshopt,quantif]
   }
   return Buffer.concat(blocs,taille)
 }
 
 function construire(spec) {
-  const modele=ouvrirGlb(readFileSync(source('glb/'+spec.id+'.glb')))
+  const modele=ouvrirGlb(readFileSync(source((historique?'historique/':'glb/')+spec.id+'.glb')))
   const {gl,bin}=modele, pieces=new Map(), lots=new Map()
-  for (let i=0;i<=2;i++) for(const j of reperer(gl,spec,i,'série').maillages) pieces.set(j,i)
+  for (let i=0;i<=spec.cars+1;i++) for(const j of reperer(gl,spec,i,'série').maillages) pieces.set(j,i)
   for (const m of gl.materials) finition(m)
   let avant=0,appels=0
   function parcourir(i,parent) {
@@ -316,14 +366,14 @@ function controler(modele,spec) {
     fin=Math.max(fin,a.max[0])
   }
   // Le repère x=0 est celui de la rame, y compris les petites saillies.
-  assert(Math.abs(nez)<.1 && fin>=spec.caisses[2].x && fin<spec.caisses[2].x+2)
+  assert(Math.abs(nez)<.1 && Math.abs(fin-spec.length)<.2)
   assert(gl.materials.some(m=>/Identite front|Marquage sncf/.test(m.name) && m.pbrMetallicRoughness.baseColorTexture))
   assert(gl.materials.some(m=>/Vitrage|Verre Cabine/.test(m.name) && m.alphaMode==='BLEND'))
 }
 
 let taille=0, gzip=0
 if (!mode) mkdirSync(dossier,{recursive:true})
-for (const id of ['m','duplex','atlantique','reseau','oceane']) {
+for (const id of selection) {
   const cible=join(dossier,id+'.glb'), glb=construire(catalogue[id])
   taille+=glb.length
   gzip+=poidsWeb(glb)

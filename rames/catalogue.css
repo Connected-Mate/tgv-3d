@@ -43,7 +43,7 @@ p{font-size:clamp(16px,1.24vw,18px);color:var(--leger);max-width:65ch;text-wrap:
 .carte img,.couverture img,.reportage img,.futur,.obtenir{background-color:var(--fond);border-radius:18px}
 .carte div{margin:16px 0 7px}
 .carte:hover{text-decoration:none}
-.carte:hover h2,.reportage section>a:last-child:hover,.telecharger:hover b{color:var(--carmin)}
+.carte:hover h2,.reportage section>a:last-child:hover,.visites a:hover,.telecharger:hover b{color:var(--carmin)}
 .carte h2,.telecharger b{display:flex;align-items:center;justify-content:space-between}
 .carte h2 span,.telecharger b span{font-family:DM,system-ui,sans-serif;font-size:.95em;color:var(--carmin);font-weight:510}
 .serie{display:block;font-size:14px;margin-bottom:3px;color:var(--leger);font-weight:570}
@@ -62,7 +62,11 @@ dd{font-size:clamp(22px,2.58vw,42px);font-weight:760;white-space:nowrap}
 .reportage h2{margin-top:22px}
 .reportage section{display:flex;flex-direction:column;align-items:flex-start}
 .reportage section>a:first-of-type{width:100%}
-.reportage section>a:last-of-type{padding-top:16px;margin-top:auto}
+.reportage section>a:last-child,.visites{padding-top:16px;margin-top:auto}
+.visites{display:flex;align-items:baseline;gap:12px 24px;flex-wrap:wrap}
+.visites a+a{font-size:.92em;color:var(--leger);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--gris)}
+.visites a>span{display:inline-block;text-decoration:none}
+@media (pointer:coarse){.visites{row-gap:0}.visites a{padding:10px 0}}
 .reportage p{max-width:53ch}
 .traces,.suite{justify-content:space-between;gap:16px;flex-wrap:wrap}
 .traces{font-size:15px;margin-top:32px;padding-top:22px;border-top:1px solid var(--gris)}

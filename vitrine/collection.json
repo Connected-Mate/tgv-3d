@@ -1265,7 +1265,7 @@
    },
    {
     "cle": "bord-cafe",
-    "titre": "La pause café",
+    "titre": "Sous la canopée rouge",
     "region": "à bord",
     "amb": "jour",
     "lib": "Jour",
@@ -1273,7 +1273,7 @@
    },
    {
     "cle": "bord-cafe",
-    "titre": "La pause café",
+    "titre": "Sous la canopée rouge",
     "region": "à bord",
     "amb": "soir",
     "lib": "Soir",
@@ -1926,7 +1926,7 @@
    },
    {
     "cle": "bord-cafe",
-    "titre": "La pause café",
+    "titre": "Le guichet du café",
     "region": "à bord",
     "amb": "jour",
     "lib": "Jour",
@@ -1934,7 +1934,7 @@
    },
    {
     "cle": "bord-cafe",
-    "titre": "La pause café",
+    "titre": "Le guichet du café",
     "region": "à bord",
     "amb": "soir",
     "lib": "Soir",
@@ -1942,7 +1942,7 @@
    },
    {
     "cle": "bord-pause",
-    "titre": "Le mange-debout",
+    "titre": "Les tabourets",
     "region": "à bord",
     "amb": "jour",
     "lib": "Jour",
@@ -1950,7 +1950,7 @@
    },
    {
     "cle": "bord-pause",
-    "titre": "Le mange-debout",
+    "titre": "Les tabourets",
     "region": "à bord",
     "amb": "soir",
     "lib": "Soir",
@@ -2588,7 +2588,7 @@
    },
    {
     "cle": "bord-cafe",
-    "titre": "La pause café",
+    "titre": "Le coffret du défibrillateur",
     "region": "à bord",
     "amb": "jour",
     "lib": "Jour",
@@ -2596,7 +2596,7 @@
    },
    {
     "cle": "bord-cafe",
-    "titre": "La pause café",
+    "titre": "Le coffret du défibrillateur",
     "region": "à bord",
     "amb": "soir",
     "lib": "Soir",
@@ -2688,7 +2688,7 @@
     "x": 81.395,
     "center": 90.74499999999999,
     "length": 18.7,
-    "porte": 84.325
+    "porte": 97.165
    },
    {
     "n": 5,
@@ -3264,7 +3264,7 @@
    },
    {
     "cle": "bord-cafe",
-    "titre": "La pause café",
+    "titre": "Le coffret du défibrillateur",
     "region": "à bord",
     "amb": "jour",
     "lib": "Jour",
@@ -3272,7 +3272,7 @@
    },
    {
     "cle": "bord-cafe",
-    "titre": "La pause café",
+    "titre": "Le coffret du défibrillateur",
     "region": "à bord",
     "amb": "soir",
     "lib": "Soir",

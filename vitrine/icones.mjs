@@ -1,4 +1,5 @@
 const dessins = {
+  paire:'<rect x="2" y="4.5" width="8" height="15" rx="1.8"/><rect x="14" y="4.5" width="8" height="15" rx="1.8"/>',
   comparaison:'<rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M12 2v20M3 16l4-4 5 5M15.5 9.5h2.5m-2.5 4H20"/>',
   lecture:'<path fill="currentColor" d="M6 4v16l13-8z"/>',
   pause:'<path stroke-width="3.3" d="M8 5v14m8-14v14"/>',

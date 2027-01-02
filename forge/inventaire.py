@@ -14,6 +14,12 @@ import tempfile
 RACINE = Path(__file__).resolve().parents[1]
 SEUIL = 99 * 1024 * 1024
 ATTENDUS = {".glb": 43, ".usdz": 44, ".blend": 13, ".mp4": 2}
+ANCIENNES = ("patrick", "argent")
+HISTORIQUE = {f"historique/{id}.{ext}" for id in ANCIENNES for ext in ("glb", "blend", "usdz")}
+INDEX_HISTORIQUE = "historique/fichiers.json"
+PRISES = ("avant", "face", "cabine", "profil", "raccord", "porte", "bar", "nuit")
+PHOTOS = {f"historique/photos/{rame}/{vue}.webp" for rame in ANCIENNES for vue in PRISES}
+MINIATURES = {f"vitrine/memoire/{rame}/{vue}.webp" for rame in ANCIENNES for vue in PRISES}
 DOSSIERS = ("glb", "usdz", "blender", "blender/studio", "films")
 ACTIF = re.compile(
     r"glb/[^./\\][^/\\]*\.glb|usdz/[^./\\][^/\\]*\.usdz|"
@@ -64,19 +70,21 @@ def encoder(donnees):
     return (texte + "\n").encode("utf-8")
 
 
-def lire(manifeste):
+def lire(manifeste, *, historique=False):
     brut = manifeste.read_bytes()
     donnees = json.loads(brut)
     if not isinstance(donnees, dict):
         raise ValueError("Objet JSON attendu dans fichiers.json")
     for cle, ligne in donnees.items():
-        if not (ACTIF.fullmatch(cle) and isinstance(ligne, dict)
+        if not ((cle in HISTORIQUE if historique else ACTIF.fullmatch(cle)) and isinstance(ligne, dict)
                 and set(ligne) == {"octets", "sha256", "publication"}
                 and type(ligne["octets"]) is int and ligne["octets"] > 0
                 and ligne["publication"] is (ligne["octets"] > SEUIL)
                 and isinstance(ligne["sha256"], str)
                 and re.fullmatch("[0-9a-f]{64}", ligne["sha256"])):
             raise ValueError(f"Entrée invalide pour {cle!r}")
+    if historique and (donnees.keys() != HISTORIQUE or any(v["publication"] for v in donnees.values())):
+        raise ValueError("Six maquettes historiques dans les limites de Git sont nécessaires.")
     if brut != encoder(donnees):
         raise ValueError("Format de fichiers.json non conforme ou clés en double")
     return donnees
@@ -95,7 +103,54 @@ def ecrire(manifeste, donnees):
             temporaire.unlink()
 
 
-def executer(racine, verifier=False, partiel=False, sans_publication=False):
+def reperer_anciennes(racine):
+    # Les tirages sont archivés à part. Seules les six maquettes entrent dans
+    # cet inventaire. Refuser les répertoires imprévus et les liens.
+    d = racine / "historique"
+    if d.is_symlink() or not d.is_dir():
+        raise ValueError("Dossier historique absent ou lié")
+    trouve = set()
+    for f in d.iterdir():
+        if f.name == ".DS_Store":
+            continue
+        if f.name == "photos" and f.is_dir() and not f.is_symlink():
+            for album in f.iterdir():
+                if album.name == ".DS_Store":
+                    continue
+                if album.is_symlink() or not album.is_dir() or album.name not in ANCIENNES:
+                    raise ValueError(f"Album historique inattendu {album.name}")
+                for photo in album.iterdir():
+                    if photo.name == ".DS_Store":
+                        continue
+                    if (photo.is_symlink() or not photo.is_file()
+                            or photo.relative_to(racine).as_posix() not in PHOTOS):
+                        raise ValueError(f"Tirage historique inattendu {photo.name}")
+            continue
+        if not f.is_file() or f.is_symlink():
+            raise ValueError("Le dossier historique ne doit contenir que des fichiers ordinaires.")
+        if f.name != "fichiers.json":
+            trouve.add(f.relative_to(racine).as_posix())
+    if trouve != HISTORIQUE:
+        raise ValueError("Fichiers historiques manquants ou inattendus " + ", ".join(sorted(trouve ^ HISTORIQUE)))
+    return {k: racine / k for k in HISTORIQUE}
+
+
+def executer(racine, verifier=False, partiel=False, sans_publication=False, historique=False):
+    if historique:
+        if partiel or sans_publication:
+            raise ValueError("Le mode historique exige les six maquettes.")
+        index = racine / INDEX_HISTORIQUE
+        valeurs = {k: empreinte(f) for k, f in reperer_anciennes(racine).items()}
+        if any(v["publication"] for v in valeurs.values()):
+            raise ValueError("Maquette historique au-delà de la taille autorisée dans Git")
+        if verifier:
+            if lire(index, historique=True) != valeurs:
+                raise ValueError("Une maquette historique a changé.")
+        else:
+            ecrire(index, valeurs)
+        print("Les six maquettes historiques ont été vérifiées." if verifier
+              else "Les six maquettes historiques ont été inventoriées.")
+        return
     manifeste = racine / "vitrine/fichiers.json"
     if manifeste.parent.is_symlink() or manifeste.is_symlink():
         raise ValueError("Lien symbolique interdit pour le manifeste")
@@ -125,6 +180,7 @@ def executer(racine, verifier=False, partiel=False, sans_publication=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--historique", action="store_true", help="traiter uniquement les deux rames historiques")
     parser.add_argument("--verifier", action="store_true", help="contrôler le manifeste sans écrire")
     parser.add_argument("--partiel", action="store_true", help="accepter une collection en préparation")
     parser.add_argument("--sans-publication", action="store_true",

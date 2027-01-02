@@ -4,7 +4,15 @@ Projet et dépôt indépendants, sans affiliation avec le groupe SNCF.
 
 ## Aujourd’hui
 
-La collection réunit cinq rames à l’échelle du mètre. Les portes et leurs marchepieds sont animés. On peut déjà explorer le poste de conduite, les salles et le bar de chaque famille, ou récupérer une voiture pour un autre projet.
+La collection INOUI réunit cinq rames à l’échelle du mètre. Les portes et leurs marchepieds sont animés. On peut déjà explorer le poste de conduite, les salles et le bar de chaque famille, ou récupérer une voiture pour un autre projet.
+
+## Les intérieurs dans la version 1.5
+
+Les cinq rames proposent 36 modèles indépendants, dont 16 salons, 10 fauteuils, cinq bars et cinq postes de conduite. Les [231 points de vue](README.md#monter-à-bord) montrent les gorges lumineuses, les liseuses, les coutures et les tablettes. La photothèque propose 130 vues d’intérieur, disponibles en paysage et en portrait.
+
+La commande **Avancer** permet de parcourir l’allée de chacun des 16 salons. Dans [la salle haute du TGV M](https://connected-mate.github.io/tgv-3d/?rame=m&espace=salon-1#volume), regardez les reflets du mobilier se déplacer sur les vitres. Vous pouvez faire une pause et partager la vue depuis la rangée de votre choix.
+
+Le guide [Voitures-bars et cabines](forge/BARS-ET-CABINES.md) réunit les plans et les photos utilisés pour chaque série. Il explique notamment l’orientation du bar sur les rames à un niveau et les différences entre le pupitre du Duplex et celui de l’Océane.
 
 ## Les intérieurs, voiture par voiture
 
@@ -12,15 +20,15 @@ Les espaces visitables montrent aujourd’hui des aménagements représentatifs.
 
 - **Accès.** Relier chaque porte à son palier, vérifier les largeurs de passage et les escaliers sur les rames à deux niveaux.
 - **Salles.** Décliner les configurations qui changent d’une voiture à l’autre, notamment les emplacements accessibles et les rangements à bagages.
-- **Matières.** Comparer les tissus, les plastiques et les reflets des baies sous la même lumière que sur les photos de référence.
+- **Variantes.** Documenter les différences de revêtement entre les voitures et les rénovations à partir de nouvelles photographies datées.
 
-## Patrick, le premier TGV Sud-Est
+## Les rames historiques
 
-La [rame 01, surnommée « Patrick »](https://www.dna.fr/fil-info/2020/02/06/sncf-patrick-le-premier-tgv-prend-sa-retraite), ouvrira la collection historique. C’est le premier TGV électrique de la famille Paris–Sud-Est. Le [prototype à turbine TGV 001](https://patrimoine.sncf.com/2024/10/31/le-premier-tgv-ne-date-pas-de-1981-mais-de-1971/) l’a précédé.
+[Patrick](https://connected-mate.github.io/tgv-3d/histoire/patrick/), la rame électrique de présérie 01, est disponible dans sa livrée orange des débuts de Paris–Lyon. Le [prototype à turbine TGV 001](https://patrimoine.sncf.com/2024/10/31/le-premier-tgv-ne-date-pas-de-1981-mais-de-1971/) l’a précédée. La seconde reconstitution présente [l’Atlantique 361 gris et bleu](https://connected-mate.github.io/tgv-3d/histoire/atlantique/) tel qu’il circulait en 1990.
 
-La première version visera la **livrée orange d’origine**. La priorité ira au profil du nez, au pare-brise et aux fanaux, puis au raccord entre la motrice et la première remorque. Viendront ensuite les bogies, la toiture, les marquages et les intérieurs d’époque.
+La [frise](https://connected-mate.github.io/tgv-3d/?mode=historique&modele=patrick#studio) permet de retrouver la même rame en livrée INOUI, comme sur [cette photo prise à Nantes le 25 novembre 2021](https://commons.wikimedia.org/wiki/File:TGV_Atlantique_n361_en_gare_de_Nantes.jpg), et de poursuivre jusqu’au TGV M. Les deux modèles d’époque sont fournis séparément avec leurs accès animés et leurs tirages 4K.
 
-Patrick n’est pas encore disponible au téléchargement. La fiche de la rame sera publiée avec les premiers fichiers vérifiés.
+Les modèles complets montrent le mobilier depuis l’extérieur. Les [photographies d’époque](forge/HISTOIRE.md) ont servi à restituer les barres d’appui, les comptoirs et les fauteuils. Pour rendre ces intérieurs visitables, il reste à retrouver les plans cotés des salles et des cabines, à préciser les équipements derrière les comptoirs et à vérifier les circulations avec les portes ouvertes.
 
 ## Suivre les ajouts
 

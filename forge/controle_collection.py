@@ -10,10 +10,12 @@ import numpy as np
 from mathutils import Vector
 
 AXES = dict(m=10, duplex=5, oceane=0, atlantique=-5, reseau=-10)
-LONGUEUR = dict(m=201.896, duplex=200.19, oceane=200.19, atlantique=237.59, reseau=200.19)
+HISTORIQUE = dict(patrick='TGV Sud-Est Patrick 01', argent='TGV Atlantique argent et bleu 361')
+LONGUEUR = dict(m=201.896, duplex=200.19, oceane=200.19, atlantique=237.59, reseau=200.19,
+                patrick=200.19, argent=237.59)
 
 
-MOBILES = dict(m=36, duplex=28, oceane=28, atlantique=40, reseau=32)
+MOBILES = dict(m=36, duplex=28, oceane=28, atlantique=40, reseau=32, patrick=32, argent=40)
 
 
 def portable(fichier):
@@ -36,7 +38,7 @@ def ouvrir(fichier):
     bpy.ops.wm.open_mainfile(filepath=str(fichier.resolve()), load_ui=True, use_scripts=False)
     s = bpy.context.scene
     assert (s.frame_start, s.frame_end, s.frame_current, s.render.fps, s.render.fps_base) == (0,300,0,25,1)
-    assert s.camera and len(bpy.data.cameras) == 3
+    assert s.camera and len(bpy.data.cameras) == (5 if fichier.stem in HISTORIQUE else 3)
     assert all(p.startswith('//') for p in bpy.utils.blend_paths())
     assert all(im.packed_file and min(im.size)>0 and im.filepath.startswith('//')
                and all(f.filepath.startswith('//') for f in im.packed_files)
@@ -72,6 +74,56 @@ def textures(doc, data):
     assert prevu == observe, (sum(prevu.values()), sum(observe.values()))
 
 
+def historique(s, code, cibles):
+    """Vérifier la composition, le service de R4 et les cadrages des deux livrées."""
+    from bpy_extras.object_utils import world_to_camera_view
+
+    assert s.name == HISTORIQUE[code] and s.camera.name == '03 · Avant'
+    assert set(s.collection.children.keys()) == {s.name, 'Points de vue'}
+    rame = bpy.data.collections[s.name]
+    assert set(rame.children.keys()) == {
+        'Motrice M1', 'Motrice M2', 'Remorques', 'Bogies et articulations', 'Accès voyageurs'}
+    voitures = MOBILES[code] // 4
+    labels = [f'R{n:02d}' for n in range(1, voitures+1)]
+    assert set(rame.children['Remorques'].children.keys()) == {
+        'Voiture ' + r + (' · Le Bar' if r == 'R04' else '') for r in labels}
+    acces = rame.children['Accès voyageurs']
+    assert set(acces.children.keys()) == {'Plateforme ' + r for r in labels}
+    corps, = (o for o in s.objects[s.name].children if o.name != 'Acces_voyageurs')
+    moteurs = [o.matrix_world.translation.x for o in corps.children if o.name.startswith('Bogie moteur')]
+    axes = (5.02, 19.02, 25.295) if code == 'patrick' else (5.10, 19.10)
+    attendu = sorted([*axes, *(LONGUEUR[code]-x for x in axes)])
+    assert np.allclose(sorted(moteurs), attendu, atol=.0001, rtol=0), moteurs
+    assert sum(o.name.startswith('Bogie porteur') for o in corps.children) == voitures + 5 - len(attendu)
+    # La porte du bar est du côté R05 pour les deux rames, à 2,93 m du pivot.
+    for r in labels:
+        plateforme = acces.children['Plateforme ' + r]
+        for cote, instant, signe in (('G', 75, -1), ('D', 225, 1)):
+            porte = cibles[plateforme.objects[f'Porte_{r}_{cote}']]
+            marche = cibles[plateforme.objects[f'Marche_{r}_{cote}']]
+            if r == 'R04':
+                assert abs(porte[0, 0] - 97.165) < .0001
+            dx = 1.197 if r < 'R04' else -1.197
+            assert np.allclose(porte[instant]-porte[0], (dx, signe*.111, 0), atol=.00005, rtol=0)
+            assert np.allclose(marche[instant]-marche[0], (0, signe*.252, 0), atol=.00005, rtol=0)
+
+    def cadre(nom, *points):
+        vue = s.collection.children['Points de vue'].objects[nom]
+        for p in points:
+            u, v, z = world_to_camera_view(s, vue, Vector(p))
+            assert .01 < u < .99 and .01 < v < .99 and vue.data.clip_start < z < vue.data.clip_end, (nom, p)
+
+    x = s.objects['Porte_R01_G'].matrix_world.translation.x
+    cadre('01 · Porte R01', (x-.59,-1.48,.78), (x+1.79,-1.59,2.81))
+    cadre('02 · Ensemble', (0,0,.2), (LONGUEUR[code],0,4))
+    cadre('03 · Avant', (0,0,1.08), (4.7,0,3.8), (21.9,-1.41,2.14))
+    if code == 'patrick':
+        cadre('04 · Voiture-bar R04', (82.75,-1.37,3.14), (88.32,-1.46,2.06))
+    else:
+        cadre('04 · Voiture-bar R04', (88.24,-1.37,3.14), (97.76,-1.48,.87))
+    cadre('05 · Profil M1', (-.094,0,.7), (22.015,0,4))
+
+
 def rame(code, source):
     s = bpy.context.scene
     assert not bpy.data.libraries
@@ -88,7 +140,7 @@ def rame(code, source):
         tete, = (o for o in col.objects if o.parent.name not in col.objects)
         assert abs(tete.matrix_world.translation.x - x) < .0001
     # Les boîtes du tube incliné bornent le chanfrein par excès.
-    if code in ('atlantique', 'reseau'):
+    if code in ('atlantique', 'reseau') or code in HISTORIQUE:
         assert all(.093 < d < .112 for d in (-min(abscisses), max(abscisses) - LONGUEUR[code]))
     else:
         assert abs(min(abscisses)) < .14 and abs(max(abscisses) - LONGUEUR[code]) < .14, (code,min(abscisses),max(abscisses))
@@ -113,6 +165,8 @@ def rame(code, source):
         assert np.linalg.norm(xyz[depart+75]-xyz[0]) > .2
         cibles[s.objects[nom]] = xyz
     assert len(cibles) == MOBILES[code]
+    if code in HISTORIQUE:
+        historique(s, code, cibles)
     for frame in range(301):
         s.frame_set(frame)
         observe = np.asarray([o.matrix_world.translation[:] for o in cibles])

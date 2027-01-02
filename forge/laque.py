@@ -7,7 +7,7 @@ import functools
 import struct
 import zlib
 import numpy as np
-from modele import LONGUEURS
+from modele import SIMPLE, LONGUEURS
 
 def png(rgb):
     """PNG avec prédicteur vertical, sans profil externe pour les cartes de données."""
@@ -132,7 +132,7 @@ def peindre(g,rame):
             a[f'TEXCOORD_{i}']=a['TEXCOORD_0']
         a['TEXCOORD_0']=g.attribut(coords(w,LONGUEURS[rame]))
         faces+=len(t)
-    famille='1n' if rame in ('atlantique','reseau') else ('m' if rame=='m' else '2n')
+    famille='1n' if rame in SIMPLE else ('m' if rame=='m' else '2n')
     sampler=g.ajouter('samplers',dict(magFilter=9729,minFilter=9987,wrapS=10497,wrapT=10497))
     etiquettes=['Teinte · dépôts de surface','Peinture · matité et métal','Laque · microrelief']
     couleur,rugosite,relief=[texture(g,sampler,n+' '+famille,donnees)

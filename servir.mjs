@@ -7,7 +7,7 @@ import { pipeline } from 'node:stream/promises'
 import { fileURLToPath } from 'node:url'
 
 const root = realpathSync(fileURLToPath(new URL('.', import.meta.url)))
-const folders = new Set(['vitrine', 'glb', 'usdz', 'blender', 'planches', 'films', 'rames'])
+const folders = new Set(['vitrine', 'glb', 'usdz', 'blender', 'planches', 'films', 'rames', 'historique', 'histoire'])
 const mime = {
   html: 'text/html; charset=utf-8', xml: 'application/xml; charset=utf-8', md: 'text/markdown; charset=utf-8',
   css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8',
@@ -28,7 +28,7 @@ function allowed(parts) {
 async function resolveFile(url) {
   const path = decodeURIComponent(url.split('?')[0])
   if (!path.startsWith('/')) return
-  const entree = path === '/' || (path.startsWith('/rames/') && path.endsWith('/'))
+  const entree = path === '/' || ((path.startsWith('/rames/') || path.startsWith('/histoire/')) && path.endsWith('/'))
   const parts = (entree ? path + 'index.html' : path).slice(1).split('/')
   if (!allowed(parts)) return
   // Vérifier aussi la destination réelle des liens symboliques.

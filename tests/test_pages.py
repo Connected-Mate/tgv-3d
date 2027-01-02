@@ -17,7 +17,7 @@ class Pages(unittest.TestCase):
     def setUpClass(cls):
         cls.collection = json.loads((RACINE / "vitrine/collection.json").read_bytes())
         cls.noms = {p.name for p in RACINE.iterdir() if p.is_file()}
-        for dossier in ("vitrine", "glb", "planches", "rames", "usdz", "blender", "forge"):
+        for dossier in ("vitrine", "glb", "planches", "rames", "histoire", "historique", "usdz", "blender", "forge"):
             cls.noms.update(p.relative_to(RACINE).as_posix() for p in (RACINE / dossier).rglob("*")
                             if p.is_file() and not p.name.startswith("."))
 
@@ -25,29 +25,36 @@ class Pages(unittest.TestCase):
         inclus = pages.choisir(self.noms, self.collection)
         locales, distantes = pages.gerer_vues(self.collection)
         planches = {n for n in self.noms if n.startswith("planches/")}
-        self.assertEqual((len(locales), len(distantes)), (410, 710))
+        self.assertEqual((len(locales), len(distantes)), (405, 715))
         self.assertEqual(locales | distantes, planches)
-        suffixes = ("-mini.webp", "-motrice.webp", "-motrice-tel.webp", "-raccord.png", "-longueur.webp")
+        suffixes = ("-mini.webp", "-motrice.webp", "-motrice-tel.webp", "-raccord.png")
         self.assertEqual(inclus & planches, {n for n in planches if n.endswith(suffixes)})
         modeles = {n for n in inclus if n.startswith("glb/") and n.endswith(".glb")}
         self.assertEqual(len(modeles), 43)
-        apercus = {f"vitrine/studio/modeles/{rame}.glb" for rame in self.collection}
+        apercus = {f"vitrine/studio/modeles/{rame}.glb" for rame in self.collection.keys() | {"patrick", "argent"}}
         self.assertEqual({n for n in inclus if n.endswith(".glb")} - modeles,
                          apercus | {"vitrine/studio/terrain/feuillu.glb"})
-        self.assertEqual({n for n in inclus if n.startswith("forge/")}, {"forge/PHOTOGRAPHIES.md"})
+        self.assertEqual({n for n in inclus if n.startswith("forge/")}, {"forge/PHOTOGRAPHIES.md", "forge/BARS-ET-CABINES.md",
+                                                                         "forge/HISTOIRE.md"})
+        self.assertEqual({n for n in inclus if n.startswith("historique/")}, {"historique/fichiers.json"})
         self.assertTrue(pages.archive.STUDIO <= inclus)
+        self.assertEqual({n for n in inclus if n.startswith("vitrine/memoire/")}, pages.inventaire.MINIATURES)
+        self.assertFalse(inclus & pages.inventaire.PHOTOS)
         self.assertEqual({n for n in inclus if n.endswith(".mp4")}, pages.archive.BOUCLES)
         self.assertLessEqual(sum((RACINE/n).stat().st_size for n in pages.archive.BOUCLES), 15_000_000)
-        self.assertEqual(sum(n.endswith(".html") for n in inclus), 7)
+        self.assertEqual(sum(n.endswith(".html") for n in inclus), 10)
+        self.assertTrue(pages.archive.HISTOIRE <= inclus)
         self.assertTrue({"index.html", "sitemap.xml", "rames/catalogue.css",
                          "vitrine/collection.json", "vitrine/fichiers.json"} <= inclus)
         self.assertNotIn("rames/textes.json", inclus)
         self.assertFalse(any(n.startswith(("usdz/", "blender/")) for n in inclus))
 
     def test_fichier_absent(self):
-        for nom in ("planches/m-studio-fond-face-mini.webp", "planches/m-studio-fond-face-tel.webp",
+        for nom in ("historique/argent.usdz", "historique/patrick.glb", "historique/fichiers.json",
+                    "vitrine/studio/modeles/argent.glb", "vitrine/studio/modeles/patrick.glb",
+                    "planches/m-studio-fond-face-mini.webp", "planches/m-studio-fond-face-tel.webp",
                     "planches/m-studio-fond-motrice.webp", "rames/tgv-m/index.html", "sitemap.xml",
-                    "glb/voie.glb", "forge/PHOTOGRAPHIES.md", "vitrine/studio/modeles/duplex.glb",
+                    "glb/voie.glb", "forge/PHOTOGRAPHIES.md", "forge/BARS-ET-CABINES.md", "vitrine/studio/modeles/duplex.glb",
                     "vitrine/studio/terrain/feuillu.glb", "vitrine/studio/panoramas/foret.hdr",
                     "vitrine/studio/panoramas/alpes.webp", "vitrine/studio/affiches/trio-mobile.webp",
                     "vitrine/studio/boucles/paysage.mp4", "vitrine/studio/boucles/vertical.mp4"):
@@ -78,6 +85,34 @@ class Pages(unittest.TestCase):
             pages.adapter_html("index.html", html, REVISION)
         with self.assertRaises(ValueError):
             pages.adapter_html("index.html", source, "main")
+
+    def test_tirages_et_modeles_historiques(self):
+        for chemin, rame in (("patrick", "patrick"), ("atlantique", "argent")):
+            nom = f"histoire/{chemin}/index.html"
+            source = (RACINE / nom).read_text(encoding="utf-8")
+            html = pages.adapter_html(nom, source, REVISION)
+            with self.subTest(rame=rame):
+                self.assertIn(f'<link rel="canonical" href="{pages.fiches.SITE}histoire/{chemin}/">', html)
+                self.assertIn(pages.fiches.CREDIT, html)
+                for ext in ("blend", "glb", "usdz"):
+                    fichier = f"historique/{rame}.{ext}"
+                    url = f"{pages.ORIGINE}{REVISION}/{fichier}"
+                    self.assertIn(f'href="../../{fichier}" download', source)
+                    self.assertIn(f'href="{url}" target="_blank" rel="noopener"', html)
+                    self.assertIn(f'"contentUrl":"{url}"', html)
+                for vue in pages.inventaire.PRISES:
+                    self.assertIn(f'src="../../vitrine/memoire/{rame}/{vue}.webp"', html)
+                    self.assertIn(f'href="{pages.ORIGINE}{REVISION}/historique/photos/{rame}/{vue}.webp"', html)
+                self.assertNotIn('href="../../historique/', html)
+                with self.assertRaises(ValueError):
+                    pages.adapter_html(nom, source.replace("avant.webp", "avant.jpg"), REVISION)
+
+    def test_les_deux_collections_restent_distinctes(self):
+        html = (RACINE / "rames/index.html").read_text(encoding="utf-8")
+        self.assertIn("Collection INOUI", html)
+        self.assertEqual(html.count('<a class="carte"'), 5)
+        self.assertIn('href="../histoire/"', html)
+        self.assertNotIn("rejoindra la collection", html)
 
     def test_liens_des_fiches(self):
         for rame in self.collection:

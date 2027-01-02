@@ -4,7 +4,7 @@ import argparse, json
 from itertools import groupby
 from math import sin,cos,pi
 import numpy as np
-from modele import Modele, TITRES, SERIES, FAMILLES
+from modele import Modele, TITRES, SERIES, FAMILLES, HISTORIQUES, SIMPLE, ATELIER_HISTORIQUE
 from decouper import extraire, JEU, arcs, rayon_baie, cassette, profondeur_sas
 from vestibule import _Atelier, vestibule
 from peinture import calibrer
@@ -137,22 +137,35 @@ def accastillage(g,d,z):
     def pastille(x,y,r,ep,mat,n=18):
         p=[sommet(v,ep) for v in disque(x,y,r,n)]
         g.plan(mat,p if s<0 else p[::-1],(0,0,-s))
-    profil([(None,coin(cx,cy,.116,.226,.025),-.0005),
-            ('r',coin(cx,cy,.114,.224,.024),.0035),
-            ('i',coin(cx,cy,.106,.216,.020),.007)],'i')
-    for signe in (-1,1):
-        pastille(cx,cy+signe*.088,.0046,.0074,'r',10)
-        pastille(cx,cy+signe*.088,.0033,.0079,'i',8)
-    profil([(None,disque(cx,cy,.044),.0068),('j',disque(cx,cy,.042),.012),
-            ('r',disque(cx,cy,.038),.014),('v',disque(cx,cy,.029),.014),
-            ('i',disque(cx,cy,.025),.017)],'j')
-    for k in (-1,1):
-        x0=cx+k*.008
-        # Deux chevrons clairs dans l'axe du coulissement.
-        for t in (1,-1):
-            points=[(x0,cy+t*.011),(x0+k*.012,cy),(x0+k*.006,cy),(x0,cy+t*.006)]
-            if k*t<0:points.reverse()
-            g.plan('b',[sommet(v,.0173) for v in (points if s>0 else points[::-1])],(0,0,-s))
+    if d['rame'] in HISTORIQUES:
+        # Platine vissée et poussoir à faible saillie. La forme exacte de la
+        # commande des années 1980 est interprétée, sans rétroéclairage vert.
+        profil([(None,coin(cx,cy,.097,.153,.009),-.0004),
+                ('r',coin(cx,cy,.096,.152,.009),.003),
+                ('i',coin(cx,cy,.089,.145,.006),.006)],'i')
+        for signe in (-1,1):
+            pastille(cx,cy+signe*.058,.0045,.0067,'r',10)
+            pastille(cx,cy+signe*.058,.003,.007,'i',8)
+        profil([(None,disque(cx,cy,.033),.0058),('j',disque(cx,cy,.031),.010),
+                ('i',disque(cx,cy,.025),.012),('r',disque(cx,cy,.021),.012),
+                ('v',disque(cx,cy,.018),.015)],'v')
+    else:
+        profil([(None,coin(cx,cy,.116,.226,.025),-.0005),
+                ('r',coin(cx,cy,.114,.224,.024),.0035),
+                ('i',coin(cx,cy,.106,.216,.020),.007)],'i')
+        for signe in (-1,1):
+            pastille(cx,cy+signe*.088,.0046,.0074,'r',10)
+            pastille(cx,cy+signe*.088,.0033,.0079,'i',8)
+        profil([(None,disque(cx,cy,.044),.0068),('j',disque(cx,cy,.042),.012),
+                ('r',disque(cx,cy,.038),.014),('v',disque(cx,cy,.029),.014),
+                ('i',disque(cx,cy,.025),.017)],'j')
+        for k in (-1,1):
+            x0=cx+k*.008
+            # Deux chevrons clairs dans l'axe du coulissement.
+            for t in (1,-1):
+                points=[(x0,cy+t*.011),(x0+k*.012,cy),(x0+k*.006,cy),(x0,cy+t*.006)]
+                if k*t<0:points.reverse()
+                g.plan('b',[sommet(v,.0173) for v in (points if s>0 else points[::-1])],(0,0,-s))
     # Plinthe découpée par morceaux pour suivre le changement de pente
     # de la tôle. Pas de grand polygone plaqué à travers le galbe.
     bas=max(d['seuil'],d['bas'])+.044
@@ -206,7 +219,11 @@ def panneau(d,source,fragments):
         points=[champ(-1,y),champ(-1,y,0),champ(1,y,0),champ(1,y)]
         surface(g,'j',*(points if (y==h)==(s>0) else points[::-1]))
     accastillage(g,d,z)
-    return list(g.livrer(FINITION))
+    finitions = FINITION
+    if d['rame'] in HISTORIQUES:
+        teinte = 'D6B275' if d['rame']=='patrick' else 'CDD0BE'
+        finitions = dict(FINITION,v=('Porte · bouton',teinte,.2,.36,0.))
+    return list(g.livrer(finitions))
 
 def cadre(d):
     x,h=d['x'],d['largeur']*.5
@@ -295,7 +312,7 @@ def palier_mobile(d):
     g.bloc('r',-h+.005,h-.005,-.004,.0002,-.12*c,.174*c)
     for t in np.arange(-.103,.167,.018):
         g.bloc('p',-h+.008,h-.008,.0002,.0018,(t-.004)*c,(t+.004)*c)
-    if d['rame'] in ('atlantique','reseau'):
+    if d['rame'] in SIMPLE:
         # La tranche de la marche repliée est grise. Seule la surface
         # antidérapante, dégagée à l'ouverture, porte la bande de sécurité.
         g.bloc('i',-h,h,-.035,.0004,.174*c,.1875*c)
@@ -319,6 +336,8 @@ def extension(d,instant):
 
 def montage(source,portes,rame):
     desc=source.doc
+    if rame in HISTORIQUES:
+        desc['asset']['generator']=ATELIER_HISTORIQUE
     assert not desc.get('animations')
     assert len(source.racines)==1
     racine=source.racines[0]
@@ -379,6 +398,6 @@ if __name__=='__main__':
     p.add_argument('source',type=Path)
     p.add_argument('ouvrants',type=Path)
     p.add_argument('sortie',type=Path)
-    p.add_argument('--rames',nargs='+',choices=FAMILLES,default=FAMILLES)
+    p.add_argument('--rames',nargs='+',choices=FAMILLES+HISTORIQUES,default=FAMILLES)
     a=p.parse_args()
     executer(a.source,a.sortie,a.ouvrants,a.rames)

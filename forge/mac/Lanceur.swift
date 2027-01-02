@@ -37,6 +37,10 @@ private enum Projet {
 private enum Page: String, CaseIterable {
     case accueil = "/"
     case volume = "/#volume"
+    case chronologie = "/?mode=historique&modele=patrick#studio"
+    case histoire = "/histoire/"
+    case patrick = "/histoire/patrick/"
+    case atlantique = "/histoire/atlantique/"
     case photos = "/#photos"
     case fichiers = "/#fichiers"
     case film = "/#film"
@@ -72,11 +76,17 @@ private final class SansRedirection: NSObject, URLSessionTaskDelegate {
         config.timeoutIntervalForResource = 4
         let session = URLSession(configuration: config, delegate: SansRedirection(), delegateQueue: nil)
         defer { session.invalidateAndCancel() }
-        let (donnees, reponse) = try await session.data(from: page.url(port))
+        let adresse = page.url(port)
+        // Les réglages du studio restent côté navigateur. Chaque fiche a son propre index.
+        let site = try Projet.trouver()
+        let index = adresse.pathComponents.dropFirst().reduce(site) {
+            $0.appendingPathComponent($1, isDirectory: true)
+        }.appendingPathComponent("index.html")
+        let (donnees, reponse) = try await session.data(from: adresse)
         guard (reponse as? HTTPURLResponse)?.statusCode == 200,
-              !donnees.isEmpty, donnees == (try Data(contentsOf: Projet.trouver().appendingPathComponent("index.html"))),
+              !donnees.isEmpty, donnees == (try Data(contentsOf: index)),
               enfant?.isRunning == true else {
-            throw Panne("Le serveur n’a pas renvoyé la page attendue.")
+            throw Panne("Le serveur n’a pas renvoyé la page attendue pour \(page.rawValue).")
         }
     }
 
@@ -158,7 +168,7 @@ private final class SansRedirection: NSObject, URLSessionTaskDelegate {
         let processus = enfant
         try await demarrer()
         guard processus === enfant, port > 0 else { throw Panne("Serveur en double.") }
-        for nom in ["blender", "usdz", "glb"] { _ = try Projet.dossier(nom) }
+        for nom in ["blender", "usdz", "glb", "historique"] { _ = try Projet.dossier(nom) }
         for page in Page.allCases {
             try await verifier(page)
             print("HTTP 200 · \(page.url(port))")
@@ -195,7 +205,9 @@ private final class SansRedirection: NSObject, URLSessionTaskDelegate {
         }
         menu.addItem(.separator())
         ajouter("Ouvrir le studio", "house", #selector(accueil), "o")
-        ajouter("Explorer les cinq TGV", "cube", #selector(volume), "3")
+        ajouter("Explorer les cinq TGV INOUI", "cube", #selector(volume), "3")
+        ajouter("Historique · de Patrick au TGV M", "clock.arrow.circlepath", #selector(chronologie), "y")
+        ajouter("Fiches de Patrick et de l’Atlantique", "book", #selector(histoire))
         ajouter("Voir les photos", "photo.on.rectangle", #selector(photos), "p")
         ajouter("Télécharger les modèles et les vidéos", "arrow.down.circle", #selector(fichiers), "f")
         ajouter("Voir le film", "film", #selector(film), "v")
@@ -204,6 +216,7 @@ private final class SansRedirection: NSObject, URLSessionTaskDelegate {
         ajouter("Blender", "folder", #selector(blender), "b")
         ajouter("USDZ", "folder", #selector(usdz), "u")
         ajouter("GLB", "folder", #selector(glb), "g")
+        ajouter("Modèles historiques", "folder", #selector(archives))
         menu.addItem(.separator())
         ajouter("Arrêter le serveur et quitter", "power", #selector(quitter), "q")
         icone.menu = menu
@@ -256,6 +269,8 @@ private final class SansRedirection: NSObject, URLSessionTaskDelegate {
 
     @objc private func accueil() { ouvrir(.accueil) }
     @objc private func volume() { ouvrir(.volume) }
+    @objc private func chronologie() { ouvrir(.chronologie) }
+    @objc private func histoire() { ouvrir(.histoire) }
     @objc private func photos() { ouvrir(.photos) }
     @objc private func fichiers() { ouvrir(.fichiers) }
     @objc private func film() { ouvrir(.film) }
@@ -263,6 +278,7 @@ private final class SansRedirection: NSObject, URLSessionTaskDelegate {
     @objc private func blender() { afficher("blender") }
     @objc private func usdz() { afficher("usdz") }
     @objc private func glb() { afficher("glb") }
+    @objc private func archives() { afficher("historique") }
 
     private func afficher(_ nom: String) {
         do {

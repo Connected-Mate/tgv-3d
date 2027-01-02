@@ -23,6 +23,23 @@ L’autre côté reste fermé. Pour isoler un seul mouvement, limiter la plage d
 
 Les modules LGV sont masqués au départ. Pour les voir, afficher les colonnes **écran** et **appareil photo** dans les filtres de l’arborescence. Activer **Voies** ou **Caténaires** avec l’écran pour la vue 3D et l’appareil photo pour le rendu. Chaque ligne reçoit cinq coupons de 48 m, à partir de X = −1,20 m. Ces deux collections sont indépendantes des rames et peuvent être supprimées de la scène.
 
+## Les deux rames historiques
+
+Les fichiers [patrick.blend](../historique/patrick.blend) et [argent.blend](../historique/argent.blend) sont autonomes. Ils gardent les mêmes unités, repères et séquences que les rames INOUI. Chacun s’ouvre seul avec l’axe de la rame à Y = 0. La voie n’est pas incluse. Le Sud-Est a 16 accès et l’Atlantique en a 20.
+
+Pour reconstruire uniquement les deux rames, se placer à la racine du dépôt. Les dossiers de sortie doivent être libres.
+
+```sh
+blender -b --factory-startup --disable-autoexec --offline-mode -t 2 \
+  --python-exit-code 1 -P forge/exporter_collection.py -- \
+  --historique --glb historique --sortie ../rames-historiques
+blender -b --factory-startup --disable-autoexec --offline-mode -t 2 \
+  --python-exit-code 1 -P forge/exporter_collection.py -- \
+  --historique --glb historique --sortie ../rames-historiques --verifier
+```
+
+Le second passage rouvre les scènes et contrôle la position des battants et des marches sur les 301 images de l’animation.
+
 ## Reconstruction
 
 Depuis le dossier `forge`, avec Blender et `zstd` dans le PATH, choisir une destination libre. La commande suivante crée les cinq rames à partir des GLB, copie les deux modules LGV et construit une flotte autonome. Omettre `--voie ../blender` pour une flotte sans modules.

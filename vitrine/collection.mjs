@@ -1,5 +1,8 @@
 import {dessin,orner} from './icones.mjs'
 import {profil} from './silhouettes.mjs'
+import {commandeAllee} from './allee.mjs'
+import {etudeAProximite,documentsDeBord} from './reperes-bord.mjs'
+import {depuisTirage,tirageProche} from './correspondances.mjs'
 
 const $=s=>document.querySelector(s)
 const $$=s=>Array.from(document.querySelectorAll(s))
@@ -31,6 +34,10 @@ const boutons=$('#rames'),plateau=$('#plateau')
 const attente=$('#chargement')
 let volume,page,nettoyage,horloge,auto=false,revision=0,annonce,survol=false
 let description='',sequence=0,attenteTexte,attenteApercu
+const allee=commandeAllee($('#allee'),()=>{
+  if(page!=='volume'||auto||vue!==0||!espace.startsWith('salon-'))return
+  if(volume?.pret&&volume.actif&&!volume.perdu&&volume.identifiant===rame.id+'-'+espace)return volume
+},()=>adresse(true),refermer)
 const etat=(el,b)=>el.setAttribute('aria-pressed',String(b))
 const cacher=(el,b)=>el.hidden=Boolean(b)
 function annoncer(texte){
@@ -45,6 +52,29 @@ function defiler(item,nav){
   if(r.left<q.left+marge||r.right>q.right-marge){
     nav.scrollLeft+=r.left+r.width*.5-q.left-q.width*.5
   }
+}
+// Conserver la vue sélectionnée dans la zone lisible, y compris après
+// une rotation de l'écran ou un changement de famille à l'étage inférieur.
+const ligneVues=$('#vues'),cadres=ligneVues.parentElement
+function presenterVues(){
+  if(!espace||!cadres.clientWidth||!ligneVues.children[vue])return
+  const marge=parseFloat(getComputedStyle(ligneVues).columnGap)||0
+  const entrees=Array.from(ligneVues.children)
+  const largeur=entrees.reduce((s,n)=>s+n.getBoundingClientRect().width,0)+marge*(entrees.length-1)
+  const etroit=largeur+32>cadres.clientWidth
+  cadres.classList.toggle('etroit',etroit)
+  for(const b of cadres.querySelectorAll('[data-angle]'))b.hidden=!etroit
+  defiler(entrees[vue],ligneVues)
+}
+new ResizeObserver(presenterVues).observe(cadres)
+document.fonts.ready.then(presenterVues)
+function angleSuivant(indice,clavier=false){
+  if(!espace||!ligneVues.childElementCount)return
+  arreter()
+  const n=ligneVues.childElementCount
+  vue=(indice+n)%n
+  changerVue(0)
+  if(clavier)ligneVues.children[vue].focus({preventScroll:true})
 }
 function adresse(fidele=false){
   const url=new URL(location.href)
@@ -92,7 +122,7 @@ function miseEnPage(){
     if(page===rubrique)lien.setAttribute('aria-current','page')
     else lien.removeAttribute('aria-current')
   }
-  $('#visite').hidden=page==='film'
+  $('#visite').hidden=page==='film'||page==='volume'&&!$('#repli').hidden
   $('#plein').hidden=!document.fullscreenEnabled
 }
 function nomPoint(){
@@ -116,10 +146,13 @@ function effacerApercu(){
 }
 function etiquettes(){
   effacerApercu()
+  allee.actualiser()
   $('#course').hidden=!!espace||point!=='porte'||auto
   const act=$('#visite')
   etat(act,auto)
-  act.title=auto?'Arrêter la visite':'Visiter automatiquement les cinq rames'
+  const aBord=page==='volume'&&espace
+  act.title=auto?'Arrêter la visite':aBord?'Parcourir les cadrages de cet espace · '+nomEspace(espace):
+    'Visiter automatiquement les cinq rames'
   act.setAttribute('aria-label',act.title)
   act.innerHTML=dessin(auto?'pause':'lecture',16)+'<span>'+(auto?'Arrêter':'Visite auto')+'</span>'
   document.body.classList.toggle('avec-fils',!espace&&options.catenaire)
@@ -130,6 +163,14 @@ function etiquettes(){
   $('#serie').textContent=espace?rame.name:rame.series
   $('#numero').textContent='Rame '+rame.number
   $('#titre').textContent=espace?nomEspace(espace):rame.name
+  const comparaison=etudeAProximite(rame.id,espace,vue)
+  const documents=$('#documents'),lien=documentsDeBord(rame,espace)
+  $a('comparer').hidden=!comparaison
+  documents.hidden=!!comparaison||!lien
+  if(!documents.hidden){
+    documents.href=lien
+    documents.setAttribute('aria-label','Références pour '+nomEspace(espace)+' · '+rame.name+' sur GitHub (nouvel onglet)')
+  }
   $('#mesures').textContent=[taille(rame.length)+' m',rame.cars+' voitures',rame.decks===1?'1 niveau':'2 niveaux'].join('   ·   ')
   const nav=$('#espaces')
   if(nav.dataset.id!==rame.id||nav.dataset.choix!==espace){
@@ -164,7 +205,7 @@ function etiquettes(){
       h.innerHTML=vues[k].map((v,i)=>`<button data-vue="${i}">${v.nom}</button>`).join('')
     }
     for(const n of h.children)etat(n,+n.dataset.vue===vue)
-    defiler(h.children[vue],h)
+    presenterVues()
   }
   for(const b of boutons.children)etat(b,b.dataset.rame===rame.id)
   defiler(boutons.querySelector('[aria-pressed=true]'),boutons)
@@ -189,6 +230,7 @@ function actualiserCourse({t,anime:lecture}){
   }
 }
 function retour(type,valeur){
+  if(type==='allee')return allee.actualiser(valeur)
   if(type==='course')return actualiserCourse(valeur)
   if(type==='manuel'){arreter();refermer();return}
   if(type==='viser'){
@@ -211,11 +253,30 @@ function retour(type,valeur){
   if(type==='indisponible'||type==='retabli'||type==='pret'){
     const echec=type==='indisponible'
     if(valeur&&echec) console.warn(String(valeur))
-    if(echec)arreter()
+    const panneau=$('#repli')
+    if(echec){
+      arreter()
+      refermer()
+      effacerApercu()
+      clearTimeout(attenteTexte)
+      attente.hidden=true
+      const photo=tirageProche(rame,espace,vue,options.soir)
+      const image=panneau.querySelector('img')
+      image.hidden=false
+      image.onerror=()=>{image.hidden=true}
+      image.alt=photo?rame.name+' · '+photo.titre+' · '+(options.soir?'Soir':'Jour'):''
+      image.src='planches/'+(photo?photo.file+'-mini':rame.id+'-studio-fond-motrice'+(innerWidth<700?'-tel':''))+'.webp'
+      panneau.querySelector('p').textContent=photo?'Aperçu fixe · 3D indisponible':'La 3D est indisponible sur cet appareil.'
+      $a('photos').textContent=photo?'Voir en HD':'Voir les photos'
+      if(photo)$('#titre').textContent=photo.titre
+    }else{
+      plateau.dataset.modele=valeur
+      if(!panneau.hidden)$('#titre').textContent=espace?nomEspace(espace):rame.name
+    }
     document.body.classList.toggle('indisponible',echec)
-    $('#repli').hidden=!echec
-    if(echec)$('#repli img').src='planches/'+rame.id+'-studio-fond-motrice'+(innerWidth<700?'-tel':'')+'.webp'
-    if(!echec)plateau.dataset.modele=valeur
+    panneau.hidden=!echec
+    if(page==='volume')$('#visite').hidden=echec
+    allee.actualiser()
   }
 }
 function refermer(){
@@ -230,6 +291,7 @@ function refermer(){
 function changerVue(duree=780) {
   etiquettes();adresse()
   if(volume?.pret)volume.vue.aller(espace?'siege':point,espace?vue:position,cote,duree)
+  allee.actualiser()
 }
 async function afficherModele(){
   etiquettes();miseEnPage()
@@ -257,6 +319,7 @@ async function afficherModele(){
     }else{
       volume.vue.aller(angle.point,angle.numero,cote,0)
       angle.ajuster()
+      allee.actualiser()
       await volume.regler(options)
     }
   }catch(e){retour('indisponible',e)}
@@ -270,9 +333,14 @@ function basculer(nav){
     $('[aria-controls="'+nav+'"]').setAttribute('aria-expanded','true')
   }
 }
-function arreter(){
+function arreter(conserverAdresse=false){
   if(!auto)return
-  clearTimeout(horloge);sequence++;auto=false;etiquettes()
+  clearTimeout(horloge);sequence++;auto=false
+  if(page==='volume'&&espace&&volume?.pret){
+    volume.vue.figerDetail()
+    if(!conserverAdresse)adresse(true)
+  }
+  etiquettes()
 }
 function adapterRame(prochain,conserver=true){
   const arriere=position===rame.cars+1
@@ -282,7 +350,10 @@ function adapterRame(prochain,conserver=true){
   vue=espace?Math.min(vue,vues[rame.id+'-'+espace].length-1):0
   position=arriere?rame.cars+1:Math.min(position,rame.cars)
   if(!conserver||point==='porte'&&!rame.caisses[position-1]?.porte){
-    position=0;point='depart';ouvert=false;arret=null;espace='';vue=0
+    // La voiture-bar d'un Duplex peut ne pas avoir de porte à quai.
+    // Dans ce cas seul le point de retour change, la visite à bord continue.
+    position=0;point='depart';ouvert=false;arret=null
+    if(!conserver){espace='';vue=0}
   }
 }
 function choisir(id,conserver=true){
@@ -358,10 +429,7 @@ function reglages(){
 function ouvrir3d(image){
   const enSalle=image.cle.startsWith('bord-')
   const cible=image.cle.replace(/^bord-/,'')
-  const salons={premiere:['salon-1',0],carre:['salon-1',1],fenetre:['salon-1',2],seconde:['salon-2',0],
-    table:['salon-2',1],bagages:['salon-2',4],porte:['salon-2',3],bar:['bar',rame.id==='m'?1:0],
-    comptoir:['bar',rame.id==='m'?0:1],cafe:['bar',3],pause:['bar',2],conduite:['poste',1],poste:['poste',0]}
-  ;[espace,vue]=enSalle?salons[cible]||['salon-1',0]:['',0]
+  ;[espace,vue]=enSalle?depuisTirage(rame,image.cle)||['salon-1',0]:['',0]
   point=({face:'nez',feux:'nez',cabine:'nez',bogie:'roues',captage:'toit',voitures:'voiture',
     baies:'voiture',porte:'porte',articulation:'raccord',parebrise:'nez',toiture:'toit',
     retour:'depart',arriere:'nez',profil:'ensemble'})[image.cle]||'depart'
@@ -369,12 +437,17 @@ function ouvrir3d(image){
   options.soir=image.amb==='soir'
   ouvert=false;arret=null;cote=1;aller('volume')
 }
-function aller(rubrique) {
+function aller(rubrique,photo=null) {
   if(page!==rubrique){
     if(page==='volume'&&volume?.pret&&volume.vue.libre)adresse(true)
     history.pushState(null,'','#'+rubrique);page=rubrique
   }
   adresse()
+  if(rubrique==='photos'&&photo){
+    const url=new URL(location.href)
+    url.searchParams.set('photo',photo.file)
+    history.replaceState(null,'',url)
+  }
   return ouvrirPage()
 }
 async function ouvrirPage(){
@@ -401,7 +474,28 @@ async function ouvrirPage(){
   nettoyage=mod[appel]({rame,rames,choisir,annoncer,ouvrir3d,position,choisirPiece})
 }
 
+// À bord, une sélection est déjà faite. Partir du regard actuel puis
+// parcourir les autres cadrages de cette maquette, sans recharger un GLB.
+function visiterEspace(){
+  if(!volume?.pret)return
+  const n=ligneVues.childElementCount
+  if(!n)return
+  const lancement=++sequence,depart=vue
+  let i=0
+  auto=true
+  etiquettes()
+  const plan=()=>{
+    if(!auto||sequence!==lancement)return
+    if(i===n||!volume.pret||document.hidden){arreter();return}
+    if(i){vue=(depart+i)%n;changerVue(0)}
+    volume.vue.detail(3650)
+    i++
+    horloge=setTimeout(plan,3970)
+  }
+  plan()
+}
 async function visiteGuidee(){
+  if(page==='volume'&&espace)return visiterEspace()
   arreter();auto=true
   let i=0
   const lancement=++sequence
@@ -432,10 +526,21 @@ async function visiteGuidee(){
   etape()
 }
 async function commande(action){
+  allee.arreter()
   if(action!=='visite')arreter()
   if(!['options','bord'].includes(action))refermer()
   if(action==='quai'){espace='';vue=0;adresse();await afficherModele();$a('bord').focus({preventScroll:true});return}
   if(action==='bord')return basculer('espaces')
+  if(action==='comparer'){
+    const demande=revision,cle=etudeAProximite(rame.id,espace,vue)
+    if(!cle||document.querySelector('dialog[open]'))return
+    try{
+      const {comparerSurPlace}=await import('./etudes.mjs')
+      if(demande!==revision||page!=='volume'||cle!==etudeAProximite(rame.id,espace,vue)||$('dialog[open]'))return
+      nettoyage=comparerSurPlace(rame,cle,annoncer,()=>{nettoyage=null})
+    }catch{annoncer('La comparaison est indisponible.')}
+    return
+  }
   if(action==='options')return basculer('options')
   if(action==='visite')return auto?arreter():visiteGuidee()
   if(action==='plein'){
@@ -444,7 +549,7 @@ async function commande(action){
     return
   }
   if(action==='recharger'){location.reload();return}
-  if(action==='photos')return aller('photos')
+  if(action==='photos')return aller('photos',tirageProche(rame,espace,vue,options.soir))
   if(action==='profil'){
     const demande=revision
     const {observerProfil}=await import('./profil.mjs')
@@ -501,11 +606,18 @@ async function commande(action){
 function entree(e){
   if(e.ctrlKey||e.metaKey||e.altKey||page!=='volume'||document.querySelector('dialog[open]'))return
   if(e.key.toLowerCase()==='l'&&!espace&&!e.target.matches('input,select')){e.preventDefault();commande('profil');return}
+  if(espace&&e.target.closest('#vues')&&['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){
+    e.preventDefault()
+    const i=+e.target.dataset.vue
+    angleSuivant(e.key==='Home'?0:e.key==='End'?-1:i+(e.key==='ArrowRight'?1:-1),true)
+    return
+  }
   const vehicule=e.target.closest('[data-position]')
   if(vehicule&&['Enter',' '].includes(e.key)){e.preventDefault();selection(+vehicule.dataset.position,true);return}
   if(e.key==='Escape'){
     if($('.menu:not([hidden])'))refermer()
     else if(auto)arreter()
+    else if(allee.arreter())return
     else if(espace){espace='';adresse();afficherModele()}
     else commande('reset')
     return
@@ -516,12 +628,13 @@ function entree(e){
   if(cmd&&!(espace&&cmd==='portes')){e.preventDefault();commande(cmd);return}
   if(e.key.startsWith('Arrow')){
     const x=(e.key==='ArrowRight')-(e.key==='ArrowLeft'),y=(e.key==='ArrowUp')-(e.key==='ArrowDown')
-    arreter();e.preventDefault()
+    allee.arreter();arreter();e.preventDefault()
     if(vehicule&&x)selection(+vehicule.dataset.position+x,true)
     else volume.vue.fleche(x,y)
   }
 }
 function cliquer(e){
+  if(!e.target.closest('#allee,#plateau'))allee.arreter()
   const element=e.target.closest('button,a,[data-position]')
   if(!e.target.closest('.ancre'))refermer()
   if(!element)return
@@ -538,7 +651,8 @@ function cliquer(e){
   if(element.closest('#rames')){arreter();choisir(id);return}
   if(element.closest('#plan')){selection(+n);return}
   if(element.id==='plein'||element.id==='visite')return commande(element.id)
-  if(element.closest('#vues')){arreter();vue=+index;changerVue(0);return}
+  if(element.dataset.angle!==undefined){angleSuivant(vue+Number(element.dataset.angle));return}
+  if(index!==undefined&&element.closest('#vues')){angleSuivant(+index);return}
   if(element.closest('#espaces')&&lieu!==undefined){
     arreter();refermer()
     espace=lieu;vue=lieu==='poste'?1:0;adresse();afficherModele();return
@@ -556,7 +670,8 @@ document.addEventListener('fullscreenchange',()=>{
 document.addEventListener('keydown',entree)
 document.addEventListener('click',cliquer)
 function historique(){
-  arreter()
+  allee.arreter(false)
+  arreter(true)
   const p=new URL(location.href).searchParams
   const photo=nomPage()==='photos'?p.get('photo'):null
   const prochain=(photo?rames.find(r=>r.images.some(i=>i.file===photo)):null)||rames.find(r=>r.id===p.get('rame'))||rame

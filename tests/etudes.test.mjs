@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
+import { casesPhoto } from '../vitrine/etudes.mjs'
 import { etudes } from '../vitrine/etudes/serie.mjs'
 
 const dossier = new URL('../vitrine/etudes/', import.meta.url)
@@ -8,9 +9,9 @@ const fiches = Object.values(etudes).flat()
 const rendu = id => id.replace(/-(\d)$/, '-etude-$1') + '.webp'
 
 // Nombre de vues extérieures puis intérieures de chaque rame.
-const vues = { m: [4, 0], reseau: [3, 3], atlantique: [3, 3], duplex: [4, 4], oceane: [6, 4] }
+const vues = { m: [4, 0], reseau: [3, 5], atlantique: [3, 3], duplex: [4, 5], oceane: [6, 4] }
 
-test('inventaire des 34 comparaisons et des 102 fichiers WebP', () => {
+test('inventaire des 37 comparaisons et des 111 fichiers WebP', () => {
   assert.deepEqual(Object.keys(etudes).sort(), Object.keys(vues).sort())
   const fichiers = []
   for (const [rame, [ext, int]] of Object.entries(vues)) {
@@ -49,6 +50,24 @@ test('sources, crédits et licences de chaque ligne de PHOTOGRAPHIES.md', () => 
   }
 })
 
+test('liens de comparaison du README et nombre de photographies créditées', () => {
+  const guide = readFileSync(new URL('../README.md', import.meta.url), 'utf8')
+  const licences = readFileSync(new URL('../LICENCES.md', import.meta.url), 'utf8')
+  const bord = fiches.filter(e => e.id.includes('-interieur-')).length
+  assert.ok(licences.includes(fiches.length + ' photographies de comparaison'))
+  assert.ok(guide.includes(fiches.length + ' photographies de référence'))
+  assert.ok(guide.includes((fiches.length - bord) + ' prises à l’extérieur et ' + bord + ' à bord'))
+  const liens = [...guide.matchAll(/\]\((https:[^()\s]*[?&]etude=[^()\s]*)\)/g)]
+  assert.ok(liens.length >= 3)
+  for (const [, lien] of liens) {
+    const { hash, searchParams } = new URL(lien)
+    const rame = searchParams.get('rame')
+    assert.equal(hash, '#photos', lien)
+    assert.equal(searchParams.has('photo'), false, lien)
+    assert.ok(etudes[rame]?.some(e => e.id === searchParams.get('etude')), lien)
+  }
+})
+
 // La publication produit des WebP simples, avec un unique bloc VP8 et son octet de bourrage éventuel.
 function dimensions(nom) {
   const b = readFileSync(new URL(nom, dossier))
@@ -63,6 +82,27 @@ function dimensions(nom) {
   assert.ok(w > 0 && h > 0 && w < 16384 && h < 16384, nom)
   return { w, h, grand: Math.max(w, h) }
 }
+
+test('les deux vues occupent la plus grande surface possible sans recadrage', () => {
+  for (const { id } of fiches) {
+    const { w, h } = dimensions(id + '.webp')
+    const ratio = w / h
+    for (const [largeur, hauteur] of [[320, 283], [568, 149], [390, 537], [768, 612], [1209, 713], [1680, 644]]) {
+      for (const paire of [false, true]) {
+        const c = casesPhoto(largeur, hauteur, ratio, paire)
+        assert.equal(c.nx * c.ny, paire ? 2 : 1)
+        assert.ok(c.largeur > 0 && c.hauteur > 0)
+        assert.ok(c.largeur * c.nx + (c.nx - 1) * c.espace <= largeur + 1e-6, id)
+        assert.ok(c.hauteur * c.ny + (c.ny - 1) * c.espace <= hauteur + 1e-6, id)
+        assert.ok(Math.abs(c.largeur / c.hauteur - ratio) < 1e-6, id)
+        const autre = paire
+          ? Math.min((largeur - (c.ny - 1) * c.espace) / c.ny, (hauteur - (c.nx - 1) * c.espace) / c.nx * ratio)
+          : Math.min(largeur, hauteur * ratio)
+        assert.ok(c.largeur + 1e-6 >= autre, id)
+      }
+    }
+  }
+})
 
 test('dimensions des photographies, miniatures et rendus, y compris les portraits', () => {
   for (const { id } of fiches) {

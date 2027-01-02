@@ -9,6 +9,18 @@ _INTENSITE = "KHR_materials_emissive_strength"
 _BLANC_M = (.045, .263, .78, .115)
 _PERLE = (.095, .274, .72, .127)
 _LAQUES = {
+    "orange tgv · flancs": (.157, .308, .605, .157),
+    "orange tgv · carénage": (.192, .425, .367, .239),
+    "gris orage · bandeau": (.249, .339, .626, .172),
+    "blanc · liséré": (.093, .306, .574, .157),
+    "aluminium · atlantique": (.537, .318, .518, .149),
+    "aluminium · bouclier inférieur": (.444, .368, .395, .191),
+    "aluminium embouti · atlantique": (.442, .395, .405, .199),
+    "bleu atlantique · bandeau": (.257, .306, .637, .152),
+    "bleu atlantique · relief": (.317, .327, .454, .18),
+    "gris anthracite · châssis": (.341, .468, .235, .271),
+    "pavillon pse · tôle pliée": (.374, .468, .187, .247),
+    "gris acier · pavillon": (.416, .463, .225, .264),
     "blanc ceramique": _BLANC_M,
     "blanc ceramique vague": _BLANC_M,
     "gris perle": _PERLE,
@@ -127,7 +139,7 @@ def _feux(mat, nom, rame):
 
 def calibrer(doc, rame):
     """Ajuste en place le JSON d'un exterieur.glb avant l'export GLB ou USD."""
-    simple = rame in ("atlantique", "reseau")
+    simple = rame in ("atlantique", "reseau", "patrick", "argent")
     # Certaines pièces du pantographe et du bogie moteur sont homonymes.
     moteurs = {
         p.get("material") for mesh in doc.get("meshes", ())

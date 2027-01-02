@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
 import {resolve,join} from 'node:path'
 import {mkdir} from 'node:fs/promises'
+import {anciennes} from '../vitrine/studio/chronologie.mjs'
 
 const {PLAYWRIGHT_PATH,CHROME_PATH,TGV_CONTROLE,WEBKIT}=process.env
 const {chromium,webkit}=createRequire(import.meta.url)(PLAYWRIGHT_PATH?resolve(PLAYWRIGHT_PATH):'playwright')
@@ -16,6 +17,8 @@ async function verifier(rame,decor,largeur,hauteur,complet,mode){
     p.on('pageerror',err=>problemes.push(err.message))
     p.setDefaultTimeout(75000)
     const url=new URL(adresse)
+    const historique=anciennes.includes(rame)
+    if(historique)url.searchParams.set('mode','historique')
     if(rame!=='trio')url.searchParams.set('modele',rame)
     if(decor!=='studio')url.searchParams.set('decor',decor)
     await p.goto(url.href,{waitUntil:'domcontentloaded'})
@@ -34,8 +37,10 @@ async function verifier(rame,decor,largeur,hauteur,complet,mode){
       await p.screenshot({path:join(TGV_CONTROLE,rame+'-'+etape+'.png')})
     }
     await preuve('avant')
+    if(historique)await activer(p.locator('#st-defiler'))
     await activer(bouton)
     await p.locator('#studio.st-discret #st-prise').waitFor({timeout:35000})
+    if(historique)assert.equal(await p.locator('#st-defiler').getAttribute('aria-pressed'),'false')
     if(mode){
       const barre=p.locator('#st-mixage')
       await barre.waitFor()
@@ -68,6 +73,11 @@ async function verifier(rame,decor,largeur,hauteur,complet,mode){
     }
     const dialogue=p.locator('#st-clip[open]')
     await dialogue.waitFor({timeout:22000})
+    if(historique){
+      assert.equal(await p.locator('#studio').getAttribute('data-modele'),rame)
+      assert.equal(await p.locator('#studio').getAttribute('data-mode'),'historique')
+      assert.equal(await p.locator('[data-jalon][aria-pressed=true]').getAttribute('data-jalon'),rame)
+    }
     const delai=(Date.now()-depart)/1000
     assert(delai>=1&&(!complet||delai>=9.65))
     await p.waitForFunction(()=>document.querySelector('#st-clip video').readyState>=2,null,{timeout:16000})
@@ -151,6 +161,8 @@ try{
   await verifier('m','foret',390,844,false)
   await verifier('duplex','studio',390,844,true,'manuel')
   await verifier('atlantique','studio',1280,720,true,'auto')
+  await verifier('patrick','studio',1280,720,true,'auto')
+  await verifier('argent','alpes',390,844,false)
   assert.deepEqual(problemes,[])
 }finally{await navigateur.close()}
 

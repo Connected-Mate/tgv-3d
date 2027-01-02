@@ -1,5 +1,5 @@
 // Exporte les images successives du vrai moteur de la vitrine à un pas de 40 ms.
-// node tests/cycle.mjs http://127.0.0.1:8000/ dossier-neuf [m,oceane,...] [--deux-cotes]
+// node tests/cycle.mjs http://127.0.0.1:8000/ dossier-neuf [m,oceane,...] [--voiture=4] [--deux-cotes]
 import {createRequire} from 'node:module'
 import {resolve,join} from 'node:path'
 import {link,mkdir,writeFile} from 'node:fs/promises'
@@ -10,7 +10,9 @@ const {chromium}=createRequire(import.meta.url)(PLAYWRIGHT_PATH?resolve(PLAYWRIG
 const [url,sortie,...args]=process.argv.slice(2)
 const deuxCotes=args.at(-1)==='--deux-cotes'
 if(deuxCotes)args.pop()
-assert.ok(args.length<=1,'Liste de rames attendue avant --deux-cotes')
+const numero=args.at(-1)?.startsWith('--voiture=')?Number(args.pop().slice('--voiture='.length)):null
+if(numero!==null)assert.ok(Number.isInteger(numero)&&numero>=1&&numero<=10,'Numéro de voiture incorrect')
+assert.ok(args.length<=1,'Liste de rames attendue avant les options')
 const [choix='m,atlantique,oceane,duplex,reseau']=args
 assert.ok(sortie&&['127.0.0.1','localhost','[::1]'].includes(new URL(url).hostname))
 await mkdir(sortie,{mode:0o700})
@@ -39,7 +41,7 @@ try{
     const dossier=join(sortie,nom)
     await mkdir(dossier)
     const nuit=['duplex','reseau'].includes(id)
-    const voiture=cote===1?1:id==='m'?3:5
+    const voiture=numero??(cote===1?1:id==='m'?3:5)
     const adresse=new URL('?rame='+id+'&voiture='+voiture+'&point=porte#volume',url)
     if(cote===-1)adresse.searchParams.set('sens','droit')
     if(nuit)adresse.searchParams.set('ambiance','nuit')

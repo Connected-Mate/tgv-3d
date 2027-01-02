@@ -4,8 +4,9 @@ import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {HDRLoader} from 'three/addons/loaders/HDRLoader.js'
 import {talus as bordure} from '../talus.mjs'
-import {talus,hauteur} from './terrain/accotements.mjs'
+import {talus,hauteur,refletDuBallast} from './terrain/accotements.mjs'
 import {lireCiel,fondDeStudio} from './plateau.mjs'
+import {futaie} from './terrain/lisiere.mjs'
 import {assise} from '../assise.mjs'
 import {coupon} from '../volume.mjs'
 
@@ -42,7 +43,8 @@ function lisiere(terrain,ciel,nom){
         float pres=abs(xpTalus.y)+relief;
         float longueur=abs(xpTalus.x)+1.2*relief;
         float horizon=smoothstep(${bord},pres);
-        float profondeur=smoothstep(18.,68.,longueur);
+        // Le déblai se poursuit sous la voie jusqu’à la motrice de queue.
+        float profondeur=pointSol.x>0.?smoothstep(239.,278.,longueur):smoothstep(50.,90.,longueur);
         float versHorizon=1.-(1.-horizon)*(1.-profondeur);
         gl_FragColor.rgb=mix(gl_FragColor.rgb,linearToOutputTexel(vec4(paysageAuLoin,1.)).rgb,versHorizon);
       `)
@@ -99,7 +101,7 @@ function assemblerVoie(source,lit){
     if(o.material.map)o.material.map.anisotropy=8
   })
   const groupe=new T.Group()
-  for(let n=lit?-2:-1;n<(lit?5:3);n++){
+  for(let n=lit?-2:-1;n<(lit?6:3);n++){
     const m=n===0?voie:voie.clone()
     m.position.x=lit?-6+48*n:1.5+96*n
     if(!lit)m.scale.z=-1
@@ -214,6 +216,7 @@ export class Exterieur{
       const k=Math.min(1,16/Math.max(.00001,d[i],d[i+1],d[i+2]))
       d[i]*=k;d[i+1]*=k;d[i+2]*=k
     }
+    if(nom==='alpes')refletDuBallast(hdr.image)
     const gen=new T.PMREMGenerator(this.rendu)
     const env=gen.fromEquirectangular(hdr)
     gen.dispose();hdr.dispose()
@@ -221,7 +224,12 @@ export class Exterieur{
     lisiere(terrain,ciel,nom)
     monde.visible=false
     monde.add(terrain,ciel)
-    if(arbre)monde.add(boisement(arbre))
+    if(arbre){
+      const bois=boisement(arbre)
+      bois.add(futaie(arbre.scene))
+      fondDeStudio(bois,this.lointain)
+      monde.add(bois)
+    }
     this.scene.add(monde)
     this.lieux.set(nom,{monde,env,ciel,terrain})
   }
@@ -246,7 +254,7 @@ export class Exterieur{
     this.scene.environmentRotation.set(0,2*Math.PI*(cfg.origine-.5),0)
     this.scene.environmentIntensity=cfg.indirect
     this.scene.background=null
-    this.scene.fog=new T.Fog(new T.Color(cfg.brume),foret?26:49,foret?117:197)
+    this.scene.fog=new T.Fog(new T.Color(cfg.brume),foret?28:40,foret?222:316)
     this.rendu.toneMappingExposure=cfg.eclat
   }
   actualiser(camera){

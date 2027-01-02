@@ -192,12 +192,18 @@ export function fondDeStudio(groupe,lointain){
           vec3 cielDuStudio=linearToOutputTexel(vec4(horizon(axeVue),1.)).rgb;
           gl_FragColor.rgb=mix(gl_FragColor.rgb,cielDuStudio,smoothstep(25.,83.,vFogDepth));
         #elif defined(USE_FOG)
-          // La lumière diffuse à l’horizon provient du même rayon que le
-          // panorama. La voie disparaît dans la prairie, pas dans du blanc.
-          if(vFogDepth>fogNear){
-            vec3 dirCiel=normalize(-vViewPosition*mat3(viewMatrix));
-            vec3 fondPaysage=linearToOutputTexel(vec4(paysage(dirCiel),1.)).rgb;
-            gl_FragColor.rgb=mix(gl_FragColor.rgb,fondPaysage,smoothstep(fogNear,fogFar,vFogDepth));
+          // L’air diffuse une teinte uniforme. Les détails du panorama
+          // n’interviennent qu’au lointain, quand la voie se perd de vue.
+          {
+            float profondeurAir=smoothstep(fogNear,fogFar,vFogDepth);
+            gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,.46*profondeurAir);
+            vec3 axeVoie=-vViewPosition*mat3(viewMatrix);
+            float abscissePlateau=axeVoie.x+cameraPosition.x;
+            if(abscissePlateau>239. || abscissePlateau< -50.){
+              float portee=abscissePlateau>0.?smoothstep(239.,278.,abscissePlateau):smoothstep(50.,90.,-abscissePlateau);
+              vec3 fondPaysage=linearToOutputTexel(vec4(paysage(normalize(axeVoie)),1.)).rgb;
+              gl_FragColor.rgb=mix(gl_FragColor.rgb,fondPaysage,portee);
+            }
           }
         #endif
       `)

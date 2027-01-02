@@ -4,6 +4,7 @@ Les sommets d'intersection interpolent toutes les propriétés d'origine. Le mai
 situé hors des baies est réemployé, sans passer par une approximation volumique.
 """
 import numpy as np
+from modele import SIMPLE
 from collections import defaultdict
 from math import cos,sin,pi
 
@@ -134,7 +135,7 @@ def espaces(paires):
     for paire in paires:
         a=paire[0]
         x,h=a['x'],a['largeur']*.5
-        simple=a['rame'] in ('atlantique','reseau')
+        simple=a['rame'] in SIMPLE
         y=max(a['seuil'],a['bas'])
         pas=1 if a['courseX']>0 else -1
         z=profondeur_sas(a)

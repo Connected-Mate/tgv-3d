@@ -1,5 +1,5 @@
 const depot = 'Connected-Mate/tgv-3d'
-const sha = document.documentElement.dataset.revision
+const sha = globalThis.document?.documentElement?.dataset?.revision
 
 // Seul l’artefact Pages reçoit la révision Git de ses fichiers distants.
 export const revision = /^[0-9a-f]{40}$/i.test(sha) ? sha : ''

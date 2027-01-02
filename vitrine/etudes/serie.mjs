@@ -101,6 +101,26 @@ export const etudes = {
       "source": "https://commons.wikimedia.org/wiki/File:TGV_R%C3%A9seau_Lacroix_-_1%C3%A8re_classe_-_Int%C3%A9rieur_(2).jpg",
       "license": "CC0 1.0",
       "terms": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "reseau-interieur-4",
+      "titre": "Au guichet du bar",
+      "note": "Le 2 juin 2025, sur Paris–Strasbourg, le coffret vert du défibrillateur se trouve sous le panneau de retrait des commandes. Le numéro de rame n’est pas indiqué.",
+      "title": "Comptoir du bar sur Paris–Strasbourg en 2025",
+      "author": "Smiley.toerist",
+      "source": "https://commons.wikimedia.org/wiki/File:Bar_TGV_Paris_Strasbourg_2025.jpg",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "reseau-interieur-5",
+      "titre": "Les dix places du bar",
+      "note": "En 2015, le coffret vert est à mi-hauteur, sous un bandeau cuivré. La maquette reprend le guichet photographié en 2025, avec son enseigne bleue et le coffret plus bas. Le rideau est relevé dans la visite.",
+      "title": "Places assises dans une voiture-bar Lacroix",
+      "author": "Maurits90",
+      "source": "https://commons.wikimedia.org/wiki/File:TGV_Lacroix_bar_carriage.JPG",
+      "license": "CC0 1.0",
+      "terms": "https://creativecommons.org/publicdomain/zero/1.0/"
     }
   ],
   "atlantique": [
@@ -157,7 +177,7 @@ export const etudes = {
     {
       "id": "atlantique-interieur-3",
       "titre": "Au comptoir de la voiture-bar",
-      "note": "Le rideau du bar est baissé sur la photo, la maquette laisse voir les étagères du comptoir.",
+      "note": "Pour cette vue, le rideau est baissé. Le coffret, les tables décalées et le quai sont reconstitués d’après la photo. Dans la visite, le bar reste ouvert.",
       "title": "Voiture-bar · TGV Atlantique",
       "author": "Florian Pépellin",
       "source": "https://commons.wikimedia.org/wiki/File:Int%C3%A9rieur_Voiture_Bar_TGV_Atlantique_(juin_2023).JPG",
@@ -239,10 +259,20 @@ export const etudes = {
     {
       "id": "duplex-interieur-4",
       "titre": "L’allée de seconde à l’étage",
-      "note": "À l’étage, la lumière du jour entre par les fenêtres que la photo montre dans la pénombre.",
+      "note": "À l’étage, les vitres reflètent le haut des sièges. Le quai couvert restitue la pénombre de la photo.",
       "title": "Seconde en salle haute, dos des sièges et filets",
       "author": "Clicsouris",
       "source": "https://commons.wikimedia.org/wiki/File:TGV_Duplex_2e_classe_salle_haute_01.jpg",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "id": "duplex-interieur-5",
+      "titre": "La voûte du bar",
+      "note": "Sur cette vue de 2015, suivez le bord ondulé des tablettes jusqu’au comptoir. Des appliques rouges et bleues ponctuent la voûte entre les arceaux.",
+      "title": "Voûte bleue de la voiture-bar du Duplex",
+      "author": "Rsa",
+      "source": "https://commons.wikimedia.org/wiki/File:TGV_duplex_Bar_20150808.jpg",
       "license": "CC BY-SA 3.0",
       "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
     }
@@ -341,7 +371,7 @@ export const etudes = {
     {
       "id": "oceane-interieur-4",
       "titre": "Une place à gauche, deux à droite",
-      "note": "Au premier plan à droite, les accoudoirs du milieu sont baissés sur la photo et relevés en 3D.",
+      "note": "Au premier plan à droite, les accoudoirs centraux sont baissés sur la photo et relevés en 3D. La maquette reprend les têtières à liserés rouges visibles sur les autres vues de Première.",
       "title": "Les rangées de première vues du couloir",
       "author": "Métroën",
       "source": "https://commons.wikimedia.org/wiki/File:TGV_Euroduplex_Oc%C3%A9ane_-_1%C3%A8re_classe_-_Salle_haute_(2).jpg",

@@ -67,7 +67,7 @@ final class RecetteMaquettes: NSObject, WKNavigationDelegate {
             catch { print("Échec du nettoyage · \(error)"); exit(1) }
         }
         if let erreur { print("Échec WebKit · \(etape) · \(erreur)"); exit(1) }
-        print("WebKit validé · 5 rames × 2 formats · portes, cabines, profils, albums et fichiers")
+        print("WebKit validé · 2 rames historiques et 5 INOUI × 2 formats · portes, cabines, profils, albums et fichiers")
         exit(0)
     }
 
@@ -124,6 +124,7 @@ final class RecetteMaquettes: NSObject, WKNavigationDelegate {
             fenetre.orderBack(nil)
             charge = false
             web.load(URLRequest(url: racine))
+            try await historique(nom)
             try await studio(nom)
             try await verifier("""
                 innerWidth === \(largeur) && innerHeight === \(hauteur) &&
@@ -136,6 +137,48 @@ final class RecetteMaquettes: NSObject, WKNavigationDelegate {
                 fflush(stdout)
             }
         }
+    }
+
+    private func historique(_ format: String) async throws {
+        etape = format + " · passage d’INOUI à la frise"
+        try await verifier("""
+            q('#studio.st-pret[data-mode=inoui][data-modele=trio]') &&
+            cliquer('.st-modes [data-mode=historique]')
+            """)
+        try await verifier("""
+            q('#studio.st-pret[data-mode=historique][data-modele=patrick]') &&
+            param('mode')==='historique' && param('modele')==='patrick' &&
+            q('[data-jalon=patrick][aria-pressed=true]') && q('#st-raccord[hidden]') &&
+            Array.from(document.querySelectorAll('[data-jalon] time')).map(e=>e.textContent).join() ===
+            '1981,1989,1992,1996,2016,2021,2026' && cliquer('[data-page-st=volume]')
+            """)
+        for id in ["patrick", "argent"] {
+            etape = format + " · \(id) · accès et marchepieds"
+            if id == "argent" { try await verifier("cliquer('[data-ancien=argent]')") }
+            try await verifier("""
+                location.hash === '#patrimoine' && param('modele') === '\(id)' &&
+                q('#ph-volume[data-modele=\(id)][aria-busy=false] canvas[data-mouvement=non]') &&
+                q('[data-ancien=\(id)][aria-pressed=true]') && cliquer('[data-ph=ouvrir]')
+                """)
+            try await verifier("""
+                q('#ph-volume canvas[data-pose=porte][data-mouvement=non][data-porte="2.400"]') &&
+                param('portes') === 'ouvertes' && cliquer('[data-ph=ouvrir]')
+                """)
+            try await verifier("q('#ph-volume canvas[data-mouvement=non][data-porte=\"0.000\"]') && !param('portes')")
+        }
+        etape = format + " · retour à la frise puis au trio"
+        try await verifier("cliquer('#patrimoine .ph-retour')")
+        try await verifier("""
+            q('#studio.st-pret[data-mode=historique][data-modele=argent]') &&
+            q('[data-jalon=argent][aria-pressed=true]') && q('#st-raccord[hidden]') &&
+            cliquer('.st-modes [data-mode=inoui]')
+            """)
+        try await verifier("""
+            q('#studio.st-pret[data-mode=inoui][data-modele=trio]') && q('#st-raccord[hidden]') &&
+            !param('mode') && !param('modele')
+            """)
+        print("OK · \(format) · frise, Patrick et Atlantique, ouverture et fermeture, retour au trio")
+        fflush(stdout)
     }
 
     private func studio(_ format: String) async throws {
@@ -376,6 +419,15 @@ final class RecetteMaquettes: NSObject, WKNavigationDelegate {
             q('#etude .ep-seuil').getAttribute('aria-valuenow') === '100' &&
             Math.abs(q('.ep-reel').getBoundingClientRect().width - q('.ep-modele').getBoundingClientRect().width) < 1
             """)
+        try await clic("#etude [data-etude=paire]")
+        try await verifier("""
+            q('#etude [data-etude=paire][aria-pressed=true]') &&
+            !q('#etude .ep-seuil').getClientRects().length &&
+            ['.ep-portion','.ep-calque'].every(s=>q(s).getBoundingClientRect().width>90 && getComputedStyle(q(s)).clipPath==='none') &&
+            q('#etude [data-etude=reset]').textContent === '150 %'
+            """)
+        try await clic("#etude [data-etude=paire]")
+        try await verifier("q('#etude [data-etude=paire][aria-pressed=false]') && q('#etude .ep-seuil').getClientRects().length>0")
         try await clic("#etude [data-etude=fermer]")
         try await verifier("!q('#etude[open]') && !param('etude')")
 

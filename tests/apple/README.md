@@ -2,11 +2,16 @@
 
 Il faut les outils de développement Apple avec Swift et une session qui donne accès à Metal. Les lots `salon`, `comparaison` et `tout` demandent aussi `usdrecord` avec Storm.
 
-Depuis la racine du dépôt, lancer le contrôle complet ou seulement celui des portes.
+Pour contrôler les intérieurs, lancer `python3 -B tests/apple/interieurs.py ../controle-interieurs` depuis la racine du dépôt. Prévoir un répertoire de sortie neuf. Le script charge les 36 maquettes dans SceneKit et réutilise les coordonnées des cadrages du site. L’option `--toutes-les-vues` produit les 231 images. Ces épreuves vérifient la géométrie et les textures avec un éclairage fixe. La visite web emploie son propre éclairage et calcule les reflets des fenêtres en temps réel.
+
+Le contrôle du relief compare chaque carte de normales du fichier Apple avec sa source glTF, en tenant compte de son intensité. Avec NumPy, OpenImageIO et les modules Python d’OpenUSD, exécuter `python3 -B tests/apple/normales.py usdz/*-*.usdz` depuis la racine du dépôt. Le script signale une perte de relief ou un écart d’orientation de 0,4° ou plus.
+
+Depuis la racine du dépôt, lancer le contrôle complet ou choisir les portes INOUI ou les deux rames historiques.
 
 ```zsh
 zsh -f tests/apple/controle.zsh usdz "${TMPDIR:-/tmp}/tgv-apple-$$" tout
 zsh -f tests/apple/controle.zsh usdz "${TMPDIR:-/tmp}/tgv-portes-$$" portes
+zsh -f tests/apple/controle.zsh historique "${TMPDIR:-/tmp}/tgv-histoire-$$" historique
 ```
 
 Les arguments indiquent le répertoire des modèles, le dossier de sortie à créer et le lot. Pour relancer dans le même terminal, choisir un autre nom de sortie. Le script affiche le chemin des images et supprime ses fichiers de travail à la sortie. Un échec peut laisser des planches partielles.
@@ -15,9 +20,10 @@ Les arguments indiquent le répertoire des modèles, le dossier de sortie à cr�
 | --- | --- |
 | `nez` | `nez.png` présente les faces avant de l’Atlantique 361 et du M 1005. Vérifier les contours et les marquages. |
 | `salon` | `salon.png` montre la première classe Atlantique. Comparer les motifs et le relief du fauteuil dans `assise.png`. |
-| `portes` | `portes.png` montre la première plateforme de l’Atlantique et du M, à gauche (+Z) puis à droite (−Z) pour chaque rame. Lire de haut en bas et contrôler le dégagement de la baie et la sortie du marchepied. |
+| `portes` | `portes.png` montre la première plateforme de l’Atlantique et du M, puis la porte de service de la voiture-bar de l’Atlantique, à gauche (+Z) et à droite (−Z) pour chaque paire. Lire de haut en bas et contrôler le dégagement de la baie et la sortie du marchepied. |
+| `historique` | `nez.png` présente Patrick et la rame 361 dans leurs couleurs d’origine. Les huit colonnes de `portes.png` montrent les accès de première et les deux voitures-bars de part et d’autre du train. |
 | `comparaison` | `comparaison.png` présente la porte fermée de l’Atlantique avec Storm et SceneKit. Comparer le vitrage et les joints. |
-| `tout` | Les quatre lots. |
+| `tout` | Les quatre lots INOUI. Les deux rames du dossier `historique` se testent séparément. |
 
 À 25 images par seconde, les cinq lignes correspondent aux images 0, 75, 150, 225 et 300 du fichier. Les deux côtés doivent être fermés à 0, 6 et 12 s. À 3 s, seule la gauche doit être ouverte. À 9 s, seule la droite doit être ouverte.
 

@@ -59,7 +59,7 @@ def _plan(uv, ilots, pixels):
     taille = np.ceil(fin * densite).astype(int) - origine + 8
     ordre = np.argsort(-taille[:, 1], kind='stable')
     cote = np.sqrt(taille.prod(1).sum())
-    meilleur = np.inf
+    meilleur = (True, np.inf)
     for largeur in np.linspace(.7 * cote, 1.7 * cote, 15):
         largeur = max(taille[:, 0].max(), int(largeur))
         proposition = np.empty_like(taille)
@@ -74,7 +74,10 @@ def _plan(uv, ilots, pixels):
             x += w
             ligne = max(ligne, h)
         w, h = (proposition + taille).max(0)
-        cout = w * h + .05 * max(w, h)**2 + 10 * max(0, max(w, h) - 4096)**2
+        # Priorité aux agencements lisibles sans réduction sur les appareils
+        # limités à 4096 px. À densité égale, conserver tout le tissu.
+        grand = max(w, h)
+        cout = (grand > 4096, w * h + .05 * grand**2 + 10 * max(0, grand - 4096)**2)
         if cout < meilleur:
             meilleur, place = cout, proposition
     return densite, origine, taille, place

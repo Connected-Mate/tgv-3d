@@ -19,6 +19,8 @@ test('vitrine locale, types de médias et lecture partielle', { timeout: 15000 }
   const files = {
     'index.html': 'text/html', 'README.md': 'text/markdown', 'sitemap.xml':'application/xml',
     'rames/index.html':'text/html', 'rames/tgv-m/index.html':'text/html',
+    'histoire/index.html':'text/html', 'histoire/patrick/index.html':'text/html',
+    'historique/argent.glb':'model/gltf-binary', 'historique/photos/patrick/avant.webp':'image/webp',
     'vitrine/lib/module.mjs': 'text/javascript', 'vitrine/police.woff2': 'font/woff2',
     'vitrine/ciel.hdr': 'image/vnd.radiance', 'glb/Étage 1.glb': 'model/gltf-binary',
     'usdz/train.usdz': 'model/vnd.usdz+zip', 'blender/train.blend': 'application/octet-stream',
@@ -55,7 +57,7 @@ test('vitrine locale, types de médias et lecture partielle', { timeout: 15000 }
     assert.ok(tag)
     assert.equal((await get(media, { headers: { 'If-None-Match': tag } })).status, 304)
   }
-  for (const chemin of ['rames/', 'rames/tgv-m/', 'rames/tgv-m/?src=test']) {
+  for (const chemin of ['rames/', 'rames/tgv-m/', 'rames/tgv-m/?src=test', 'histoire/', 'histoire/patrick/']) {
     assert.equal((await get(chemin)).status, 200, chemin)
   }
   assert.equal((await get(media, { headers: { Range: 'bytes=10-' } })).status, 416)

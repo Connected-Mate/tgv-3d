@@ -24,20 +24,28 @@ async function essai(mobile){
     assert.equal(u.searchParams.get('modele')||'trio',id)
     assert.equal(u.searchParams.get('decor')||'studio',decor)
   }
-  async function retenir(id,actions,echec=false){
-    const motif='**/vitrine/studio/modeles/'+id+'.glb'
+  async function retenir(id,actions,echec=false,choisir=suivant){
+    const motif=url=>url.pathname.endsWith('/vitrine/studio/modeles/'+id+'.glb')
     let ouvre
     const feu=new Promise(ok=>{ouvre=ok})
-    await p.route(motif,async route=>{
-      await feu
-      return echec?route.abort('failed'):route.continue()
-    },{times:1})
+    // Deux GLB peuvent être retardés simultanément. Conserver le motif
+    // du premier jusqu’à la fin de sa réponse, même si le second arrive.
+    let reponse
+    const retarder=route=>{
+      reponse=feu.then(()=>echec?route.abort('failed'):route.continue())
+      return reponse
+    }
+    await p.route(motif,retarder)
     try{
-      const demande=p.waitForRequest(motif)
-      await suivant()
+      const demande=p.waitForRequest(r=>motif(new URL(r.url())))
+      await choisir()
       await demande
       await actions()
-    }finally{ouvre()}
+    }finally{
+      ouvre()
+      await reponse
+      await p.unroute(motif,retarder)
+    }
   }
   try{
     await p.goto(adresse.href,{waitUntil:'domcontentloaded'})
@@ -90,8 +98,37 @@ async function essai(mobile){
     await volume('reseau')
     assert(await p.locator('#studio:not(.st-discret)').isVisible(),'Démarrage après une nouvelle sélection')
     assert(await p.locator('#st-wait').isHidden())
+    // Partir du trio, demander Patrick puis l’Atlantique avant la première
+    // réponse. La rame orange arrive pendant la prise de la 361 gris et bleu.
+    await agir('[data-s=retour]')
+    await volume('trio')
+    const historique=()=>agir('.st-modes [data-mode=historique]')
+    await retenir('patrick',async()=>{
+      await retenir('argent',()=>capture?filmer():agir('#st-tour'))
+      await volume('argent')
+      await p.locator(capture?'#st-prise':'#studio.st-discret').waitFor()
+    },false,historique)
+    await p.waitForLoadState('networkidle')
+    await volume('argent')
+    assert.equal(await p.locator('#studio').getAttribute('data-mode'),'historique')
+    if(capture){
+      await p.waitForTimeout(1000)
+      if(await p.locator('#st-prise').isVisible())await agir('#st-prise')
+      const lien=p.locator('#st-clip[open] a[download]')
+      await lien.waitFor()
+      assert.match(await lien.getAttribute('download'),/^tgv-3d-argent-studio\.(webm|mp4)$/)
+      assert.match(await p.locator('#st-tirage').textContent(),/Gris et bleu · Rame 361/)
+      await p.keyboard.press('Escape')
+      await p.locator('#st-clip').waitFor({state:'hidden'})
+    }else await p.keyboard.press('Escape')
+    await agir('.st-modes [data-mode=inoui]')
+    await volume('trio')
+    await p.goBack()
+    await volume('argent')
+    assert.equal(await p.locator('#st-defiler').getAttribute('aria-pressed'),'false')
+    assert(await p.locator('#studio:not(.st-discret)').isVisible(),'Prise redémarrée au retour sur la frise')
     assert.deepEqual(erreurs,[])
-    console.log(mobile?'Mobile':'Ordinateur',capture?'· prise Océane en forêt':'· travelling Océane en forêt','· flèches rapides, annulation et nouvel essai vérifiés')
+    console.log(mobile?'Mobile':'Ordinateur',capture?'· prise Océane en forêt':'· travelling Océane en forêt','· flèches rapides, annulation, nouvel essai et retour sur la 361 vérifiés')
   }finally{await p.close()}
 }
 try{

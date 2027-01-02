@@ -70,7 +70,9 @@ def primitives(fichier):
 # Les champs courseX, courseZ et profondeur sont des propositions visuelles.
 # Les cotes de peau sont lues dans les GLB, dans le repère monde, en mètres.
 SERIES = dict(m='M', duplex='2N', oceane='2N', reseau='1N', atlantique='1N')
-NB = dict(m=9, duplex=8, oceane=8, reseau=8, atlantique=10)
+HISTORIQUES = ('patrick','argent')
+NB = dict(m=9, duplex=8, oceane=8, reseau=8, atlantique=10, patrick=8, argent=10)
+LETTRES = {'Marquage · Ancienne classe 1','Marquage · Ancienne classe 2','Marquage · Ancien bar'}
 PEAU = {'M':'Frenchberry','2N':'Finition · FFFFFF','1N':'Finition · FFFFFF'}
 MATERIAUX = {
     'M': {'Frenchberry', 'Joints', 'Carbone','Inox','Email Vitre','Baie Inoui',
@@ -116,7 +118,11 @@ def jeu_transversal(pieces, porte):
     return round(float(interieur-obstacle),6)
 
 def releve(rame, source=ASSEMBLAGES):
-    serie = SERIES[rame]
+    ancien = rame in HISTORIQUES
+    serie = '1N' if ancien else SERIES[rame]
+    selection = MATERIAUX[serie] | {DOUBLURE}
+    if ancien:
+        selection = selection | LETTRES
     pieces = [(i,j,n,v,f,v[:,0].min(),v[:,0].max()) for i,j,n,v,f in primitives(source/rame/'exterieur.glb')
               ]
     seuils = sorted([(round(float((v[:,0].min()+v[:,0].max())*.5),4),v)
@@ -125,7 +131,7 @@ def releve(rame, source=ASSEMBLAGES):
     assert len(voitures)==len(seuils)
     for num,(x,seuil) in zip(voitures,seuils):
         locales = [(i,j,n,v[f]) for i,j,n,v,f,a,b in pieces if a<=x+.695 and b>=x-.695
-                   and n in MATERIAUX[serie] | {DOUBLURE}]
+                   and n in selection]
         for s in (-1,1):
             mobiles,doublure,peau,verre = [],[],[],[]
             for i,j,n,p in locales:
@@ -171,7 +177,11 @@ def releve(rame, source=ASSEMBLAGES):
             profil = [[y,valeur(s*z)] for y,z in sorted(profil.items())]
             z = np.interp((bas+haut)*.5,*np.array(profil).T)
             # Accès orientés selon la position des verrouillages et du rail.
-            sens = 1 if (serie=='M' and num<=2) or (serie=='2N' and num<=3) or (serie=='1N' and num<=4) else -1
+            # Sur Atlantique, le sas de la voiture-bar est du côté de la V5.
+            # Sur Réseau il jouxte la V3 et le vantail file vers la V5.
+            derniere_vers_queue = {'m': 2, 'duplex': 3, 'oceane': 3, 'atlantique': 3, 'reseau': 4,
+                                    'patrick': 3, 'argent': 3}
+            sens = 1 if num <= derniere_vers_queue[rame] else -1
             course = {'M':1.365,'2N':.92,'1N':1.197}[serie]
             sortie = {'M':.112,'2N':.155,'1N':.111}[serie]
             # Le bord du vantail doit rester sur la même caisse.
@@ -180,12 +190,22 @@ def releve(rame, source=ASSEMBLAGES):
             elif serie == '2N':
                 bord = 3.815
             else:
-                bord = 21.845-(6.03 if rame=='atlantique' else 5.95) if num in (1, NB[rame]) else 18.70-2.93
+                bord = 21.845-(6.03 if rame in ('atlantique','argent') else 5.95) if num in (1, NB[rame]) else 18.70-2.93
             libre = bord-largeur*.5-course
             assert libre>.2
             # Contrôles destinés à détecter une modification des regroupements.
             compte = sum(g[3] for g in mobiles),sum(g[3] for g in doublure)
             attendus = {'M':[(3728,80),(3730,80)],'2N':[(1518,160)],'1N':[(1578,208)]}
+            # Le portillon de service n'a pas la sous-couche rouge
+            # des portes voyageurs (170 triangles par vantail 1N).
+            if serie == '1N' and num == 4:
+                attendus['1N'] = [(1408,208)]
+            # Vantail historique sans sous-couche rouge, avec le chiffre
+            # de classe ou l'inscription BAR peint sur deux triangles.
+            if ancien:
+                # La découpe de la baie étroite dans les aplats de couleur
+                # change avec le sens de coulissement, au raccord R3/R4.
+                attendus['1N'] = [(1380 if num<=3 else 1396,208)]
             if compte not in attendus[serie]:
                 raise ValueError(f"{rame} R{num} Z{s:+d} : décompte inattendu {compte}")
             porte = dict(rame=rame,voiture=num,cote=s,x=x,largeur=valeur(largeur),
@@ -206,9 +226,14 @@ def main():
     parser.add_argument('--un-niveau', type=Path, help='Répertoire de remplacement Réseau et Atlantique')
     parser.add_argument('--sortie', type=Path, default=DOSSIER/'ouvrants.json',
                         help='Relevé à écrire (forge/ouvrants.json par défaut)')
+    parser.add_argument('--historique',action='store_true',
+                        help='Ne traiter que le Sud-Est et l’Atlantique gris et bleu')
     args = parser.parse_args()
+    if args.historique and args.sortie.resolve() == (DOSSIER/'ouvrants.json').resolve():
+        parser.error('Prévoir un relevé distinct avec --sortie pour les rames historiques.')
     portes = []
-    for rame,serie in SERIES.items():
+    rames = dict.fromkeys(HISTORIQUES, '1N') if args.historique else SERIES
+    for rame,serie in rames.items():
         source = args.un_niveau if serie=='1N' and args.un_niveau else args.source
         fichier = source / rame / 'exterieur.glb'
         if not fichier.is_file():

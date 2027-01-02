@@ -2,13 +2,13 @@
 import {createRequire} from 'node:module'
 import {resolve} from 'node:path'
 import assert from 'node:assert/strict'
+import {etudes} from '../vitrine/etudes/serie.mjs'
 
 const {PLAYWRIGHT_PATH,CHROME_PATH}=process.env
 const {chromium}=createRequire(import.meta.url)(PLAYWRIGHT_PATH?resolve(PLAYWRIGHT_PATH):'playwright')
 const url=new URL(process.argv[2]||'http://127.0.0.1:48923/')
 url.hash='photos'
 for(const cle of ['photo','etude'])url.searchParams.delete(cle)
-const inventaire={m:[4,0],atlantique:[3,3],reseau:[3,3],duplex:[4,4],oceane:[6,4]}
 const erreurs=[]
 
 async function verifier(page,id){
@@ -32,8 +32,12 @@ async function verifier(page,id){
       await photo.evaluate(img=>img.decode())
       assert.ok(await photo.evaluate(img=>img.naturalWidth>0&&img.currentSrc===img.src),diagnostic+' '+nom)
     }
-    assert.match(await boite.locator('.ep-source').getAttribute('href'),/^https?:\/\//,diagnostic)
-    assert.ok((await boite.locator('.ep-droits').innerText()).trim(),diagnostic+' licence')
+    const fiche=etudes[id].find(e=>e.id===cle)
+    const credit=await boite.evaluate(d=>['.ep-source','.ep-droits'].map(s=>{
+      const a=d.querySelector(s)
+      return [a.textContent.trim(),a.getAttribute('href')]
+    }))
+    assert.deepEqual(credit,[[fiche.author,fiche.source],[fiche.license,fiche.terms]],diagnostic+' attribution')
     assert.ok((await boite.locator('.ep-rendu[download]').getAttribute('href')).endsWith('/'+rendu),diagnostic)
     const coupes=await boite.evaluate(d=>{
       const elements=[d,...d.querySelectorAll('button:not([data-cliche]),a')]
@@ -53,8 +57,7 @@ async function verifier(page,id){
   await boite.waitFor()
   await page.evaluate(()=>document.fonts.ready)
   const cles=await boite.locator('button[data-cliche]').evaluateAll(bs=>bs.map(b=>b.dataset.cliche))
-  const attendues=inventaire[id].flatMap((n,i)=>Array.from({length:n},(_,j)=>id+(i?'-interieur-':'-')+(j+1)))
-  assert.deepEqual([...cles].sort(),attendues.sort(),contexte)
+  assert.deepEqual(cles,etudes[id].map(e=>e.id),contexte)
   await paire(cles[0])
   assert.equal(await position(),50,contexte)
   if(width===390||width===568){
@@ -168,7 +171,10 @@ try{
     const page=await navigateur.newPage({viewport:{width,height},hasTouch:true,reducedMotion:'reduce'})
     page.setDefaultTimeout(15000)
     page.on('pageerror',e=>erreurs.push(width+' '+e.message))
-    for(const id of width===1440?Object.keys(inventaire):['oceane'])await verifier(page,id)
+    const rames=width===1440?Object.keys(etudes):['oceane']
+    if(width===320)rames.push('duplex')
+    if(width===568)rames.push('reseau')
+    for(const id of rames)await verifier(page,id)
     await page.close()
   }
 }finally{

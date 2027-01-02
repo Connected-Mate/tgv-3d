@@ -2,6 +2,24 @@
 
 Pour une rame animée, emporter un seul fichier, par exemple `glb/m.glb`, `usdz/m.usdz` ou `blender/m.blend`. Les textures sont intégrées. Les variantes `-poste`, `-salon`, `-bar` et `-fauteuil` sont des scènes de détail avec leur propre origine. Pour le poste du TGV M, importer toute la scène GLB, qui comporte 57 objets racines.
 
+## Réutiliser Patrick ou l’Atlantique gris et bleu
+
+Choisissez `historique/patrick` pour le Sud-Est orange ou `historique/argent` pour l’Atlantique 361 de 1990. Chaque nom existe avec les extensions `.glb`, `.usdz` et `.blend`. Ces rames sont indépendantes de la flotte INOUI et suivent le même axe longitudinal X. Pour les centrer, déplacez ensemble toutes les racines du modèle et les modules de voie de −100,095 m ou −118,795 m respectivement.
+
+Dans le dossier `historique/photos/`, chaque album contient huit rendus 3840 × 2160. La page [Histoire](../histoire/) les légende et renvoie aux sources. Les originaux et leurs adaptations doivent être crédités selon les [conditions de réutilisation](../LICENCES.md).
+
+## Réexporter le poste du TGV M
+
+Avec Blender 5.2, ouvrez la scène **11 · Le poste de conduite** dans `blender/studio/m.blend`. Après vos retouches, enregistrez une copie et conservez les noms des groupes. Depuis la racine du dépôt, adaptez le chemin de la copie et choisissez un nom de sortie libre.
+
+```sh
+blender -b --factory-startup --disable-autoexec --offline-mode -t 2 \
+  blender/studio/m.blend -S "11 · Le poste de conduite" \
+  --python-exit-code 1 -P forge/extraire-poste-m.py -- ../m-poste.glb
+```
+
+Le [script](extraire-poste-m.py) exporte les 57 objets de la cabine avec leurs textures. Les caméras, le décor et les lumières restent dans Blender.
+
 ## Poser le TGV M sur 240 m de voie
 
 1. Importer la rame à l’origine en conservant ses transformations. Une unité vaut un mètre. Le nez de tête est près de X = 0 et la rame s’étend vers +X.
@@ -47,7 +65,7 @@ Pour animer la rame remontée, démarrer à la même image tous les clips de 12 
 
 ## Reprendre la flotte
 
-Les voies et les caténaires de `blender/flotte.blend` sont masquées à l’ouverture. `usdz/flotte.usdz` contient les cinq trains seuls. Pour compléter un clone, récupérer la [flotte USDZ de la version 1.4](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.4/flotte.usdz).
+Les voies et les caténaires de `blender/flotte.blend` sont masquées à l’ouverture. `usdz/flotte.usdz` contient les cinq trains seuls. Pour compléter un clone, récupérer la [flotte USDZ de la version 1.5](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.5/flotte.usdz).
 
 À partir de la version 1.2, chaque rame est sur la même voie dans les deux fichiers. Le changement de verticale inverse le signe de la coordonnée latérale. En reprenant une scène USDZ plus ancienne, vérifier la position des modèles autres que le TGV M avant de réutiliser les caméras.
 

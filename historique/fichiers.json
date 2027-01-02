@@ -1,0 +1,32 @@
+{
+  "historique/argent.blend": {
+    "octets": 15572242,
+    "publication": false,
+    "sha256": "565fbe624cd18877c5e6a8c7e9f8d4d15eec489f142683a98c232c6b7996d4ce"
+  },
+  "historique/argent.glb": {
+    "octets": 74744744,
+    "publication": false,
+    "sha256": "d67224f2153892e481e9be644bfa82ad8024acf62e17438c66c3e02a21a9dc2c"
+  },
+  "historique/argent.usdz": {
+    "octets": 63885518,
+    "publication": false,
+    "sha256": "0474e150687cb1a5f04c47e8cd76fa30911e2746e58972b5c46858ddc8fce5b8"
+  },
+  "historique/patrick.blend": {
+    "octets": 13566746,
+    "publication": false,
+    "sha256": "1fd164c606343dfa011a67f8565120cedd284190c3f78c5bd0dfd6aafb71243d"
+  },
+  "historique/patrick.glb": {
+    "octets": 63383068,
+    "publication": false,
+    "sha256": "ca46d6aa3e14f2b8f2b8a86d0e3c0b767bf36cd9cab154932f451fcc36975fd7"
+  },
+  "historique/patrick.usdz": {
+    "octets": 51267962,
+    "publication": false,
+    "sha256": "d9c88ca29a40d346849d7d46599283ce3ea2f73110dc3ffe908dd0c1f0a4964c"
+  }
+}

@@ -172,8 +172,9 @@ function baie(spec){
 // se déplace par rapport au bord de la glace lorsqu'on tourne la rame.
 function projecteur(spec){
   const simple=spec.decks===1
-  const avant=simple?'vec3(1.104,1.763,.846)':'vec3(1.075,1.948,.787)'
-  const arriere=simple?'vec3(.974,1.766,.550)':'vec3(1.046,1.97,.608)'
+  const pse=spec.id==='patrick'
+  const avant=pse?'vec3(1.104,1.775,.765)':simple?'vec3(1.104,1.763,.846)':'vec3(1.075,1.948,.787)'
+  const arriere=pse?'vec3(.974,1.775,.485)':simple?'vec3(.974,1.766,.550)':'vec3(1.046,1.97,.608)'
   return `
   vec3 pCabochon=cameraPosition-vViewPosition*mat3(viewMatrix);
   vec3 regard=inverseTransformDirection(geometryViewDir,viewMatrix);

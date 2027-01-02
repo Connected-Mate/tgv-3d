@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Éditer les six fiches statiques et le plan du site à partir du catalogue local."""
+"""Éditer les neuf pages statiques et le plan du site à partir du catalogue local."""
 from __future__ import annotations
 
 import argparse
 from html import escape as e
 import json
+import epoque
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -18,8 +19,15 @@ FORMATS = (('glb', 'glb', 'GLB', 'model/gltf-binary', 'Rame animée'),
            ('blender', 'blend', 'Blender', 'application/x-blender', 'Projet modifiable'),
            ('usdz', 'usdz', 'USDZ', 'model/vnd.usdz+zip', 'Aperçu Apple'))
 DETAIL = {'m':'face', 'duplex':'livree', 'oceane':'porte', 'reseau':'voitures', 'atlantique':'profil'}
-SALON = {'m':('bar','bar'), 'duplex':('bar','comptoir'), 'oceane':('salon-1','premiere'),
-         'reseau':('salon-1','premiere'), 'atlantique':('bar','bar')}
+SALON = {'m':('bar','bar',6), 'duplex':('bar','comptoir',1), 'oceane':('salon-1','premiere',0),
+         'reseau':('salon-1','premiere',0), 'atlantique':('bar','bar',0)}
+GROS_PLANS = {
+    'm': ('salon-1', 7, 'La gorge lumineuse en Première'),
+    'duplex': ('salon-1', 5, 'La lampe de table en Première'),
+    'oceane': ('salon-1', 6, 'La liseuse dans la têtière'),
+    'reseau': ('salon-2', 5, 'La tablette en Seconde'),
+    'atlantique': ('salon-1', 5, 'Le coin lecture en Première'),
+}
 
 
 IMAGES = {
@@ -41,7 +49,7 @@ IMAGES = {
 }
 EXTERIEURS = {'m':'Feux et ouïes du nez', 'duplex':'Marquages sur la motrice', 'oceane':'Accès à une voiture',
               'reseau':'Voitures à un niveau en soirée', 'atlantique':'Profil de la motrice et des premières voitures'}
-INTERIEURS = {'m':'Le Bistro', 'duplex':'Le comptoir du bar', 'oceane':'La salle de première classe',
+INTERIEURS = {'m':'La mezzanine du Bistro', 'duplex':'Le comptoir du bar', 'oceane':'La salle de première classe',
               'reseau':'L’allée de première classe', 'atlantique':'La voiture-bar'}
 
 
@@ -141,7 +149,8 @@ def entete(titre, description, i, image, contenu, schema):
     <noscript><p class="indication">Les photos et les téléchargements sont disponibles ici. Pour manipuler les modèles en 3D, activez JavaScript.</p></noscript>{contenu}</main>
   <footer><div class="large">
     <p>{CREDIT} Les maquettes sont des reconstitutions. Les noms et les marques restent la propriété de leurs titulaires.</p>
-    <div><a href="{GIT}/blob/main/LICENCES.md">Licences et crédits</a>
+    <div><a href="{rel}histoire/">Collection historique</a>
+    <a href="{GIT}/blob/main/LICENCES.md">Licences et crédits</a>
     <a href="{GIT}/blob/main/FEUILLE-DE-ROUTE.md">Prochaines étapes</a>
     <a href="{GIT}/issues/new">Signaler un écart</a></div>
   </div></footer>
@@ -168,17 +177,17 @@ def catalogue(rames):
     cartes='\n'.join(carte(rames[i],'../',i=='m') for i in ORDRE)
     contenu=f"""
     <section class="sommaire">
-      <p class="surtitre">Collection · 05 rames</p>
+      <p class="surtitre">Collection INOUI · 05 rames</p>
       <h1>Les cinq rames</h1>
       <p class="chapô">Choisissez une rame, regardez comment elle est construite et téléchargez-la pour votre projet. Chaque modèle est disponible en GLB, USDZ et Blender.</p>
       <a class="action" href="../#volume">Ouvrir la visionneuse 3D <span aria-hidden="true">↗</span></a>
     </section>
     <section class="grille" aria-label="Choisir une rame">{cartes}
       <section class="futur">
-        <p class="surtitre">Prochain modèle historique</p>
-        <h2>Patrick, TGV Sud-Est nº 01</h2>
-        <p>La première rame de la famille Sud-Est rejoindra la collection en livrée orange. Les travaux sur les intérieurs se poursuivent aussi.</p>
-        <a href="{GIT}/blob/main/FEUILLE-DE-ROUTE.md">Lire la feuille de route <span aria-hidden="true">↗</span></a>
+        <p class="surtitre">Collection historique</p>
+        <h2>De Patrick à l’Atlantique</h2>
+        <p>Retrouvez la rame 01 orange des débuts de la grande vitesse et la rame 361 dans sa livrée gris et bleu de 1990.</p>
+        <a href="../histoire/">Voir les deux modèles historiques <span aria-hidden="true">↗</span></a>
       </section>
     </section>
     <section class="communs"><h2>Réunir les cinq rames</h2>
@@ -200,8 +209,11 @@ def fiche(i,rames,texte,inventaire):
     r=rames[i]
     nom=train(r)
     n=r['number']
-    lieu=SALON[i][0]
-    interieur=studio(i,'bord-'+SALON[i][1],'jour')
+    lieu,angle,numero=SALON[i]
+    interieur=studio(i,'bord-'+angle,'jour')
+    sur_photo=url3d(r,espace=lieu,**({'vue':numero} if numero else {}))
+    salon,detail,titre_detail=GROS_PLANS[i]
+    gros_plan=url3d(r,espace=salon,vue=detail)
     photo=studio(i,DETAIL[i], 'soir' if i=='reseau' else 'fond')
     options={'oceane':{'voiture':8,'portes':60}, 'reseau':{'voiture':1,'ambiance':'nuit'}}.get(i,{})
     vue=url3d(r,point=texte['repere'],**options)
@@ -244,9 +256,10 @@ def fiche(i,rames,texte,inventaire):
           <a href="{rel}{vue}">Voir le détail en 3D <span aria-hidden="true">↗</span></a>
         </section>
         <section>
-          <a href="{rel}{interieur.replace('-mini.webp','.webp')}" data-visite="{rel}{url3d(r,espace=lieu)}"><img loading="lazy" src="{rel}{interieur}" width="1280" height="720" alt="{e(INTERIEURS[i])} · {nom} {n}"></a>
+          <a href="{rel}{interieur.replace('-mini.webp','.webp')}" data-visite="{rel}{sur_photo}"><img loading="lazy" src="{rel}{interieur}" width="1280" height="720" alt="{e(INTERIEURS[i])} · {nom} {n}"></a>
           <h2>À bord du {nom}</h2><p>{e(texte['interieur'])}</p>
-          <a href="{rel}{url3d(r,espace=lieu)}">Visiter l’intérieur <span aria-hidden="true">↗</span></a>
+          <div class="visites"><a href="{rel}{url3d(r,espace=lieu)}">Visiter l’intérieur <span aria-hidden="true">↗</span></a>
+            <a href="{rel}{gros_plan}">{e(titre_detail)} <span aria-hidden="true">↗</span></a></div>
         </section>
       </div>
       <section class="selection">
@@ -286,7 +299,13 @@ def produire():
     yield 'rames/index.html',catalogue(trains)
     for i in ORDRE:
         yield voie(i)+'index.html',fiche(i,trains,textes[i],inventaire)
-    pages=['',voie()]+[voie(i) for i in ORDRE]
+    anciens=lire('historique/fichiers.json')
+    yield 'histoire/index.html',epoque.index(SITE,GIT,CREDIT)
+    pages=['',voie()]+[voie(i) for i in ORDRE]+['histoire/']
+    for code, rame in epoque.SERIES.items():
+        chemin='histoire/'+rame['chemin']+'/'
+        pages.append(chemin)
+        yield chemin+'index.html',epoque.fiche(SITE,GIT,CREDIT,CC,code,anciens)
     xml=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     xml += [f'  <url><loc>{SITE}{page}</loc></url>' for page in pages]
     yield 'sitemap.xml','\n'.join(xml+['</urlset>',''])
@@ -304,4 +323,4 @@ if __name__=='__main__':
         else:
             cible.parent.mkdir(parents=True,exist_ok=True)
             cible.write_text(html,encoding='utf-8')
-    print('6 pages de collection et 7 URL canoniques')
+    print('9 pages de collection et 10 URL canoniques')

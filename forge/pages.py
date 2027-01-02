@@ -20,7 +20,8 @@ import inventaire
 LIMITE = 975_000_000
 ORIGINE = "https://raw.githubusercontent.com/Connected-Mate/tgv-3d/"
 FICHIERS = {"index.html", "README.md", "sitemap.xml", "LICENSE", "LICENCES.md",
-            "forge/PHOTOGRAPHIES.md", archive.CATALOGUE, archive.MANIFESTE}
+            "forge/PHOTOGRAPHIES.md", "forge/BARS-ET-CABINES.md", archive.CATALOGUE, archive.MANIFESTE,
+            inventaire.INDEX_HISTORIQUE, "forge/HISTOIRE.md"}
 
 
 def git(racine, *args):
@@ -44,7 +45,8 @@ def gerer_vues(collection):
             groupe = locaux if v["cle"] == "motrice" else distants
             for suffixe in ("", "-tel"):
                 groupe.add(f"planches/{nom}{suffixe}.webp")
-        locaux.update((f"planches/{i}-raccord.png", f"planches/{i}-longueur.webp"))
+        locaux.add(f"planches/{i}-raccord.png")
+        distants.add(f"planches/{i}-longueur.webp")
     if locaux & distants or len(locaux | distants) != 1120:
         raise ValueError("Planches dupliquées")
     return locaux, distants
@@ -57,6 +59,14 @@ def adapter_html(nom, html, revision):
         if html.count('<html lang="fr">') != 1 or 'data-revision=' in html:
             raise ValueError("Entrée de la vitrine inattendue")
         return html.replace('<html lang="fr">', f'<html lang="fr" data-revision="{revision}">')
+    if nom in archive.HISTOIRE and nom.endswith("/index.html") and nom.count("/") == 2:
+        base = ORIGINE + revision + "/"
+        # Les tirages et les maquettes sont de la même révision que la fiche.
+        html, n = re.subn(r'href="\.\./\.\./(historique/[a-z0-9/.-]+\.(?:usdz|blend|glb|webp))"(?: download)?',
+                          lambda m: f'href="{base}{m[1]}" target="_blank" rel="noopener"', html)
+        if n != 11:
+            raise ValueError("Liens de téléchargement ou tirages incomplets dans " + nom)
+        return html.replace(fiches.GIT + "/raw/refs/heads/main/", base)
     if nom.startswith("rames/tgv-"):
         base = ORIGINE + revision + "/"
         html, n = re.subn(r'href="\.\./\.\./((?:usdz|blender)/[a-z]+\.(?:usdz|blend))" download',
@@ -73,7 +83,8 @@ def adapter_html(nom, html, revision):
 
 def choisir(noms, collection):
     locaux, distants = gerer_vues(collection)
-    absents = (locaux | distants | FICHIERS | archive.PAGES | archive.STUDIO) - noms
+    absents = (locaux | distants | FICHIERS | archive.PAGES | archive.STUDIO | inventaire.HISTORIQUE
+               | inventaire.PHOTOS | inventaire.MINIATURES) - noms
     if absents:
         raise ValueError("Fichiers de consultation absents de Git • " + ", ".join(sorted(absents)))
     inclus = {f for f in noms if f.startswith(("vitrine/", "glb/")) or f in FICHIERS
