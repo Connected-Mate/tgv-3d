@@ -41,7 +41,7 @@
   },
   "blender/studio/duplex.blend": {
     "octets": 103929555,
-    "publication": true,
+    "publication": false,
     "sha256": "49de025c1bba980fa9bdfc06de2beaac0e249632ea6c04e14b36b35ebd2dc600"
   },
   "blender/studio/m.blend": {

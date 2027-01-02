@@ -89,9 +89,9 @@ class Inventaire(unittest.TestCase):
         self.assertEqual(original, self.manifeste.read_bytes())
 
     def test_seuil_et_absence_facultative(self):
-        limite = 99 * 1024 * 1024
+        limite = 100 * 1024 * 1024
         fichier = self.ajouter("usdz/flotte.usdz")
-        for taille in (limite, limite + 1):
+        for taille in (limite - 1, limite, limite + 1):
             with fichier.open("wb") as flux:
                 flux.truncate(taille)
             self.lancer("--partiel")
@@ -104,6 +104,16 @@ class Inventaire(unittest.TestCase):
         self.lancer("--partiel", "--verifier", succes=False)
         self.lancer("--partiel", "--verifier", "--sans-publication")
         self.lancer("--partiel", "--sans-publication", succes=False)
+
+    def test_atelier_duplex_dans_le_depot(self):
+        # La v1.5 a un fichier Blender entre 99 et 100 Mio.
+        nom = "blender/studio/duplex.blend"
+        with self.ajouter(nom).open("wb") as flux:
+            flux.truncate(103_929_555)
+        self.lancer("--partiel")
+        self.assertFalse(self.lire()[nom]["publication"])
+        (self.racine / nom).unlink()
+        self.lancer("--partiel", "--verifier", "--sans-publication", succes=False)
 
     def test_manifeste_invalide(self):
         fichier = self.ajouter("glb/m.glb")

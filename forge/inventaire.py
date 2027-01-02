@@ -12,7 +12,9 @@ import tempfile
 
 
 RACINE = Path(__file__).resolve().parents[1]
-SEUIL = 99 * 1024 * 1024
+# Limite par fichier dans Git. Les modèles qui la dépassent doivent
+# être distribués avec les téléchargements de la version.
+SEUIL = 100 * 1024 * 1024
 ATTENDUS = {".glb": 43, ".usdz": 44, ".blend": 13, ".mp4": 2}
 ANCIENNES = ("patrick", "argent")
 HISTORIQUE = {f"historique/{id}.{ext}" for id in ANCIENNES for ext in ("glb", "blend", "usdz")}
@@ -184,7 +186,7 @@ def main():
     parser.add_argument("--verifier", action="store_true", help="contrôler le manifeste sans écrire")
     parser.add_argument("--partiel", action="store_true", help="accepter une collection en préparation")
     parser.add_argument("--sans-publication", action="store_true",
-                        help="avec --verifier, tolérer l’absence des fichiers de plus de 99 Mio")
+                        help="avec --verifier, tolérer l’absence des fichiers de plus de 100 Mio")
     options = parser.parse_args()
     if options.sans_publication and not options.verifier:
         parser.error("--sans-publication exige --verifier")
