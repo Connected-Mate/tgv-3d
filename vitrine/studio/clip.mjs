@@ -2,6 +2,24 @@
 // ni de la page, aucun flux de caméra ou de micro et aucun transfert réseau.
 import {format,filmer} from './prise.mjs'
 import {duree} from './travelling.mjs'
+import {anciennes,disponible} from './chronologie.mjs'
+
+// Le décor peut changer en cours de prise. La collection et la rame
+// doivent rester celles choisies avant le chargement des panoramas.
+export function sujetExact({mode,modele},studio,scene){
+  if(!disponible(mode,modele)||studio.dataset.mode!==mode||studio.dataset.modele!==modele||
+     scene.modele!==modele||scene.decor!==studio.dataset.decor)return false
+  const trio=modele==='trio'
+  let visibles=0
+  for(const [id,{groupe}] of scene.rames){
+    if(!groupe.visible)continue
+    if(trio){
+      if(!scene.liste.includes(id)||anciennes.includes(id))return false
+    }else if(id!==modele)return false
+    visibles++
+  }
+  return visibles===(trio?3:1)
+}
 
 export function enregistreur(studio,scene,arreter,toast){
   const trouver=s=>studio.querySelector(s)
@@ -75,11 +93,16 @@ export function enregistreur(studio,scene,arreter,toast){
     restaurer()
     toast('La vidéo n’a pas pu être enregistrée dans ce navigateur.',4500)
   }
-  function debut(){
+  function debut(sujet){
     if(!mime||sauvegarde||enCours||lecture.open)return false
+    if(!sujetExact(sujet,studio,scene)||sujet.decor!==scene.decor){
+      toast('La scène a changé. Relancez la prise sur la rame choisie.')
+      return false
+    }
     init=performance.now()
-    const {modele,decor}=studio.dataset
-    ouverture={modele,decor,lieux:new Set([decor]),nom:trouver('#st-titre').textContent,lieu:trouver('[data-monde="'+decor+'"] span').textContent}
+    const {modele,decor}=sujet
+    const nom=trouver('#st-titre').textContent+(anciennes.includes(modele)?' · '+trouver('#st-ref').textContent:'')
+    ouverture={...sujet,lieux:new Set([decor]),nom,lieu:trouver('[data-monde="'+decor+'"] span').textContent}
     try{
       enCours=filmer(canvas,mime)
       enCours.fini.then(proposer).catch(erreur)
@@ -94,6 +117,7 @@ export function enregistreur(studio,scene,arreter,toast){
   function lieu(nom){if(enCours)ouverture.lieux.add(nom)}
   function avancer(t){
     if(!enCours)return
+    if(!sujetExact(ouverture,studio,scene)){arreter();return}
     origine??=t
     const ecoule=(t-origine)*.001
     const reste=Math.max(0,Math.ceil(duree-ecoule))

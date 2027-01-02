@@ -8,7 +8,8 @@ import {surface} from './vernis.mjs'
 export function essieux(rame){
   const m=rame.id==='m',L=rame.length
   const tete=m?[3.9425,7.0675,13.3035,16.4285,20.008,22.408]:
-               [3.6,6.6,17.6,20.6,23.795,26.795]
+    rame.id==='patrick'?[3.52,6.52,17.52,20.52,23.795,26.795]:
+                        [3.6,6.6,17.6,20.6,23.795,26.795]
   const entre=rame.caisses.slice(1).flatMap(({x},n)=>{
     const centre=m?38.828+n*17.72:x
     const demiEmpattement=m?1.2:1.5
@@ -118,6 +119,10 @@ const fragment=`
     float nez=smoothstep(-1.06,1.64,railP.x)*(1.-smoothstep(2.89,5.74,railP.x));
     float masque=1.-smoothstep(.59,1.68+.46*hauteur,ecart);
     ciel*=1.-.56*masque*nez;
+    // Le volume d’ombre de la motrice ne couvre que les premiers mètres.
+    // Prolonger la pénombre sous les voitures au-delà de cette limite.
+    float sousTrain=portance.r*smoothstep(18.,31.,railP.x);
+    ciel*=1.-.76*sousTrain*masque;
   #endif
   outgoingLight*=vec3(ciel,ciel,ciel+(1.-ciel)*.036)*contactRoue;
 

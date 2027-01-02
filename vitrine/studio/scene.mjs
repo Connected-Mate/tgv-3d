@@ -6,8 +6,9 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {Objectif,creerRendu} from '../objectif.mjs'
 import {fanaux} from '../fanaux.mjs'
-import {preparer} from '../matiere.mjs'
-import {prolonger} from './lointain.mjs'
+import {preparer,liberer} from '../matiere.mjs'
+import {anciennes} from './chronologie.mjs'
+import {calerEssieux} from './lointain.mjs'
 import {plateau,fondDeStudio} from './plateau.mjs'
 
 const {lerp,clamp,smoothstep}=T.MathUtils
@@ -18,7 +19,7 @@ const source=new URL('modeles/',import.meta.url)
 
 export function cadrage(modele,ratio,decor='studio'){
   const vertical=1-smoothstep(ratio,.68,1.52)
-  const bas=modele==='atlantique'||modele==='reseau'
+  const bas=modele==='atlantique'||modele==='reseau'||anciennes.includes(modele)
   if(modele==='trio'){
     const fov=T.MathUtils.radToDeg(2*Math.atan(lerp(.423,.417,vertical)/Math.min(1.86,ratio)))
     const distance=lerp(19.2,13.83,vertical)
@@ -91,17 +92,20 @@ export class SceneStudio {
     this.camera.updateProjectionMatrix()
     this.rendu.setDrawingBufferSize(w,h,Math.min(this.tactile?2:1.85,window.devicePixelRatio,Math.sqrt((this.tactile?1.8:3.6)*1e6/(w*h))))
     if(this.modele&&!this.manuel)this.recentrer()
+    // Replacer les trois étiquettes avant le premier affichage après rotation.
+    // Le prochain rendu WebGL peut arriver une image plus tard.
+    if(this.modele==='trio')this.changement('image')
     this.demande()
   }
   async importer(id){
     if(!this.promesses.has(id)){
-      const promesse=this.loader.loadAsync(new URL(id+'.glb',source).href).then(glb=>{
+      const promesse=this.loader.loadAsync(new URL(id+'.glb?v=15',source).href).then(glb=>{
         const groupe=glb.scene
         groupe.name=id
         const spec=this.donnees[id]
         const sources=preparer(groupe,true,spec)
         for(const {m,intensite,coef} of sources)m.emissiveIntensity=intensite*coef
-        prolonger(groupe,spec)
+        calerEssieux(groupe,spec)
         const feux=fanaux(groupe,spec)
         feux.regler(true,true)
         fondDeStudio(groupe,this.lointain)
@@ -125,6 +129,19 @@ export class SceneStudio {
     }
     let faits=0
     await Promise.all(taches.map(t=>t.then(()=>progres(++faits/taches.length))))
+  }
+  // Le studio ne conserve pas les deux livrées d’époque en mémoire GPU
+  // pendant la visite des cinq rames INOUI. Ne retirer qu’un groupe masqué.
+  libererAnciennes(){
+    for(const id of anciennes){
+      const objet=this.rames.get(id)
+      if(!objet||objet.groupe.visible)continue
+      this.promesses.delete(id)
+      this.rames.delete(id)
+      objet.feux.liberer()
+      objet.groupe.traverse(o=>{if(o.isInstancedMesh)o.dispose()})
+      liberer(objet.groupe)
+    }
   }
   cadrer({oeil,vise,fov}){
     this.camera.fov=fov;this.camera.updateProjectionMatrix()
@@ -164,6 +181,7 @@ export class SceneStudio {
     }
     this.feux=this.rames.get(groupe?'m':modele).feux
     this.voisins=groupe?[this.rames.get('duplex').feux,this.rames.get('atlantique').feux]:[]
+    if(!anciennes.includes(modele))this.libererAnciennes()
     if(decor==='studio'){
       this.milieu?.cacher()
       this.plateau.activer(groupe?trio.map(i=>lieu[i]):[[0,0,1]])

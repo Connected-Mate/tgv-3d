@@ -15,6 +15,13 @@ const angles=(camera,t)=>{
   return {x:t.x,y:t.y,z:t.z,a:Math.atan2(v.x,v.z),h:Math.asin(clamp(v.y/d,-1,1)),d,fov:camera.fov}
 }
 
+function oeilCarreLarge(rame,espace){
+  const premiere=espace.endsWith('-1')
+  if(rame.id==='m')return [-.71,1.368,premiere?-.33:-.192]
+  if(rame.decks===1)return [-.94,1.46,premiere?-.21:-.16]
+  return [-.87,1.425,premiere?-.31:-.158]
+}
+
 // Changement de flanc. Garder la même arche en mètres à tous les grossissements.
 function arche(debut,{oeil,recul,hauteur,avance},u) {
   const s=Math.sin(Math.PI*u),c=Math.cos(Math.PI*u)
@@ -104,7 +111,12 @@ export class Cadre {
   // conservée en mètres, y compris si le lien est lu sur un autre écran.
   cadrageLibre(){
     const {x,y,z,a,h,d,fov}=angles(this.camera,this.centre)
-    return [x,y,z,a,h,d,this.entier?this.camera.zoom:fov].map(v=>Number(v.toFixed(7))).join(',')
+    return [x,y,z,a,h,d,this.entier?this.camera.zoom:fov].map(v=>{
+      // Les coordonnées au milieu de l’allée peuvent frôler zéro.
+      // Ne pas produire de notation exponentielle dans une URL décimale.
+      const court=Number(v.toFixed(7))
+      return court&&Math.abs(court)<1e-6?v.toFixed(7):court
+    }).join(',')
   }
   reprendre(texte){
     if(typeof texte!=='string'||texte.length>117||!/^-?\d+(?:\.\d+)?(?:,-?\d+(?:\.\d+)?){6}$/.test(texte))return false
@@ -118,9 +130,22 @@ export class Cadre {
       if(Math.abs(Math.sin(a))>.00001||Math.abs(h)>.00001||Math.abs(d-100)>.02)return false
       this.profil.zoom=angle
     }else if(d<this.orbite.minDistance-.00001||d>this.orbite.maxDistance+.00001)return false
-    if(this.salle&&this.centre.distanceTo(vec(x,y,z))>.0031)return false
+    if(this.longueurAllee){
+      const pied=this.departAllee.clone()
+      pied.x+=clamp(x-pied.x,0,this.longueurAllee)
+      if(pied.distanceTo(vec(x,y,z))>this.orbite.minDistance+1e-6)return false
+    }else if(this.salle&&this.centre.distanceTo(vec(x,y,z))>.0031){
+      // Au carré, un lien peut venir d'un autre format d'écran. L'œil
+      // reste sur le segment portrait–paysage, la cible à 1,5 mm de l'œil.
+      if(this.numero!==1||!this.espace.startsWith('salon')||!this.vues[1])return false
+      const ligne=new T.Line3(vec(...this.vues[1].eye),vec(...oeilCarreLarge(this.rame,this.espace)))
+      const cible=vec(x,y,z)
+      if(ligne.closestPointToPoint(cible,true,vec()).distanceTo(cible)>this.orbite.minDistance+1e-6)return false
+    }
     this.mouvement=null;this.libre=true
+    this.marche=null
     this.placer(x,y,z,a,h,d,angle)
+    this.recul=this.longueurAllee>0&&this.distanceAllee>=this.longueurAllee-.001
     return true
   }
   get centre(){return this.orbite.target}
@@ -216,7 +241,7 @@ export class Cadre {
     if(point==='roues'){
       // Viser le milieu des deux boîtes du bogie moteur. La légère
       // obliquité agrandit la roue au premier plan.
-      const pivot=r.id==='m'?14.866:19.1
+      const pivot=r.id==='m'?14.866:r.id==='patrick'?19.02:19.1
       const angle=lerp(-.223,-.142,mobile)*signe
       const largeur=lerp(.944,.826,mobile)
       const vue=v(bout(pivot-.091),lerp(.49,.819,mobile),.86,angle,.081,7.04,largeur,26)
@@ -236,6 +261,7 @@ export class Cadre {
   aller(point='depart',numero=0,sens=1,duree=775) {
     this.libre=false
     this.point=point;this.numero=numero
+    this.marche=null;this.recul=false
     this.mouvement=null
     if(this.espace){
       this.definir(false)
@@ -244,9 +270,31 @@ export class Cadre {
         vue.target=[-.48,.742,vue.target[2]-.16]
         vue.fov=52;vue.portrait=73
       }
+      if(numero===1&&this.espace.startsWith('salon')){
+        // Le bord du carré reste lisible sur écran large, sans accorder
+        // le tiers du cadre à l'arrière du premier appuie-tête.
+        const m=this.rame.id==='m',un=this.rame.decks===1
+        const large=clamp((this.ratio-1.11)/.95,0,1)
+        const eye=oeilCarreLarge(this.rame,this.espace)
+        const target=m?[.215,.913,.752]:[.246,.874,.901]
+        vue.eye=vue.eye.map((a,i)=>lerp(a,eye[i],large))
+        vue.target=vue.target.map((a,i)=>lerp(a,target[i],large))
+        vue.fov=lerp(vue.fov,m?43.8:un?46:47,large)
+      }
+      if(numero===2&&this.espace.startsWith('salon')){
+        const large=clamp((this.ratio-1.15)/1.07,0,1)
+        const m=this.rame.id==='m',first=this.espace.endsWith('-1')
+        // À hauteur d’œil le bord du plateau doit rester entier, même
+        // dans une fenêtre panoramique. La plongée dépend du pas des sièges.
+        vue.fov=lerp(vue.fov,first?55.5:57.5,large)
+        const niveau=first?(m?.776:.661):(m?.732:.633)
+        vue.target=[vue.target[0],lerp(vue.target[1],niveau,large),vue.target[2]]
+      }
+      if(!numero&&this.fauteuil)vue.fov=lerp(vue.fov,32,clamp((this.ratio-1)/.8,0,1))
       const e=vec(...vue.eye),t=vec(...vue.target)
       if(this.salle)t.sub(e).setLength(.0015).add(e)
       this.centre.copy(t)
+      this.departAllee=this.longueurAllee?t.clone():null
       this.camera.position.copy(e)
       this.camera.fov=lerp(vue.fov,vue.portrait,clamp((1.55-this.ratio)/.99,0,1))
       this.camera.updateProjectionMatrix()
@@ -261,6 +309,68 @@ export class Cadre {
     if(!changement&&duree&&!this.entier&&!reduit())this.glisser(fin,duree)
     else this.appliquer(fin)
   }
+  // Dans l’allée, on déplace l’œil ET la visée sur leur axe longitudinal.
+  // Les extrémités restent en retrait des cloisons et des portes vitrées.
+  get longueurAllee(){
+    if(this.numero!==0||!this.espace?.startsWith('salon-'))return 0
+    return this.rame.id==='m'?7.4:10.4
+  }
+  get distanceAllee(){
+    return this.longueurAllee?clamp(this.centre.x-this.departAllee.x,0,this.longueurAllee):0
+  }
+  placerAllee(metres){
+    if(!this.longueurAllee||!Number.isFinite(metres))return
+    const x=this.departAllee.x+clamp(metres,0,this.longueurAllee)
+    this.camera.position.x+=x-this.centre.x
+    this.centre.x=x
+    this.camera.updateMatrixWorld()
+    this.libre=true
+    this.mouvement=null
+  }
+  marcher(){
+    if(!this.longueurAllee||this.marche)return
+    const debut=this.distanceAllee
+    const vers=this.recul?0:this.longueurAllee
+    const trajet=Math.abs(vers-debut)
+    if(trajet<.001)return
+    const rampe=Math.min(.48,trajet/1.05)
+    this.marche={debut,vers,rampe,duree:trajet/1.05+rampe,temps:0,date:null}
+    this.mouvement=null
+    this.demande()
+  }
+  avancer(t){
+    const p=this.marche
+    // Intégrale d’une vitesse qui démarre et s’arrête progressivement.
+    // Une image lente ne doit pas faire bondir le visiteur à la rangée suivante.
+    if(p.date!==null)p.temps=Math.min(p.duree,p.temps+clamp((t-p.date)/1000,0,.08))
+    p.date=t
+    const s=Math.min(p.temps,p.duree-p.temps),a=p.rampe
+    const part=s<a?s*s*s*(1-.5*s/a)/(a*a):s-.5*a
+    const u=part/(p.duree-a)
+    this.placerAllee(lerp(p.debut,p.vers,p.temps<p.duree/2?u:1-u))
+    if(p.temps<p.duree)return true
+    this.marche=null
+    this.recul=!this.recul
+    return false
+  }
+  // Un panoramique depuis un point fixe dans la salle. Les deux positions
+  // ne sont jamais interpolées à travers les dossiers ou les parois du train.
+  detail(duree){
+    if(!this.espace||reduit()||duree<=0)return
+    const debut=angles(this.camera,this.centre)
+    const sens=this.numero%2===0?1:-1
+    const champ=Math.min(1,this.ratio)*degToRad(debut.fov)
+    const fin={...debut,a:debut.a+sens*(this.fauteuil?.103:champ*.037),
+      fov:Math.max(7,debut.fov*.946)}
+    this.libre=true
+    this.mouvement={debut,fin,arc:0,detail:true,rythme:t=>t*t*(3-2*t),date:performance.now(),duree}
+    this.demande()
+  }
+  figerDetail(){
+    if(!this.mouvement?.detail)return
+    this.mouvement=null
+    this.demande()
+  }
   appliquer(q){this.placer(q.x,q.y,q.z,q.a,q.h,q.d,q.fov)}
   glisser(fin,duree=700,survol=null){
     const debut=angles(this.camera,this.centre)
@@ -273,6 +383,7 @@ export class Cadre {
     this.demande()
   }
   actualiser(t) {
+    if(this.marche)return this.avancer(t)
     if(!this.mouvement)return false
     const {debut,fin,arc,survol,rythme,date,duree}=this.mouvement
     const u=rythme(clamp((t-date)/duree,0,1))

@@ -24,10 +24,14 @@ function baie(x,y,w,h) {
 function grille(x,y,w,h,c) {
   return forme(rectangle(x,y,w,h),c.joint)+trait(serie(3,i=>`M${x} ${q(y+(i+1)*h/4)}h${w}`),c.bande,.062)
 }
-function acces(x,modele,c) {
+function bandeau1N(a,b,c) {
+  return forme(rectangle(a,1.5845,b-a,1.167),c.bande)+trait(`M${q(a)} 2.75H${q(b)}`,c.joint,.098)
+}
+function acces(x,modele,c,service=false) {
   const [w,bas,haut,largeur,centre,h] = modele==='m' ? [1.344,.598,2.89,.683,1.843,.659] :
     modele==='1n' ? [1.179,.879,2.807,.465,2.24,.673] : [1.129,.6265,2.7975,.374,1.651,.822]
   return forme(baie(x,(bas+haut)/2,w,haut-bas),c.caisse,c.masque,.14) +
+    (service?bandeau1N(x-w/2+.07,x+w/2-.07,c):'') +
     forme(baie(modele==='1n'?x-.074:x,centre,largeur,h),c.vitre) +
     trait(`M${q(x-w/2)} ${q(bas-.16)}h${w}`,c.masque,.14)
 }
@@ -112,15 +116,13 @@ function motrice(id,arriere,l,c) {
 
 function unNiveau(id,n,l,porte,fin,c) {
   const atl=id==='atlantique', bout=n===1||fin, bar=n===4
-  // Tracé local dans le sens accès → salle, inversé après la voiture-bar.
-  const x=n<=4?porte:q(l-porte)
+  // Tracé local dans le sens accès → salle. Le bar de l’Atlantique
+  // a sa porte côté voiture 5, celui du Réseau côté voiture 3.
+  const inverse=porte>l/2, x=inverse?q(l-porte):porte
   const toit=bout?'M.138 4.11H4.855Q7.108 4.11 9.36 3.493V3.469':'M.138 3.469'
   let d=forme(toit+`H${q(l-.138)}V.944H.138Z`,c.caisse,c.joint)
   if (bout) d+=trait('M.18 3.49H5.05Q6.11 3.49 6.24 3.46H9.27',c.jupe)
-  for(const [a,b] of [[.138,x-.744],[x+.744,l-.138]]){
-    d+=forme(rectangle(a,1.5845,b-a,1.167),c.bande)
-    d+=trait(`M${q(a)} 2.75H${q(b)}`,c.joint,.098)
-  }
+  d+=bandeau1N(.138,x-.744,c)+bandeau1N(x+.744,l-.138,c)
   if (bout) d+=grille(q(l-6.77),.993,.56,.452,c)+grille(q(l-6.142),.993,.56,.452,c)
   let vitrages=''
   if (bout) {
@@ -130,12 +132,13 @@ function unNiveau(id,n,l,porte,fin,c) {
     vitrages+=baie(petite?8.19:7.778,2.213,petite?.684:1.602,.719)
     vitrages+=serie(5,i=>baie(9.84+i*2.166,2.213,1.615,.719))
   } else if (bar) {
-    d+=grille(4.5425,1.8865,1.755,.561,c)
-    for(const v of [8.884,11.051])vitrages+=baie(v,2.9265,1.598,.332)+baie(v,2.411,1.574,.316)
+    if (!atl) d+=grille(9.22,1.012,.56,.446,c)+grille(9.852,1.012,.56,.446,c)
+    const doubles=[4.55,6.717,8.884,11.051]
+    for(const v of doubles)vitrages+=baie(v,2.9265,1.598,.332)+baie(v,2.411,1.574,.316)
     vitrages+=baie(13.218,2.213,1.608,.719)+baie(15.385,2.213,1.608,.719)
   } else vitrages+=serie(6,i=>baie(4.536+i*2.166,2.213,1.615,.719))
-  d+=forme(vitrages,c.vitre)+acces(x,'1n',c)
-  return n<=4?d:reflet(d,l)
+  d+=forme(vitrages,c.vitre)+acces(x,'1n',c,bar)
+  return inverse?reflet(d,l):d
 }
 
 function deuxNiveaux(id,n,l,x,fin,c) {
@@ -144,9 +147,12 @@ function deuxNiveaux(id,n,l,x,fin,c) {
   d+=trait(`M.16 2.816H${q(l-.16)}`,c.joint,.131)
   if (n===4) {
     // Le bar n'a pas d'accès à quai. Les armoires occupent le niveau bas.
-    d+=forme(serie(3,i=>baie(10.33+3.1*i,3.485,2.473,.836))+
-      baie(2.84,3.488,.552,.763)+baie(5.091,3.462,.486,.283),c.vitre)
-    return d+grille(5.2,1.14,2.203,.701,c)+grille(11.2,1.14,2.203,.701,c)
+    const axe=id==='oceane'?11.827:11.676
+    d+=forme(serie(5,i=>baie(axe+(2.5-i)*2.046,3.485,1.55,.836))+
+      baie(1.305,3.49,.659,.76)+baie(3.322,3.49,.659,.76)+baie(5.96,3.462,.486,.283),c.vitre)
+    d+=trait(rectangle(5.36,2.146,1.2,1.76),c.joint,.038)
+    d+=serie(5,i=>forme(rectangle(2.644+i*2.694,.583,2.642,1.38),c.bande,c.joint))
+    return d+grille(5.445,1.218,2.432,.707,c)+grille(10.833,1.218,2.432,.707,c)
   }
   const sens=n<=3?-1:1, bout=n===1||fin, a=v=>q(x+sens*v)
   let vitrage=serie(bout?7:5,i=>baie(a(2.465+2.035*i),3.507,1.655,.824))+

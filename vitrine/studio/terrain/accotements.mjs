@@ -5,6 +5,23 @@ const lisse = T.MathUtils.smoothstep
 const pied = -.7215
 const bord = (x,z) => 3.13 + .18*sin(1.37*x+z) + .09*cos(2.93*x-.67*z)
 
+// Sur la sonde alpine, la prairie occupe tout le sol. Les flancs des
+// voitures reflètent aussi le ballast et l’acier des rails. On réduit la
+// dominante verte sous l’horizon, à luminance égale, avant la convolution.
+// Le panorama visible et les hautes lumières du ciel restent intacts.
+export function refletDuBallast({width:w,height:h,data:d}){
+  for(let y=0;y<h;y++){
+    const f=.925*lisse((y+.5)/h,.452,.498)
+    if(f===0)continue
+    for(let i=y*w*4,n=i+w*4;i<n;i+=4){
+      const l=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2]
+      d[i]+=f*(.978*l-d[i])
+      d[i+1]+=f*(l-d[i+1])
+      d[i+2]+=f*(1.064*l-d[i+2])
+    }
+  }
+}
+
 // Repère de voie.glb, en mètres. Même fonction pour ancrer les arbres.
 export function hauteur(type,x,z){
   const d = abs(z), foret = type === 'foret'
@@ -87,7 +104,14 @@ function surface(groupe,type,texture,contacts){
         vec3 chemin = terre * vec3(.79,.84,.86) * (.65+1.44*r);
         float contact = texture2D(contacts,(vec2(p.x,-p.y)+vec2(24.,16.))/vec2(64.,32.)).r;
         float pied = 1.-.49*exp(-max(0.,abs(p.y)-2.4)*7.);
-        diffuseColor.rgb *= mix(chemin,pre,zone)*pied*contact;
+        // Éviter les bandes longitudinales sur les talus peu denses du
+        // fond. L’ombre portée revient par taches à la lisière des bois.
+        float loin=smoothstep(19.,69.,p.x);
+        vec3 terrain=mix(chemin,pre,zone);
+        float sousBois=texture2D(mousse,p*vec2(.036,.073)).r;
+        float ombreAuLoin=`+(type==='foret'?'1.-smoothstep(2.4,8.2,abs(p.y))*.57':'1.')+`;
+        terrain*=mix(1.,ombreAuLoin*(.65+1.94*sousBois)*(.8+.19*sin(p.x*.62+1.9*r)),loin);
+        diffuseColor.rgb *= terrain*pied*contact;
       `)
       .replace('#include <normal_fragment_maps>',`
         vec3 nm = mix(texture2D(normalMap,p*.74).rgb,texture2D(relief,q).rgb,zone*(1.-affleurement))*2.-1.;
@@ -161,7 +185,7 @@ function vegetation(groupe,type,r,tache,texture){
       .replace('#include <normal_fragment_begin>',
         '#include <normal_fragment_begin>\nnormal *= faceDirection;')
   }
-  for(const cote of [-1,1])for(const [x0,x1,n] of [[-56,-19,800],[-19,-7,2850],[-7,6,3650],[6,20,2800],[20,42,1280],[42,91,460]]){
+  for(const cote of [-1,1])for(const [x0,x1,n] of [[-56,-19,800],[-19,-7,2850],[-7,6,3650],[6,20,2800],[20,42,1280],[42,91,1920],[91,145,730],[145,229,430]]){
     const pos=[],uv=[],teinte=[],faces=[],normales=[]
     const loin=x1<=-19 || x0>=20
     // Décaler les brins dans la largeur du talus au lieu de croiser deux
@@ -178,16 +202,18 @@ function vegetation(groupe,type,r,tache,texture){
       const p=r()
       let k
       if(p<.052 && nappe>.63 && sec<.58)k=8+Math.floor(2*r())
-      else if(foret && d>4.5 && p<.48-.32*sec)k=10+Math.floor(6*r())
+      // Cases 14 et 15 de l'herbier, les deux frondes ajourées. Les
+      // feuilles pleines des cases 10 à 13 masquaient le pied des arbres.
+      else if(foret && d>4.5 && p<.33-.22*sec)k=14+Math.floor(2*r())
       else if(!foret && p<.33*(sec-.5))k=4+Math.floor(2*r())
       else if(p>1.015-.18*sec && nappe>.42)k=6+Math.floor(2*r())
       else k=Math.floor(4*r())
       const retrait=foret ? .12 : .61
-      const hauteurLointaine=(1-retrait*lisse(d,5.3,16.5))*(1-.46*lisse(abs(x),14,44))
+      const hauteurLointaine=(1-retrait*lisse(d,5.3,16.5))*(1-.32*lisse(abs(x),14,44))*(1.+.41*lisse(x,49,89))
       const ampleur=(.33+.64*bordure+.34*lisse(d,5.1,10.3))*hauteurLointaine
       const epi=k>=4 && k<8
       const h=(.15+.245*r())*(.63+.68*nappe)*ampleur*(k>=6 && k<=9 ? 1.19 : 1)
-      const w=h*(.98+1.14*r())*(loin?1.54:1)*(epi?.68:1)
+      const w=h*(.98+1.14*r())*(loin?1.54:1)*(epi?.68:k>=14?.82:1)
       const a=r()*2*PI,u=(k%4)*.25,v=.75-Math.floor(k/4)*.25
       const f=(.66+.51*r())*(foret ? .8 : 1)*(epi ? .56 : 1)
       const chaud=epi ? 1 : .86+.56*sec+.26*(r()-.5)
@@ -204,25 +230,37 @@ function vegetation(groupe,type,r,tache,texture){
       }
       faces.push(b,b+2,b+1,b+2,b+3,b+1)
     }
-    if(foret){
-      // Ourlet irrégulier entre le fossé et les premiers arbres.
+    if(foret && x0<115){
+      // Les frondes restent basses au bord du fossé. Leur port et la
+      // couleur des jeunes pousses varient par touffe sous les arbres.
       const limite=Math.ceil((x1-x0)*(loin?11:34))
       for(let j=0;j<limite;j++){
         const x=x0+(x1-x0)*r(),z=cote*(9.87+9.31*r()+.75*sin(x*.939))
-        const h=(.63+1.12*r())*(1+.38*sin(x*.78)-.18*cos(z*2.35))
-        const w=h*(1.43+.75*r()),k=10+Math.floor(r()*6)
-        const u=(k%4)*.25,v=.75-Math.floor(k/4)*.25
-        const a=PI*r(),dx=cos(a)*w*.5,dz=sin(a)*w*.5,b=pos.length/3
-        const f=.189+.245*r()
-        for(const s of [-1,1]){
-          const xx=x+s*dx,zz=z+s*dz,yy=hauteur(type,xx,zz)-.19*h
-          pos.push(xx,yy,zz,xx+.17*h,yy+h,zz)
-          const tu=u+(s===-1?.004:.246)
-          uv.push(tu,v+.003,tu,v+.247)
-          normales.push(0,1,0,s*.33*cos(a),.945,s*.33*sin(a))
-          teinte.push(.21*f,.23*f,.165*f,.91*f,f,.84*f)
+        const lisiere=lisse(abs(z),9.2,12.7)
+        const massif=.88+.22*sin(x*.78+z*.51)-.15*cos(z*2.35-x*.72)
+        const h=(.69+1.01*r())*massif*(.54+.53*lisiere)
+        const w=h*(1.09+.62*r()),u=.5+.25*Math.floor(r()*2)
+        const a=2*PI*r(),dx=cos(a),dz=sin(a)
+        const chaud=.97+.22*sin(x*1.41-z*.86)+.12*cos(x*2.9+z*2.16)
+        const f=(.21+.28*r())*(1.17-.24*lisiere)
+        const pente=.135*sin(a+x*2.6-z)
+        // Cintrer les plus proches pour éviter une tranche de papier
+        // lorsqu'une rotation de la caméra les montre de profil.
+        const n=loin || abs(z)>14 ? 1 : 2
+        for(let i=0;i<=n;i++){
+          const s=2*i/n-1,b=pos.length/3
+          const creux=(1-s*s)*.14*w
+          const xx=x+s*dx*w*.41-dz*creux,zz=z+s*dz*w*.41+dx*creux
+          const yy=hauteur(type,xx,zz)-.19*h
+          const inclinaison=.11*h+s*.03*w
+          pos.push(xx,yy,zz,xx+dx*s*.09*w-dz*inclinaison,yy+h*(1+s*pente),zz+dz*s*.09*w+dx*inclinaison)
+          const tu=u+.125+s*.121
+          uv.push(tu,.003,tu,.247)
+          normales.push(0,1,0,s*.33*dx,.945,s*.33*dz)
+          const e=f*(1-s*pente)
+          teinte.push(.21*f,.23*f,.165*f,chaud*e,e,.84*e)
+          if(i)faces.push(b-2,b,b-1,b,b+1,b-1)
         }
-        faces.push(b,b+2,b+1,b+2,b+3,b+1)
       }
     }
     maillage(groupe,'Herbes basses',m,pos,teinte,faces,uv,normales)

@@ -67,15 +67,24 @@ export function reperer(gl, spec, index, mode='isolé') {
       verifier(bogie===(k===n?0:3),'essieux du M')
     }
   } else {
-    // Les quatre autres séries ont des bogies et soufflets indépendants.
+    // Bogies et soufflets indépendants. Sur le Sud-Est, le bogie sous
+    // chaque extrémité du tronçon articulé est également moteur. Il doit
+    // rester avec la remorque, y compris lorsqu’elle est prélevée seule.
     const moteurs=elements.filter(i=>nom(i)==='Bogie moteur')
     const porteurs=elements.filter(i=>nom(i)==='Bogie porteur')
     const caisses=elements.filter(i=>/^Voiture \d+\b/.test(nom(i)))
     const ensembles=elements.filter(i=>nom(i)==='Ensemble')
-    verifier(moteurs.length===4&&porteurs.length===n+1&&caisses.length===n&&
+    const pse=spec.id==='patrick'
+    verifier(moteurs.length===(pse?6:4)&&porteurs.length===(pse?n-1:n+1)&&caisses.length===n&&
       ensembles.length===n+3&&elements.length===3*n+8,'composition')
     prendre(ensembles[0],0)
     prendre(ensembles[n+2],fin)
+    if(pse){
+      const terminaux=moteurs.splice(2,2)
+      verifier(x[terminaux[0]]<x[porteurs[0]]&&x[terminaux[1]]>x[porteurs.at(-1)],'bogies du Sud-Est')
+      porteurs.unshift(terminaux[0])
+      porteurs.push(terminaux[1])
+    }
     moteurs.forEach((i,k)=>prendre(i,k<2?0:fin))
     caisses.forEach((i,k)=>{
       verifier(Number(nom(i).split(' ')[1])===k+1,'ordre des caisses')

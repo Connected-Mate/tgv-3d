@@ -16,9 +16,9 @@ const racine=new URL('../glb/',import.meta.url)
 const borne=T.MathUtils.clamp
 const reduit=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
 const loader=new GLTFLoader()
-async function importer(nom,signal,avantLecture) {
+async function importer(nom,signal,avantLecture,source) {
   signal.throwIfAborted()
-  const reponse=await fetch(new URL(nom+'.glb',racine),{signal})
+  const reponse=await fetch(source??new URL(nom+'.glb',racine),{signal})
   if(!reponse.ok)throw new Error('Modèle indisponible '+nom)
   const octets=await reponse.arrayBuffer()
   signal.throwIfAborted()
@@ -110,7 +110,8 @@ function marquages(rame){
 }
 
 export class Volume {
-  constructor(plateau,retour) {
+  constructor(plateau,retour,ressource) {
+    this.ressource=ressource
     this.plateau=plateau;this.retour=retour
     this.tactile=matchMedia('(pointer:coarse)').matches
     this.rendu=creerRendu(this.tactile)
@@ -130,6 +131,7 @@ export class Volume {
     canvas.setAttribute('aria-label','Vue 3D de la rame. Flèches pour tourner, plus ou moins pour zoomer.')
     plateau.replaceChildren(canvas)
     this.heure={value:0}
+    this.lampes={value:1}
     this.objectif=new Objectif(this.rendu)
     this.lumiere=new Lumiere(this.scene,this.rendu,()=>this.demande())
     this.vue=new Cadre(canvas,()=>this.demande(),()=>retour('manuel'),()=>this.rame)
@@ -161,6 +163,7 @@ export class Volume {
     const deplacer=()=>{
       this.main=true;clearTimeout(this.repos);this.repos=setTimeout(affiner,188)
     }
+    this.deplacer=deplacer
     const glisse=actif=>{
       document.body.classList.toggle('glisse',actif)
       if(actif)deplacer()
@@ -234,7 +237,7 @@ export class Volume {
     // finir puis sauter toutes les sélections intermédiaires, même sur Mac.
     // Sur écran tactile, libérer aussi la scène courante avant le décodage.
     const libererAvant=this.tactile?avantLecture:undefined
-    const lecture=this.importation.then(()=>importer(nom,signal,libererAvant))
+    const lecture=this.importation.then(()=>importer(nom,signal,libererAvant,this.ressource?.(nom)))
     this.importation=lecture.then(()=>{},()=>{})
     return lecture
   }
@@ -243,6 +246,7 @@ export class Volume {
     this.rendu.renderLists.dispose()
     this.dehors?.liberer();this.dehors=null
     liberer(this.ombre);this.ombre=null
+    this.baies=null
     this.rame=this.feux=this.eclairage=this.contreporte=this.spec=null
     this.lumiere.sources=[];this.pistes=[]
     for(const obj of this.cache.values())libererModele(obj)
@@ -277,11 +281,13 @@ export class Volume {
             objet.eclairage=eclairement(glb.scene,spec)
             objet.contreporte=contreporte(glb.scene,spec,objet.pistes)
             objet.selection=regrouper(glb.scene)
-          }else objet.dissocier=eclairageSalle(glb.scene,spec,espace,this.heure,()=>this.demande())
+          }else objet.dissocier=eclairageSalle(glb.scene,spec,espace,this.heure,()=>this.demande(),this.lampes)
         }catch(err){libererModele(objet);throw err}
       }
       this.cache.delete(id)
       this.cache.set(id,objet)
+      this.baies?.liberer()
+      this.baies=objet.dissocier?.baies
       this.rame?.removeFromParent()
       liberer(this.ombre)
       this.ombre=null
@@ -359,7 +365,9 @@ export class Volume {
     const ticket=this.ticket
     this.ombre?.avecVoie(options.voie)
     this.heure.value=options.soir?1:0
-    const amb=this.lumiere.regler({...options,interieur,fauteuil:this.vue.fauteuil})
+    this.lampes.value=options.feux===false?0:1
+    const amb=this.lumiere.regler({...options,interieur,fauteuil:this.vue.fauteuil,
+      bar:this.espace==='bar'?this.spec?.id:''})
     this.dehors?.heure(!!options.soir)
     this.feux?.regler(!!options.soir,!!options.feux)
     this.eclairage?.regler(!!options.soir,!!options.feux)
@@ -444,7 +452,9 @@ export class Volume {
     this.trame=requestAnimationFrame(t=>{
       if(!this.actif||this.charge||this.perdu||!this.pret){this.trame=0;return}
       const dt=this.horloge?borne((t-this.horloge)/1000,0,.135):0
+      const marche=!!this.vue.marche
       const bouge=this.vue.actualiser(t)
+      if(marche)this.retour('allee',!bouge)
       const portes=this.mouvement(dt)
       this.horloge=t;this.trame=0
       this.tracer(bouge||portes||this.main)
@@ -454,7 +464,9 @@ export class Volume {
   }
   tracer(mobile=false) {
     if(!this.rame||!this.actif||this.charge||this.perdu)return false
-    const resolution=mobile?this.rapide:this.dpr
+    const detail=this.vue.mouvement?.detail||this.vue.marche
+    const resolution=detail?Math.min(this.dpr,Math.sqrt((this.tactile?1.01e6:2.16e6)/(this.largeur*this.hauteur))):
+      mobile?this.rapide:this.dpr
     if(this.rendu.getPixelRatio()!==resolution)this.rendu.setPixelRatio(resolution)
     const {vue}=this
     this.lumiere.actualiser(vue.camera,vue.centre)
@@ -463,7 +475,7 @@ export class Volume {
     document.body.classList.toggle('en-raccord',!vue.entier&&vue.point==='raccord'&&!vue.libre)
     this.objectif.tracer(this)
     this.canvas.dataset.pose=vue.entier?'ensemble':vue.point
-    this.canvas.dataset.mouvement=vue.mouvement?'oui':'non'
+    this.canvas.dataset.mouvement=vue.mouvement||vue.marche?'oui':'non'
     this.canvas.dataset.porte=String(Math.max(...Object.values(this.heures)).toFixed(3))
     this.canvas.dataset.cote=String(vue.cote)
     return true

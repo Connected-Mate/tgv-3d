@@ -176,6 +176,7 @@ export class Objectif{
     const {rendu:r,vue,scene,feux,options,espace,ombre,lumiere}=modele
     const camera=vue.camera
     feux?.actualiser(camera)
+    modele.baies?.tracer(r,scene,camera,modele.tactile)
     if(!this.hdr){r.render(scene,camera);return}
     const u=this.u
     u.uFanaux.value=feux?.positions||this.neutres

@@ -40,7 +40,7 @@ const fragment=`
 varying vec3 point,teinte;
 varying vec2 coord;
 uniform float soir,sol;
-uniform sampler2D grain,ombres,feuilles;
+uniform sampler2D grain,ombres,feuilles,herbier;
 #ifdef FIL
 varying float couverture;
 #endif
@@ -65,23 +65,35 @@ vec3 azur(vec3 d){
 #endif
 #ifdef SOL
 float bruit(vec2 p){return texture2D(grain,p/256.).r;}
+uniform sampler2D pre;
+uniform float herbagePret;
 vec3 cultures(vec2 p,float d){
-  vec2 q=vec2(p.x+.32*p.y,p.y-.32*p.x);
-  float a=bruit(q*.053);
-  float b=bruit(q*.36);
-  float c=bruit(q*3.1);
-  float f=bruit(q*22.);
+  // Bandes de culture en travers du coteau, puis pâture, friches et talus.
+  vec2 q=vec2(p.x+.238*p.y,p.y-.238*p.x);
+  float a=bruit(q*.046);
+  float b=bruit(q*.288);
+  float c=bruit(q*2.67);
+  float f=bruit(q*14.);
   float s=sin(q.x*.094+.43*sin(q.y*.21)+.4*a);
-  float rang=.086*cos(q.x*5.+.68*b)*(1.-smoothstep(20.,88.,d));
-  vec3 orge=mix(vec3(.193,.227,.072),vec3(.493,.363,.141),smoothstep(.21,.89,a));
-  vec3 prairie=mix(vec3(.067,.119,.039),vec3(.216,.268,.092),a);
-  vec3 champ=mix(orge,prairie,smoothstep(-.4,-.23,s+b*.15));
-  champ=mix(champ,vec3(.087,.132,.047),1.-smoothstep(9.,20.,abs(p.y-2.25)));
-  float ombre=texture2D(ombres,(p-vec2(-144.,-128.))/vec2(512.,256.)).r;
-  return champ*(.13+.34*a+.42*b+.54*c+.48*f+rang)*(.33+.67*ombre);
+  float l=abs(p.y-2.25);
+  float raie=q.x+.138*sin(q.y*.27);
+  float rang=.075*cos(raie*5.+.68*b)*(1.-smoothstep(.41,1.15,fwidth(raie)));
+  vec3 orge=mix(vec3(.17,.154,.058),vec3(.349,.29,.097),smoothstep(.21,.89,a));
+  vec3 prairie=mix(vec3(.074,.11,.031),vec3(.235,.287,.089),a);
+  float ble=smoothstep(-.49,-.41,s+b*.15)*smoothstep(20.3,22.4,l);
+  vec3 champ=mix(prairie,orge,ble);
+  vec3 herbe=texture2D(pre,p*.47).rgb;
+  vec3 pelouse=texture2D(pre,q*.117).rgb;
+  vec3 mousse=mix(vec3(.067,.098,.03),vec3(.138,.163,.06),a*.45+b*.55);
+  mousse*=mix(vec3(1.),vec3(.27)+herbe*vec3(2.84,4.2,6.)+pelouse*vec3(2.31,2.4,3.8),herbagePret);
+  float berge=1.-smoothstep(9.,19.,l);
+  champ=mix(champ,mousse,berge);
+  vec2 auSol=clamp((p-vec2(-144.,-128.))/vec2(512.,256.),0.,1.);
+  float ombre=texture2D(ombres,auSol).r;
+  return champ*(.20+.34*a+.33*b+.5*c+.41*f+rang*(1.-berge))*(.14+.86*ombre);
 }
 vec3 plateForme(vec2 p,float d){
-  float caillou=texture2D(grain,p*.074).g;
+  float caillou=.62*texture2D(grain,p*.113).g+.38*texture2D(grain,p*.157).g;
   float t=bruit(p*.56);
   vec3 pierre=mix(vec3(.126,.108,.096),vec3(.247,.221,.208),t);
   float axe=abs(abs(p.y-2.25)-2.25);
@@ -90,9 +102,9 @@ vec3 plateForme(vec2 p,float d){
   float marques=1.-smoothstep(.14,.28,abs(fract(p.x/.625+.5)-.5));
   float trace=(1.-smoothstep(.02,.13,fwidth(p.x)))*marques;
   float flanc=smoothstep(4.01,4.22,abs(p.y-2.25));
-  vec3 c=mix(pierre,vec3(.366,.338,.287),flanc);
+  vec3 c=mix(pierre,vec3(.193,.161,.129),flanc);
   float ombre=1.-.33*charbon-.17*matelas-.25*trace*matelas;
-  return c*(.21+1.57*caillou)*ombre;
+  return c*(.164+1.49*caillou)*ombre;
 }
 #endif
 void main(){
@@ -114,14 +126,28 @@ void main(){
       float limite=abs(coord.y-2.25)+.43*(bruit(coord*4.)-.5);
       c*=mix(pierre,herbe,smoothstep(5.64,6.11,limite));
     #endif
-    #ifdef ARBRE
-      vec4 f=texture2D(feuilles,coord);
-      float bord=max(.17,.43-.27*smoothstep(31.,171.,d));
-      if(f.a<bord)discard;
-      c*=.23+1.52*f.r/max(.16,f.a);
+    #if defined(ARBRE) || defined(HERBE)
+      // Les mipmaps sont prémultipliées avant filtrage. Restaurer la couleur
+      // sur les bords fins et conserver la couverture partielle en mouvement.
+      #ifdef ARBRE
+        vec4 f=texture2D(feuilles,coord);
+        alpha=smoothstep(.018,.85,f.a);
+        c*=1.18;
+      #else
+        vec4 f=texture2D(herbier,coord);
+        alpha=smoothstep(.015,.694,f.a);
+      #endif
+      if(alpha<.006)discard;
+      c*=pow(clamp(f.rgb/max(f.a,.016),0.,1.),vec3(2.2));
     #endif
     #ifdef FIL
       alpha=min(1.,couverture*1.34);
+    #endif
+    #ifdef OUVRAGE
+      // Patine du béton des traverses et des jambes des supports.
+      float patine=texture2D(grain,vec2(point.x+point.y,point.z+point.y*.63)*.168).r;
+      float pied=1.-smoothstep(-.21,.14,point.y);
+      c*=vec3(1.,.945,.873)*(.632-.115*pied+.173*patine);
     #endif
     #if defined(SOL) || defined(OUVRAGE)
       float x=max(.0,point.x-4.);
@@ -131,10 +157,15 @@ void main(){
     #else
       c*=mix(vec3(1.),vec3(.156,.173,.264),soir);
     #endif
-    vec3 haze=mix(vec3(.556,.664,.765),vec3(.133,.114,.157),soir);
-    float brume=1.-exp(-d*(.00196+.0000016*d));
+    vec3 haze=mix(vec3(.513,.587,.647),vec3(.133,.114,.157),soir);
+    float brume=1.-exp(-d*(.00085+.0000031*d));
     c=mix(c,haze,brume);
   #endif
+  // Vu depuis une salle exposée pour le visage du voyageur, le paysage
+  // au soleil est une à deux valeurs plus clair. Conserver les tons du ciel.
+  float jour=1.-soir;
+  vec3 air=c*vec3(2.13,2.08,2.274)+vec3(.026,.034,.051);
+  c=mix(c,mix(air,vec3(dot(air,vec3(.2126,.7152,.0722))),.186),jour);
   gl_FragColor=vec4(c,alpha);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -142,11 +173,15 @@ void main(){
 
 export function paysage(scene,spec,espace,notifier){
   const poste=espace==='poste'
-  const niveau=poste?(spec.id==='m'?1.575:1.55):spec.decks===2?(espace.includes('-bas-')?.36:2.43):1.23
+  // Le Bistro du M contient les deux ponts. Sa cote zéro est le plancher
+  // inférieur, même lorsque la caméra vient de monter à la mezzanine.
+  const bas=espace.includes('-bas-')||spec.id==='m'&&espace==='bar'
+  const niveau=poste?(spec.id==='m'?1.575:1.55):spec.decks===2?(bas?.36:2.43):1.23
   const groupe=new T.Group()
   groupe.name='Pleine ligne'
   groupe.position.y=-niveau
   const textures=new Set()
+  let actif=true
   const pixels=new T.Vector2(1,1)
   const uniforms={soir:{value:0},sol:{value:niveau},pixels:{value:pixels},pret:{value:0},voute:{value:null}}
   function carte(nom,donnees,w,h){
@@ -161,24 +196,47 @@ export function paysage(scene,spec,espace,notifier){
     textures.add(t)
   }
   function ajouter(nom,geo){
-    const fil=nom==='FIL'
+    const fil=nom==='FIL',vegetal=nom==='ARBRE'||nom==='HERBE'
     const mat=new T.ShaderMaterial({
       vertexShader:vertex,fragmentShader:fragment,uniforms,defines:{[nom]:1},
       side:nom==='CIEL'?T.BackSide:T.DoubleSide,
-      transparent:fil,depthWrite:!fil,forceSinglePass:true
+      transparent:fil||vegetal,depthWrite:!fil&&!vegetal,forceSinglePass:true
     })
     const objet=new T.Mesh(geo,mat)
     objet.name=nom
     objet.frustumCulled=false
-    objet.renderOrder=fil?-20:nom==='CIEL'?500:200
+    objet.renderOrder=nom==='ARBRE'?-42:nom==='HERBE'?-41:fil?-20:nom==='CIEL'?500:200
     if(fil)objet.onBeforeRender=r=>r.getDrawingBufferSize(pixels)
+    if(vegetal)objet.visible=false
     groupe.add(objet)
   }
   construire(poste,ajouter,carte)
   ajouter('CIEL',new T.SphereGeometry(1600,32,12))
   scene.add(groupe)
+  // Deux ressources déjà utilisées sur le plateau et une planche des
+  // feuillus cuite depuis le même arbre. Aucun chargement hors du projet.
+  const chargeur=new T.TextureLoader()
+  uniforms.herbagePret={value:0}
+  function vegetal(uniforme,nom,source){
+    const t=chargeur.load(new URL(source,import.meta.url).href,()=>{
+      if(!actif)return
+      if(nom)groupe.getObjectByName(nom).visible=true
+      else uniforms.herbagePret.value=1
+      notifier?.()
+    })
+    if(nom)t.premultiplyAlpha=true
+    else{
+      t.wrapS=t.wrapT=T.RepeatWrapping
+      t.colorSpace=T.SRGBColorSpace
+    }
+    t.anisotropy=nom?2:4
+    textures.add(t)
+    uniforms[uniforme]={value:t}
+  }
+  vegetal('pre',null,'../studio/terrain/pre.webp')
+  vegetal('herbier','HERBE','../studio/terrain/herbier.webp')
+  vegetal('feuilles','ARBRE','futaie.webp')
   const ciels=[]
-  let actif=true
   function heure(nuit){
     if(!actif)return
     const index=nuit?1:0

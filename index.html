@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="fr" data-revision="04e6a9a2a4b0bd202fde3c5c878859e2e413722e">
+<html lang="fr" data-revision="97e50ddde30dd5595027109abf47259abd7e621f">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6f7f8">
-  <title>TGV 3D · Explorez cinq rames, du TGV Atlantique au TGV M</title>
+  <title>TGV 3D · De Patrick au TGV M, modèles Blender, GLB et USDZ</title>
   <link rel="sitemap" type="application/xml" href="sitemap.xml">
   <link rel="canonical" href="https://connected-mate.github.io/tgv-3d/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"TGV 3D","inLanguage":"fr","url":"https://connected-mate.github.io/tgv-3d/","description":"Studio 3D interactif avec cinq modèles de TGV, trois décors, portes animées, salles, cabines et téléchargements en GLB, USDZ et Blender.","applicationCategory":"DesignApplication","operatingSystem":"Navigateur compatible WebGL 2","isAccessibleForFree":true,"license":"https://opensource.org/license/mit","image":"https://connected-mate.github.io/tgv-3d/vitrine/studio/affiches/trio.webp","hasPart":{"@type":"CollectionPage","url":"https://connected-mate.github.io/tgv-3d/rames/"}}</script>
-  <meta name="description" content="TGV M, Duplex, Océane, Réseau et Atlantique en 3D. Téléchargez les modèles pour Blender, en GLB ou USDZ. Projet et dépôt indépendants, sans affiliation avec le groupe SNCF.">
-  <meta property="og:title" content="TGV 3D · Explorez cinq rames, du TGV Atlantique au TGV M">
-  <meta property="og:description" content="Choisissez votre TGV et changez de décor, du studio à la forêt et aux Alpes. Projet et dépôt indépendants, sans affiliation avec le groupe SNCF.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"TGV 3D","inLanguage":"fr","url":"https://connected-mate.github.io/tgv-3d/","description":"Studio 3D interactif avec cinq modèles INOUI et deux modèles historiques. Explorez les rames, animez les portes et téléchargez les fichiers Blender, GLB ou USDZ.","applicationCategory":"DesignApplication","operatingSystem":"Navigateur compatible WebGL 2","isAccessibleForFree":true,"license":"https://opensource.org/license/mit","image":"https://connected-mate.github.io/tgv-3d/vitrine/studio/affiches/trio.webp","hasPart":[{"@type":"CollectionPage","url":"https://connected-mate.github.io/tgv-3d/rames/"},{"@type":"CollectionPage","url":"https://connected-mate.github.io/tgv-3d/histoire/"}]}</script>
+  <meta name="description" content="Cinq TGV INOUI et deux modèles historiques à explorer en 3D et à télécharger pour Blender, en GLB ou en USDZ. Projet et dépôt indépendants, sans affiliation avec le groupe SNCF.">
+  <meta property="og:title" content="TGV 3D · De Patrick au TGV M, modèles Blender, GLB et USDZ">
+  <meta property="og:description" content="De Patrick, le TGV Sud-Est orange, au TGV M, explorez sept étapes de la grande vitesse dans le studio, en forêt ou dans les Alpes. Projet et dépôt indépendants, sans affiliation avec le groupe SNCF.">
   <meta property="og:site_name" content="TGV 3D">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
@@ -37,12 +37,16 @@
     // Les liens vers un endroit précis de la collection restent prioritaires.
     const lienCollection=['rame','espace','voiture','point','photo','etude','cadre','sens','portes','vue','ambiance','voie','catenaire','feux']
     const ici=new URL(location.href)
-    if(ici.hash==='#studio'||(!ici.hash&&!lienCollection.some(k=>ici.searchParams.has(k)))){
+    if(ici.hash==='#patrimoine')document.documentElement.classList.add('sur-patrimoine')
+    else if(ici.hash==='#studio'||(!ici.hash&&!lienCollection.some(k=>ici.searchParams.has(k)))){
       document.documentElement.classList.add('sur-plateau')
+      if(ici.searchParams.get('mode')==='historique')document.documentElement.classList.add('sur-chronologie')
       document.querySelector('meta[name=theme-color]').content='#0c131d'
     }
   </script>
   <link rel="stylesheet" href="vitrine/studio/studio.css">
+  <link rel="stylesheet" href="vitrine/patrimoine.css">
+  <link rel="stylesheet" href="vitrine/album-historique.css">
   <script type="module" src="vitrine/entree.mjs"></script>
   <noscript><style>
     #contenu,#navigation,.en-tete-droite,.acces{display:none!important}
@@ -76,6 +80,7 @@
           <a href="#studio" aria-current="page">Studio</a>
           <a href="rames/" title="Les cinq rames">Modèles</a>
           <a href="?rame=m#photos" data-page-st="photos">Photos</a>
+          <a href="histoire/" data-archives hidden>Les archives</a>
           <a href="?rame=m#fichiers" data-page-st="fichiers">Fichiers</a>
         </nav>
         <div class="st-utils">
@@ -148,7 +153,7 @@
       <p>Sélectionnez une motrice ou utilisez les flèches. Choisissez un décor pour y voir cette rame. Depuis le trio, vous partirez avec le TGV M.</p>
       <dl>
         <dt>Regarder autour de la rame</dt><dd>Faites glisser un doigt ou la souris. Pincez ou utilisez la molette pour vous rapprocher. Avec deux doigts ou le bouton droit, déplacez le point de vue.</dd>
-        <dt>Monter à bord</dt><dd>Choisissez une rame, puis À bord. La visite complète permet d’ouvrir les portes et d’examiner l’intérieur.</dd>
+        <dt>Monter à bord</dt><dd>Choisissez une rame, puis À bord. Sur les cinq rames INOUI, la visite complète permet d’ouvrir les portes et d’examiner l’intérieur.</dd>
         <dt>Filmer</dt><dd>Espace lance un travelling. H masque les commandes et Échap les rétablit. Si votre navigateur le permet, Filmer enregistre dix secondes depuis votre point de vue. La vidéo reste sur votre appareil.</dd>
         <dt>Changer de décor en filmant</dt><dd>Sélectionnez une seule rame, puis Filmer. Pendant la prise, touchez Studio, Forêt ou Alpes, ou utilisez les touches 1, 2 et 3. Auto enchaîne les décors et revient au premier. Seule la scène est enregistrée.</dd>
         <dt>Revenir au début</dt><dd>R recentre la caméra. Le bouton Trio réunit les trois rames.</dd>
@@ -188,6 +193,8 @@
           <div class="reference"><span id="serie"></span><span class="repere"></span><span id="numero"></span></div>
           <h1><span id="titre">TGV M</span><span class="pour-lecture"> · Visite interactive · TGV 3D</span></h1>
           <p id="mesures"></p>
+          <button type="button" class="preuve" hidden data-action="comparer" aria-haspopup="dialog"><i data-icone="comparaison" data-taille="16"></i>Comparer à la photo</button>
+          <a id="documents" class="preuve" hidden target="_blank" rel="noopener noreferrer">Références <span aria-hidden="true">↗</span></a>
         </div>
         <div id="chargement" role="status" hidden><div class="roue"></div><span>Préparation du modèle</span></div>
         <div id="repli" hidden><img alt=""><p>La 3D est indisponible sur cet appareil.</p><div><button data-action="recharger">Réessayer</button><button data-action="photos">Voir les photos</button></div></div>
@@ -202,6 +209,11 @@
           <button data-action="aide" class="nu" aria-label="Commandes de la visite" title="Aide à la visite"><i data-icone="aide"></i></button>
         </div>
         <div class="pied-scene">
+          <div id="allee" role="group" aria-label="Déplacement dans l’allée" hidden>
+            <button type="button">Avancer</button>
+            <input id="position-allee" type="range" min="0" max="10.4" step="0.1" value="0" aria-label="Position dans l’allée">
+            <span aria-hidden="true">0,0 m</span>
+          </div>
           <div class="plan-rapproche">
             <div class="contexte" hidden></div>
             <div id="course" hidden role="group" aria-label="Mouvement des portes">
@@ -250,7 +262,11 @@
         <div id="plan" aria-label="Choisir la motrice ou une voiture"></div>
         <button data-action="profil" title="Examiner le profil (L)" aria-label="Examiner le profil" aria-haspopup="dialog"><i data-icone="loupe"></i><span>Profil HD</span></button>
       </div>
-      <div id="vues" class="interieur" aria-label="Points de vue dans la voiture"></div>
+      <div class="interieur cadrages" role="group" aria-label="Points de vue dans la voiture">
+        <button data-angle="-1" aria-label="Point de vue précédent" aria-controls="vues" hidden><i data-icone="precedent"></i></button>
+        <div id="vues"></div>
+        <button data-angle="1" aria-label="Point de vue suivant" aria-controls="vues" hidden><i data-icone="suivant"></i></button>
+      </div>
     </section>
     <section id="photos" hidden aria-label="Photothèque"></section>
     <section id="film" hidden aria-label="Film de la collection TGV"></section>
@@ -260,7 +276,7 @@
     <main class="sans-script">
       <img width="1920" height="1080" src="vitrine/studio/affiches/trio.webp" alt="Duplex, TGV M et Atlantique dans le studio">
       <h1>TGV 3D</h1>
-      <p>Retrouvez les <a href="rames/">cinq modèles de TGV</a>, leurs photos et leurs fichiers pour Blender, en GLB et en USDZ. Activez JavaScript pour entrer dans le studio, changer de décor et filmer.</p>
+      <p>Retrouvez les <a href="rames/">cinq TGV INOUI</a> ou la <a href="histoire/">collection historique</a> avec leurs photos et leurs fichiers pour Blender, en GLB et en USDZ. Activez JavaScript pour entrer dans le studio, changer de décor et filmer.</p>
     </main>
   </noscript>
   <nav id="rames" aria-label="Choisir une rame">
@@ -276,10 +292,13 @@
       <dt>Déplacer le regard</dt><dd>Glissez deux doigts ou maintenez le bouton droit de la souris.</dd>
       <dt>Agrandir</dt><dd>Pincez, tournez la molette ou utilisez les touches + et −.</dd>
       <dt>Examiner un détail</dt><dd>Sur la carrosserie, touchez deux fois le point à observer. La touche R rétablit le cadrage.</dd>
-      <dt>Voir un détail</dt><dd>Dans Scène, sélectionnez un gros plan. En vue entière, zoomez puis faites glisser la rame pour la parcourir.</dd>
+      <dt>Visiter les intérieurs</dt><dd>Ouvrez À bord, puis choisissez une salle. Sous l’image, faites défiler les vues jusqu’aux gros plans ou utilisez les flèches du clavier.</dd>
+      <dt>Dans l’allée</dt><dd>Choisissez Avancer ou faites glisser le curseur pour vous déplacer entre les sièges. Glissez sur l’image pour regarder autour de vous. À l’autre bout, Reculer vous ramène au départ.</dd>
+      <dt>Visite auto</dt><dd>À bord, parcourez les cadrages de l’espace choisi. Glissez sur l’image pour reprendre la main. Depuis le quai, la visite présente les cinq rames.</dd>
+      <dt>Parcourir la rame</dt><dd>Dans Scène, sélectionnez un gros plan. En vue entière, zoomez puis faites glisser la rame pour la parcourir.</dd>
       <dt>Aller à une voiture</dt><dd>Sélectionnez-la sur le profil. La touche P ouvre les portes du côté visible. Le curseur permet de décomposer le mouvement image par image.</dd>
       <dt>Mesurer une hauteur</dt><dd>Ouvrez Profil HD avec L, puis appuyez sur H pour placer le repère au-dessus du rail.</dd>
-      <dt>Revenir à quai</dt><dd>Une fois à bord, le menu des espaces permet de retrouver la rame.</dd>
+      <dt>Revenir à quai</dt><dd>Une fois à bord, utilisez le bouton À quai ou la touche Échap.</dd>
     </dl>
     <div id="aide-fiches"><h3>Fiches et téléchargements</h3></div>
   </dialog>

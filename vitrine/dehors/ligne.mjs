@@ -7,10 +7,10 @@ const deviation=x=>max(0,x-12)**2/7600
 function sol(x,z){
   const l=abs(z-2.25)
   const talus=rampe(l,4.52,10.3)
-  const champs=rampe(l,8,105)
+  const champs=rampe(l,12,126)
   const pli=sin(x*.039+z*.051)+.42*cos(x*.085-z*.068)
-  const coteau=12+9*cos(x*.023)*sin(z*.054)+6*sin(x*.016-z*.031)
-  const hauteur=champs*(3.3*pli+coteau)+rampe(l,195,345)*(12+6*pli)
+  const coteau=8+6*cos(x*.023)*sin(z*.046)+5*sin(x*.016-z*.028)
+  const hauteur=champs*(2.14*pli+coteau)+rampe(l,153,354)*(17+4.4*pli)
   const route=1-rampe(hypot(max(0,abs(x-141)-3.4),max(0,29-l)),0,15)
   return -.27-talus*(1.68-.45*pli)+hauteur+route*10.88
 }
@@ -72,7 +72,7 @@ function ouvrage(poste,rnd,ajouter){
       const depart=poste?-21:-54
       for(let j=depart*8;j<=760;j+=5){
         const x=j/8
-        const base=nuance(beton,.51+.26*rnd())
+        const base=nuance(beton,.315+.17*rnd())
         bloc(x,-.223,z,.275,.11,2.52,base)
         if(abs(x)<38)for(const s of rives){
           bloc(x,-.16,z+s*.751,.212,.04,.329,fonte)
@@ -171,117 +171,147 @@ function ouvrage(poste,rnd,ajouter){
   ajouter('FIL',fils.finir())
 }
 
-// Texture d'un bouquet de feuilles, en lumière linéaire prémultipliée.
-// Chaque ramure porte plusieurs bouquets pliés orientés indépendamment.
-function feuillage(rnd,carte){
-  const n=256,rgba=new Uint8Array(4*n*n)
-  for(let i=0;i<97;i++){
-    const a=2*PI*rnd(),r=88*Math.sqrt(rnd())
-    const x=128+r*cos(a),y=128+r*sin(a)
-    const valeur=(.56+rnd()*.6)*(.35+.56*y/n)
-    for(let j=0;j<93;j++){
-      const b=2*PI*rnd(),l=31*Math.sqrt(rnd())
-      const cx=x+l*cos(b),cy=y+l*sin(b)
-      const u=1.2+3.1*rnd(),v=1+2.18*rnd()
-      const lum=255*min(1,valeur*(.39+rnd()*.88)*(.83+.42*sin(b)))
-      for(let q=Math.floor(cy-v);q<=cy+v;q++)for(let p=Math.floor(cx-u);p<=cx+u;p++){
-        if(((p-cx)/u)**2+((q-cy)/v)**2>1)continue
-        const k=4*(p+q*n)
-        rgba[k]=lum
-        rgba[k+3]=255
-      }
-    }
-  }
-  carte('feuilles',rgba,n,n)
-}
+// Les houppiers proviennent du feuillu du studio rendu sous quatre angles.
+// Ils reposent sur des plans cintrés fixes. La profondeur est donnée par les
+// troncs, les haies, les rangées de prés et leurs ombres sur le relief.
 function bocage(rnd,ajouter,carte){
-  feuillage(rnd,carte)
-  const feuilles=lot(),bois=lot()
-  const ombres=new Uint8Array(512*256).fill(255)
-  function ombre(x,z,r){
-    x+=144;z+=128
-    for(let j=max(1,Math.floor(z-r));j<=min(254,z+r);j++){
-      for(let i=max(1,Math.floor(x-r));i<=min(510,x+r);i++){
-        const d=((i-x)**2+(j-z)**2)/(r*r)
-        const k=j*512+i
-        ombres[k]*=1-.73*(1-rampe(d,.04,1))
+  const foret=lot(),herbier=lot(),arbres=[]
+  const ombres=new Uint8Array(1024*512).fill(255)
+  function ombre(x,z,r,longueur,force){
+    // L’ombre s’allonge vers +X, −Z sous le même soleil que la salle.
+    const rayon=max(1.31,r*2),queue=longueur*2
+    const u=(x+144)*2-.5,v=(z+128)*2-.5
+    for(let j=max(0,Math.floor(v-rayon-queue));j<=min(511,v+rayon);j++){
+      for(let i=max(0,Math.floor(u-rayon));i<=min(1023,u+rayon+queue);i++){
+        const a=i-u,b=j-v
+        const t=max(0,min(queue,.63*a-.777*b))
+        const dist=((a-.63*t)**2+(b+.777*t)**2)/(rayon*rayon)
+        if(dist>=1)continue
+        const k=j*1024+i
+        ombres[k]=max(54,ombres[k]*(1-force*(1-rampe(dist,.13,1))))
       }
     }
   }
-  const essences=[[.148,.201,.057],[.084,.147,.05],[.107,.145,.041],[.198,.221,.063],[.111,.176,.063]]
-  function arbre(x,z,h,w,espece,buisson=false){
-    if(abs(x-141)<14&&abs(z-2.25)>12)return
-    const base=sol(x,z)-.23
-    const bas=buisson?.19:.39
-    const tronc=nuance([.097,.071,.052],.64+rnd()*.72)
-    const distance=hypot(x,z)
-    const nb=buisson?6:distance<56?24:distance<103?14:7
-    const couleur=nuance(essences[espece],.7+.61*rnd())
-    const rayon=h*.017
-    ombre(x+h*.32,z-h*.27,w*.82)
-    ombre(x,z,w*.498)
-    if(!buisson){
-      for(const [a,b] of [[rayon,0],[0,rayon]]){
-        bois.quad([x-a,base-.5,z-b],[x+a,base-.5,z+b],
-          [x-a*.42,base+h*.68,z-b*.42],[x+a*.42,base+h*.68,z+b*.42],tronc)
-      }
-    }
-    const phase=rnd()*PI
-    for(let j=0;j<nb;j++){
-      const t=(j+rnd())/nb
-      const angle=phase+2.39996*j
-      const r=(.18+.169*rnd())*w*Math.sqrt(1-(2*t-1)**2)
-      const dx=cos(angle)*r,dz=sin(angle)*r
-      const f=bas+(.883-bas)*t
-      const cx=x+dx,cy=base+f*h,cz=z+dz
-      const taille=(.79+rnd()*.47)*(nb<10?1.32:1)
-      const demi=w*taille*.293
-      const haut=h*taille*(buisson?.44:.235)
-      const soleil=.43+.67*t+.23*(sin(angle)-cos(angle))
-      const ton=nuance(couleur,soleil*(.74+.55*rnd()))
-      if(!buisson&&distance<95&&j%2===0){
-        const y=base+h*(f*.58),b=rayon*.39
-        bois.quad([x,y-b,z],[x,y+b,z],[cx,cy-b*.17,cz],[cx,cy+b*.17,cz],tronc)
-      }
-      const a=angle+PI*.5+.71*(rnd()-.5)
-      const u=cos(a)*demi,v=sin(a)*demi
-      for(const k of [-1,0,1]){
-        const pli=k===0?.34:0
-        for(const s of rives)feuilles.sommet(cx+k*u+v*pli,cy+s*haut,cz+k*v-u*pli,ton,.5+.5*k,.5+.5*s)
-        if(k!==-1)feuilles.lier(2)
-      }
-    }
+  const essences=[[1.03,.96,.78],[.79,.93,.95],[1.56,1.11,.69],[.94,1.07,.89],[1.48,1.12,.77]]
+  function arbre(x,z,h,w,espece,bas=false){
+    if(abs(x-141)<14||abs(z-2.25)<9.99)return
+    const d=hypot(x,z),k=Number(bas)*2+Number(rnd()>.5)
+    const rotation=Math.atan2(-x,z)+(rnd()-.5)*.49
+    const u=cos(rotation)*w,v=sin(rotation)*w
+    const teinte=nuance(essences[espece],(.79+rnd()*.59)*(bas?.87:1))
+    arbres.push({x,z,h,w,k,u,v,d,teinte})
+    ombre(x+h*.24,z-h*.29,.62*w,h*.946,.59)
+    ombre(x,z,w*.54,0,.74)
   }
   for(const s of rives){
-    // Première haie basse, trouées sur les prairies puis vergers.
-    for(let j=-4;j<13;j++){
-      const x=j*18+rnd()*9,z=2.25+s*(10.7+4*rnd())
-      const h=1.4+rnd()*2.9
-      for(let k=0;k<8;k++){
-        const t=h*(.68+.54*rnd())
-        arbre(x+k*1.52,z+rnd(),t,t*1.53,j%2?2:4,true)
+    // Bordure d'aubépines. Les trouées ne se font pas face d'une rive à l'autre.
+    for(let j=-5;j<18;j++){
+      const x=j*14+rnd()*7,z=2.25+s*(11.2+3.4*rnd())
+      const haut=1.2+2.25*rnd()
+      if(s>0&&x>0&&x<12)continue
+      const nb=4+Math.floor(6*rnd())
+      for(let k=0;k<nb;k++){
+        const h=haut*(.52+.62*rnd())
+        arbre(x+k*1.253,z+rnd(),h,h*(.95+rnd()*.93),j%3===0?2:0,true)
       }
     }
-    for(let i=-6;i<21;i++){
-      const x=i*14+4*rnd(),z=2.25+s*(16+rnd()*14)
-      const h=7+rnd()*6
-      if(abs(x)<17)continue
-      if(i%4===0){
-        for(let j=0;j<5;j++)arbre(x+j*3.9,z+j*s,13+rnd()*4,5.6,4)
-      }else if(i%3!==0){
-        for(let j=0;j<3;j++)arbre(x+4.4*j,z+3.1*j*s,h*(.78+.38*rnd()),h*(.76+.31*rnd()),j)
+    // Chênes isolés et petits bosquets sur les pentes de la vallée.
+    for(let j=-6;j<=20;j++){
+      const x=j*16+rnd()*5,z=2.25+s*(22+rnd()*19)
+      if(abs(x)<17||rnd()<.29)continue
+      const h=7+rnd()*7,nb=1+Math.floor(5*rnd())
+      for(let k=0;k<nb;k++){
+        const t=h*(.75+.46*rnd())
+        arbre(x+k*3.94,z+s*4.4*rnd(),t,t*(.59+.4*rnd()),k%3)
+        arbre(x+k*4.01,z+s*3.77*(rnd()-.9),t*.24,t*.53,1,true)
       }
     }
-    for(let j=0;j<127;j++){
-      const x=rnd()*464-132,z=2.25+s*(43+rnd()*68)
+    // Une ligne discontinue de peupliers, le long d'un fossé.
+    for(let j=-1;j<12;j++){
+      const x=j*7.07+(s===1?10:-26),z=2.25+s*(52+1.94*j)
+      if(rnd()>.23)arbre(x,z,11.8+rnd()*6,3.8+rnd()*2.2,3)
+    }
+    for(let j=0;j<154;j++){
+      const x=rnd()*464-132,z=2.25+s*(59+rnd()*73)
       const h=7+rnd()*10
-      arbre(x,z,h,h*1.11,Math.floor(rnd()*5))
+      arbre(x,z,h,h*(.69+.67*rnd()),Math.floor(rnd()*5))
     }
-    for(let j=0;j<29;j++)arbre(297+9.1*j,s*(13+rnd()*19)+2.25,8+9*rnd(),14,j%4)
+    for(let j=0;j<123;j++){
+      const x=rnd()*312-156,z=2.25+s*(128+rnd()*71)
+      arbre(x,z,7+12*rnd(),14+9*rnd(),3)
+    }
+    for(let j=0;j<31;j++)arbre(297+9.1*j,s*(13+rnd()*19)+2.25,8+9*rnd(),14,j%4)
   }
-  carte('ombres',ombres,512,256)
-  ajouter('BOIS',bois.finir())
-  ajouter('ARBRE',feuilles.finir())
+  // Les haies qui délimitent les parcelles traversent aussi les trouées
+  // entre les troncs. Quelques jeunes plants sur la rive du fossé.
+  for(const s of rives){
+    for(let i=0;i<96;i++){
+      const x=-174+3.99*i,z=2.25+s*(112+.127*x+7.13*sin(x*.073)+2.4*rnd())
+      const h=3.87+rnd()*3.44
+      if(i%27<24)arbre(x,z,h,h*1.67,1,true)
+    }
+    for(let i=0;i<63;i++){
+      const x=-128+4.03*i
+      const z=2.25+s*(48+.194*x+4.97*sin(x*.091)+2.9*rnd())
+      const h=1.96+rnd()*2.11
+      if(i%11>1)arbre(x,z,h,h*1.91,2,true)
+    }
+    for(let i=0;i<6;i++){
+      const x=(s>0?4.5:7.6)+1.21*i,z=2.25+s*(13.78+1.97*rnd())
+      const h=.93+.87*rnd()+1.24*sin(i*.57)
+      arbre(x,z,h,h*(1.64+.37*rnd()),i%4,true)
+    }
+  }
+  // Ordre stable, du coteau à la voie. Le point de vue reste dans la voiture.
+  arbres.sort((a,b)=>b.d-a.d)
+  for(const {x,z,h,w,k,u,v,d,teinte} of arbres){
+    const bas=k>=2,origine=sol(x,z)
+    const eviterBord=min(.031,.006+.000097*d)
+    const miroir=rnd()>.5
+    const n=d<79?4:2
+    for(let i=0;i<=n;i++){
+      const t=i/n-.5
+      const pli=(.25-t*t)*.651
+      const xx=x+u*t+v*pli,zz=z+v*t-u*pli
+      const base=bas?sol(xx,zz)-.143*h:origine-.064*h
+      const tu=.5*((k%2)+eviterBord+(1-2*eviterBord)*(miroir?1-i/n:i/n))
+      for(let j=0;j<2;j++){
+        const tv=.5*((bas?0:1)+eviterBord+j*(1-2*eviterBord))
+        foret.sommet(xx,base+j*h,zz,nuance(teinte,j?1.13:bas?.38:.47),tu,tv)
+      }
+      if(i)foret.lier(2)
+    }
+  }
+
+  // Sur le premier talus, des touffes de graminées et quelques fleurs
+  // suivent la pente du fossé. La voie et les traverses restent dégagées.
+  for(const s of rives)for(let i=0;i<1950;i++){
+    const x=(rnd()-.47)*(i<1400?46:135),v=6.03+4.22*rnd()
+    const z=2.25+s*v
+    const densite=.52+.18*sin(2.5*x+z)+.18*sin(1.2*z+.79*x)
+    if(rnd()>.29+densite)continue
+    const sec=.13*sin(x*1.3-z)+.14*cos(3.88*z+x*.72)+.41
+    const r=rnd()
+    const id=r<.042&&densite>.56?8+Number(r<.02):
+      r<sec*.61?4+Math.floor(4*rnd()):Math.floor(4*rnd())
+    const h=(.19+.45*rnd())*densite*(.48+.85*rampe(v,6,9))*(id>=6?1.28:1)
+    const l=h*(.62+.51*rnd())*(id<4?1.29:1)
+    const a=PI*rnd(),u=cos(a)*l,q=sin(a)*l
+    const f=(.62+.52*rnd())*(id>=4&&id<=7?.68:1)
+    const ton=[f*(.93+.47*sec),f,f*.87]
+    const penche=h*(rnd()-.26)*.46
+    const tx=(id%4)*.25,ty=(3-Math.floor(id/4))*.25
+    for(const k of rives){
+      const xx=x+u*k,zz=z+q*k,y=sol(xx,zz)-.157*h
+      const tu=tx+(k<0?.004:.246)
+      herbier.sommet(xx,y,zz,nuance(ton,.32),tu,ty+.004)
+      herbier.sommet(xx+penche,y+h*(.86+.25*rnd()),zz,ton,tu,ty+.246)
+    }
+    herbier.lier(2)
+  }
+  carte('ombres',ombres,1024,512)
+  ajouter('ARBRE',foret.finir())
+  ajouter('HERBE',herbier.finir())
 }
 function terrain(rnd,ajouter,carte){
   const taille=256,pixels=new Uint8Array(taille*taille*4)

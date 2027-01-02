@@ -4,7 +4,7 @@
 
 [Ouvrir le studio 3D](https://connected-mate.github.io/tgv-3d/) · [Télécharger les maquettes](https://connected-mate.github.io/tgv-3d/#fichiers) · [Voir les photos](https://connected-mate.github.io/tgv-3d/#photos) · [Licences et crédits](LICENCES.md)
 
-Cinq modèles 3D de TGV à explorer et à télécharger pour vos projets, en GLB, USDZ et Blender. Ouvrez les portes, inspectez la liaison entre la motrice et la première voiture ou entrez dans la cabine. Vous pouvez télécharger la flotte complète, une rame, une seule voiture ou les voies séparément.
+Explorez et téléchargez les TGV en **GLB, USDZ et Blender**. La collection INOUI réunit cinq rames, leurs voitures-bars, leurs cabines et leurs salons. Passez en [mode Historique](https://connected-mate.github.io/tgv-3d/?mode=historique&modele=patrick#studio) pour découvrir Patrick, le TGV Sud-Est orange, et l’Atlantique gris et bleu.
 
 [![Le Duplex, le TGV M et l’Atlantique côte à côte](vitrine/studio/affiches/trio.webp)](https://connected-mate.github.io/tgv-3d/)
 
@@ -28,13 +28,15 @@ Pour changer de décor pendant la prise, choisissez une seule rame. Touchez **St
 
 La vidéo reprend les proportions de la fenêtre. Pour une prise verticale, orientez le téléphone en portrait avant de filmer. Seule la scène 3D est enregistrée, sans les commandes ni le son. La capture reste sur l’appareil.
 
-**[Voir le film « Du studio aux Alpes »](https://connected-mate.github.io/tgv-3d/#film)** · [Télécharger en paysage, 16:9](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.4/TGV-3D-paysage.mp4) · [Télécharger en vertical, 9:16](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.4/TGV-3D-vertical.mp4)
+**[Voir le film « Du studio aux Alpes »](https://connected-mate.github.io/tgv-3d/#film)** · [Télécharger en paysage, 16:9](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.5/TGV-3D-paysage.mp4) · [Télécharger en vertical, 9:16](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.5/TGV-3D-vertical.mp4)
 
 Les deux MP4 montrent le même tour des trois motrices en 15 secondes, en Full HD à 30 images par seconde et sans son. Les originaux se téléchargent séparément du ZIP. Le lecteur du site et la branche principale utilisent deux copies de lecture plus légères. On peut ralentir la vidéo et passer d’une image à l’autre avec les touches virgule et point. Retrouvez le [crédit à reprendre](LICENCES.md#du-studio-aux-alpes) et le [guide de rendu](forge/ARCHIVE.md#refaire-la-bande-annonce) pour modifier le trajet de la caméra ou créer une autre boucle.
 
-Le studio simplifie les parties lointaines à partir de la troisième voiture. **Explorer la rame** ouvre le modèle détaillé, identique au GLB proposé dans la collection.
+Le studio charge une version allégée des deux motrices et de chaque voiture. La position des fenêtres, des portes et du bar est propre à chaque rame. **Explorer la rame** ouvre le modèle détaillé, identique au GLB proposé dans la collection.
 
 ## Télécharger les modèles
+
+Les fichiers de flotte réunissent les cinq TGV INOUI. Les [deux rames historiques](#la-collection-historique) se téléchargent séparément ou dans l’archive complète.
 
 | Rame | Visite en 3D | Fichiers modifiables |
 | --- | --- | --- |
@@ -44,9 +46,52 @@ Le studio simplifie les parties lointaines à partir de la troisième voiture. *
 | [TGV Réseau 543](https://connected-mate.github.io/tgv-3d/rames/tgv-reseau/) | [Voir la rame de nuit](https://connected-mate.github.io/tgv-3d/?rame=reseau&ambiance=nuit#volume) | [GLB](https://raw.githubusercontent.com/Connected-Mate/tgv-3d/main/glb/reseau.glb) · [USDZ](https://raw.githubusercontent.com/Connected-Mate/tgv-3d/main/usdz/reseau.usdz) · [Blender](https://raw.githubusercontent.com/Connected-Mate/tgv-3d/main/blender/reseau.blend) |
 | [TGV Atlantique 361](https://connected-mate.github.io/tgv-3d/rames/tgv-atlantique/) | [Examiner le raccord](https://connected-mate.github.io/tgv-3d/?rame=atlantique&point=raccord#volume) | [GLB](https://raw.githubusercontent.com/Connected-Mate/tgv-3d/main/glb/atlantique.glb) · [USDZ](https://raw.githubusercontent.com/Connected-Mate/tgv-3d/main/usdz/atlantique.usdz) · [Blender](https://raw.githubusercontent.com/Connected-Mate/tgv-3d/main/blender/atlantique.blend) |
 
-**Les cinq rames dans un seul fichier** · [Blender](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.4/flotte.blend) ou [USDZ](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.4/flotte.usdz).
+**Les cinq rames dans un seul fichier** · [Blender](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.5/flotte.blend) ou [USDZ](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.5/flotte.usdz).
 
-[Télécharger la collection complète en ZIP](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.4/tgv-3d.zip) pour disposer des maquettes, des intérieurs, des voies, de la photothèque et de la visionneuse hors ligne. Les fichiers d’une rame peuvent aussi se récupérer séparément dans le tableau.
+[Télécharger la collection complète en ZIP](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.5/tgv-3d.zip) pour disposer des maquettes, des intérieurs, des voies, de la photothèque et de la visionneuse hors ligne. Les fichiers d’une rame peuvent aussi se récupérer séparément dans le tableau.
+
+## La collection historique
+
+Le studio s’ouvre sur **INOUI**. Cliquez sur **Historique** pour partir de 1981. Choisissez une année ou lancez la lecture des sept étapes jusqu’au TGV M. La frise suit les mises en service et les rénovations. Les deux premières rames portent une livrée d’époque. À partir du Réseau, les modèles sont présentés en livrée INOUI.
+
+| Rame | Visite en 3D | Fichiers modifiables |
+| --- | --- | --- |
+| [Patrick, TGV Sud-Est orange 01](https://connected-mate.github.io/tgv-3d/histoire/patrick/) | [Voir le raccord](https://connected-mate.github.io/tgv-3d/?mode=historique&modele=patrick&point=raccord#patrimoine) | [GLB](https://raw.githubusercontent.com/Connected-Mate/tgv-3d/main/historique/patrick.glb) · [USDZ](https://raw.githubusercontent.com/Connected-Mate/tgv-3d/main/historique/patrick.usdz) · [Blender](https://raw.githubusercontent.com/Connected-Mate/tgv-3d/main/historique/patrick.blend) |
+| [Atlantique gris et bleu 361](https://connected-mate.github.io/tgv-3d/histoire/atlantique/) | [Ouvrir la voiture 4](https://connected-mate.github.io/tgv-3d/?mode=historique&modele=argent&voiture=4&point=porte&portes=ouvertes#patrimoine) | [GLB](https://raw.githubusercontent.com/Connected-Mate/tgv-3d/main/historique/argent.glb) · [USDZ](https://raw.githubusercontent.com/Connected-Mate/tgv-3d/main/historique/argent.usdz) · [Blender](https://raw.githubusercontent.com/Connected-Mate/tgv-3d/main/historique/argent.blend) |
+
+[![Les premières années de Patrick](vitrine/memoire/patrick/avant.webp)](https://connected-mate.github.io/tgv-3d/?mode=historique&modele=patrick#studio)
+
+[![L’Atlantique gris et bleu](vitrine/memoire/argent/avant.webp)](https://connected-mate.github.io/tgv-3d/?mode=historique&modele=argent#studio)
+
+Les deux maquettes ont leurs propres portes animées et [seize tirages 4K](https://connected-mate.github.io/tgv-3d/histoire/). Ouvrez **Explorer la rame** pour sélectionner une voiture et changer de côté. Le bouton **Tirages** donne accès aux détails en pleine définition. Les [sources et limites des restitutions](forge/HISTOIRE.md) précisent les dates retenues. Dans les fichiers complets, le mobilier se voit depuis le quai à travers les vitres. Le bar de Patrick partage la voiture 4 avec 35 places de seconde. Celui de l’Atlantique occupe toute la voiture. La visite à bord est réservée aux cinq rames INOUI.
+
+## Monter à bord
+
+La visionneuse propose **231 points de vue** sur [36 intérieurs et fauteuils](https://connected-mate.github.io/tgv-3d/#fichiers), téléchargeables séparément en GLB ou en USDZ. Faites glisser l’image pour regarder autour de vous. La touche **N** permet de passer du jour à la nuit.
+
+Dans chacun des **16 salons**, ouvrez **Dans l’allée**, puis choisissez **Avancer**. Arrêtez-vous à une rangée avec **Pause** ou ajustez votre position avec le curseur. En fin de parcours, **Reculer** vous ramène au départ. Pour partager votre point de vue, choisissez **Scène** puis **Copier le lien**.
+
+| Rame | Salon | Voiture-bar | Cabine de conduite | Blender |
+| --- | --- | --- | --- | --- |
+| TGV M 1005 | [Dans l’allée](https://connected-mate.github.io/tgv-3d/?rame=m&espace=salon-1#volume) · [La gorge lumineuse](https://connected-mate.github.io/tgv-3d/?rame=m&espace=salon-1&vue=7#volume) · [Le petit déjeuner](https://connected-mate.github.io/tgv-3d/?rame=m&espace=salon-1&vue=5#volume) | [Les caisses automatiques](https://connected-mate.github.io/tgv-3d/?rame=m&espace=bar&vue=8#volume) · [La mezzanine](https://connected-mate.github.io/tgv-3d/?rame=m&espace=bar&vue=6#volume) | [Au pupitre](https://connected-mate.github.io/tgv-3d/?rame=m&espace=poste&vue=1#volume) | [Studio M](blender/studio/m.blend) |
+| Duplex 215 | [Dans l’allée](https://connected-mate.github.io/tgv-3d/?rame=duplex&espace=salon-bas-2#volume) · [Le plafonnier](https://connected-mate.github.io/tgv-3d/?rame=duplex&espace=salon-1&vue=7#volume) | [Les courbes du Duplex](https://connected-mate.github.io/tgv-3d/?rame=duplex&espace=bar#volume) | [Les deux leviers](https://connected-mate.github.io/tgv-3d/?rame=duplex&espace=poste&vue=2#volume) | [Studio Duplex](blender/studio/duplex.blend) |
+| Océane 857 | [Dans l’allée](https://connected-mate.github.io/tgv-3d/?rame=oceane&espace=salon-1#volume) · [La liseuse](https://connected-mate.github.io/tgv-3d/?rame=oceane&espace=salon-1&vue=6#volume) · [La sellerie](https://connected-mate.github.io/tgv-3d/?rame=oceane&espace=salon-bas-2&vue=6#volume) | [Les lampes rouges](https://connected-mate.github.io/tgv-3d/?rame=oceane&espace=bar&vue=5#volume) | [Les écrans couleur](https://connected-mate.github.io/tgv-3d/?rame=oceane&espace=poste&vue=3#volume) | [Studio Océane](blender/studio/oceane.blend) |
+| Réseau 543 | [Dans l’allée](https://connected-mate.github.io/tgv-3d/?rame=reseau&espace=salon-2#volume) · [La tablette](https://connected-mate.github.io/tgv-3d/?rame=reseau&espace=salon-2&vue=5#volume) · [La sellerie](https://connected-mate.github.io/tgv-3d/?rame=reseau&espace=salon-1&vue=6#volume) | [Les dix places](https://connected-mate.github.io/tgv-3d/?rame=reseau&espace=bar&vue=5#volume) | [Le cerclo](https://connected-mate.github.io/tgv-3d/?rame=reseau&espace=poste&vue=2#volume) | [Studio Réseau](blender/studio/reseau.blend) |
+| Atlantique 361 | [Dans l’allée](https://connected-mate.github.io/tgv-3d/?rame=atlantique&espace=salon-1#volume) · [Autour de la table](https://connected-mate.github.io/tgv-3d/?rame=atlantique&espace=salon-1&vue=1#volume) | [Le comptoir du bar](https://connected-mate.github.io/tgv-3d/?rame=atlantique&espace=bar&vue=1#volume) | [Les afficheurs du pupitre](https://connected-mate.github.io/tgv-3d/?rame=atlantique&espace=poste&vue=3#volume) | [Studio Atlantique](blender/studio/atlantique.blend) |
+
+Sur l’Atlantique, le comptoir de la voiture 4 se trouve côté voiture 5. Sur le Réseau, il est côté voiture 3. Le guide [Voitures-bars et cabines](forge/BARS-ET-CABINES.md) permet de comparer les cinq aménagements aux plans et aux photos de référence. Il précise quels détails ont été estimés.
+
+Faites glisser la séparation entre photo et rendu pour examiner [la voûte bleue du Duplex](https://connected-mate.github.io/tgv-3d/?rame=duplex&etude=duplex-interieur-5#photos), [le guichet vu sur Paris–Strasbourg](https://connected-mate.github.io/tgv-3d/?rame=reseau&etude=reseau-interieur-4#photos) ou [les dix places du bar Lacroix](https://connected-mate.github.io/tgv-3d/?rame=reseau&etude=reseau-interieur-5#photos).
+
+Depuis une place, **Visite auto** parcourt les cadrages de la salle en commençant par la vue actuelle. Le même bouton permet de visiter le bar, le poste de conduite ou un fauteuil. Touchez l’image et faites-la tourner pour reprendre la main. Depuis le quai, la visite fait le tour des cinq rames.
+
+Dans **À bord**, les flèches sous l’image font défiler les cadrages sur petit écran. Au clavier, placez le focus sur un cadrage et utilisez les flèches gauche et droite. **À quai** ramène à la rame complète.
+
+Depuis un bar ou une salle disposant d’une photo à partager, **Comparer à la photo** ouvre les deux vues sans quitter la visite. Déplacez le curseur pour examiner une courbe ou un reflet. Fermez la comparaison pour retrouver votre cadrage. Dans les cabines et les deux bars sans photo redistribuable, **Références** mène aux documents de la rame.
+
+Dans un tirage de la **Photothèque**, **Voir en 3D** ouvre le même espace à l’étage photographié. Si WebGL ne démarre pas, un aperçu fixe de cet espace s’affiche. **Voir en HD** ouvre le tirage en grand. L’angle peut différer de la vue demandée. Pour un fauteuil isolé, l’aperçu montre le salon de sa classe.
+
+Chaque studio Blender contient ses éclairages, ses caméras et ses textures. Si vous décompactez les textures de plusieurs rames, placez chaque projet dans son propre dossier. Les noms de certains fichiers se répètent d’un studio à l’autre.
 
 ## Réutiliser les fichiers
 
@@ -58,7 +103,7 @@ Les [sources de la visionneuse](vitrine/) et les [outils de fabrication](forge/)
 
 ## Prochaines étapes
 
-Les prochaines versions relieront les portes aux intérieurs et détailleront les salons voiture par voiture. **Patrick**, la rame 01 du TGV Sud-Est en livrée orange, ouvrira la collection historique.
+Les prochaines versions relieront les portes aux intérieurs et détailleront les salons voiture par voiture. La recherche de plans datés se poursuit pour les salons, les cabines et les voitures-bars d’époque.
 
 [Feuille de route](FEUILLE-DE-ROUTE.md) · [Contribuer](CONTRIBUTING.md) · [Publier une mise à jour](PUBLICATION.md)
 
@@ -81,9 +126,9 @@ Ouvrir l’adresse locale affichée dans le terminal. La vitrine est autonome et
 - **Scène** permet de cadrer le nez, le bogie moteur, le raccord de la motrice, le pantographe ou la porte la plus proche. La voie et la caténaire se masquent indépendamment.
 - **Ouvrir les portes** attend la fin du déplacement de la caméra avant de lancer le mécanisme. Utiliser le curseur pour suivre la sortie du marchepied, le déboîtement et le coulissement du vantail. Les flèches du clavier déplacent le curseur par pas de 40 ms. La touche **P** ouvre ou ferme les portes du côté visible. Si on inverse le sens de la vue, les marchepieds et les vantaux se referment avant que les portes du côté opposé ne commencent leur mouvement.
 - **Copier le lien** dans **Scène** conserve le cadrage manuel, le zoom, le côté de la rame, l’ambiance et l’image choisie quand la lecture est suspendue.
-- **À bord** ouvre les salons, le bar, les cabines et les fauteuils. **À quai** revient au train.
+- **À bord** ouvre les salons, le bar, les cabines et les fauteuils. Consultez les [liens vers les détails de chaque rame](#monter-à-bord) pour rejoindre directement une vue.
 - **Photothèque** présente 370 vues de synthèse, soit 74 par rame, chacune en deux cadrages. La grille ne charge que les aperçus voisins de l’écran, en 1 280 × 720 px. Les 240 vues extérieures s’ouvrent en 3 840 × 2 160 px ou 1 728 × 2 160 px. Les 130 vues intérieures sont disponibles en 2 560 × 1 440 px ou 1 536 × 1 920 px. Le diaporama suit les filtres choisis. Dans une photo, choisir **Jour**, **Soir** ou **Studio** pour examiner le même détail sans perdre le zoom. La touche **L** fait défiler les éclairages disponibles. La vue de profil se recentre en passant au studio, où l’angle de la caméra change. On peut aussi télécharger le tirage ou rejoindre le même sujet en 3D.
-- **Comparer** rapproche le modèle de [34 photographies créditées](forge/PHOTOGRAPHIES.md), dont 20 vues extérieures. Chaque rendu mesure 3 840 pixels sur son grand côté. Faites glisser la séparation. Les boutons **Photo** et **3D** isolent chaque image. Un pincement, un double toucher ou la molette agrandit le même détail sur les deux vues. Les flèches du clavier déplacent le séparateur lorsqu’il est sélectionné. Sinon elles changent de vue. Les légendes indiquent les changements de rame et les détails à examiner. Chaque site a été reconstitué à partir du point de vue de la photo. Le trafic autour du train se limite aux TGV de la collection. Copiez l’adresse pour retrouver la comparaison.
+- **Comparer** réunit [37 photographies de référence](forge/PHOTOGRAPHIES.md), dont 20 prises à l’extérieur et 17 à bord. Chaque rendu mesure 3 840 pixels sur son grand côté. Faites glisser la séparation ou choisissez **Deux vues** (touche **D**) pour afficher les deux images en entier, côte à côte ou l’une au-dessus de l’autre. Le zoom et les déplacements restent synchronisés. Les boutons **Photo** et **3D** isolent chaque image. Un pincement, un double toucher ou la molette agrandit le même détail sur les deux vues. Les flèches du clavier déplacent le séparateur lorsqu’il est sélectionné. Sinon elles changent de vue. Les légendes indiquent les changements de rame et les détails à examiner. Chaque site a été reconstitué à partir du point de vue de la photo. Le trafic autour du train se limite aux TGV de la collection. Copiez l’adresse pour retrouver la comparaison.
 - **Fichiers** permet de télécharger une rame complète, un espace intérieur, les voies ou la caténaire. Choisir l’une des 53 motrices et voitures pour en extraire un GLB avec ses textures et ses éventuelles portes animées. Le navigateur réalise la découpe localement. Le [guide de réutilisation](forge/REPRISE.md) explique aussi comment remonter une rame sans doubler les bogies.
 
 </details>
@@ -155,9 +200,13 @@ python3 -B forge/objectifs.py --check
 python3 -B forge/controle_portes.py glb forge/ouvrants.json
 ```
 
-L’[inventaire](vitrine/fichiers.json) donne la taille et l’empreinte SHA-256 de chaque modèle. Pour inclure le seul modèle diffusé hors Git, placez [la flotte USDZ](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.4/flotte.usdz) dans `usdz/flotte.usdz` et omettez `--sans-publication`. Les deux derniers contrôles utilisent NumPy. Sur macOS, le [contrôle WebKit](tests/RecetteMaquettes.swift) parcourt les cinq rames en deux formats. Il ouvre aussi le studio, déclenche un travelling en forêt, vérifie la vidéo lorsque WebKit le permet, puis parcourt les 74 vues de chaque rame.
+Les inventaires de la [collection INOUI](vitrine/fichiers.json) et des [deux rames historiques](historique/fichiers.json) donnent la taille et l’empreinte SHA-256 de chaque fichier 3D. Pour inclure le seul modèle diffusé hors Git, placez [la flotte USDZ](https://github.com/Connected-Mate/tgv-3d/releases/download/v1.5/flotte.usdz) dans `usdz/flotte.usdz` et omettez `--sans-publication`. Les deux derniers contrôles utilisent NumPy. Sur macOS, le [contrôle WebKit](tests/RecetteMaquettes.swift) parcourt les cinq rames en deux formats. Il ouvre aussi le studio, déclenche un travelling en forêt, vérifie la vidéo lorsque WebKit le permet, puis parcourt les 74 vues de chaque rame.
 
 Le contrôle des marquages bordeaux compare les pixels des textures du TGV M, dans les trois formats et dans les deux fichiers réunissant la flotte. Il tient compte des bords adoucis des lettres blanches et ignore les zones entièrement transparentes. Il nécessite Pillow, NumPy et la commande `zstd`. Le test ignore la flotte USDZ si ce fichier distribué séparément est absent.
+
+Pour vérifier le passage entre les sièges des 16 salons, exécuter `python3 -B tests/test_allees.py` avec NumPy. Le test recherche les éléments du mobilier qui empiètent sur le trajet de la caméra dans les GLB.
+
+Avec le serveur local en marche, `node tests/marche.mjs http://127.0.0.1:8000/` contrôle le déplacement, la pause, le retour en arrière et la reprise à la position partagée. Il vérifie aussi le mode de réduction des animations et l’aperçu fixe sans WebGL. La commande `node tests/visite-salons.mjs http://127.0.0.1:8000/` contrôle les deux niveaux, les changements de rame, les éclairages et les reflets. Elle simule aussi la rotation d’un téléphone.
 
 Pour contrôler l’accueil, lancer le serveur puis exécuter `node tests/studio.mjs http://127.0.0.1:8000/`. Le test vérifie les trois motrices au clic, les cinq rames, les décors, les commandes, les liens vers les salons et le passage du portrait au paysage. `node tests/enchainements.mjs http://127.0.0.1:8000/` retarde le chargement de certaines rames pour contrôler les clics rapprochés, l’annulation et la reprise après une erreur. `node tests/tournage.mjs http://127.0.0.1:8000/` contrôle la prise entière, l’arrêt manuel et la lecture du fichier téléchargé.
 
@@ -174,7 +223,7 @@ Pour rejouer le survol de la toiture, lancer le serveur puis `node tests/retourn
 
 Pour vérifier les portes sans garder les captures, lancer le serveur puis exécuter `python3 -B tests/controle_images.py --leger http://127.0.0.1:8000/`. Ce contrôle examine les deux flancs d’une rame et libère ses images avant de passer à la suivante. Chaque image est calculée. Les prises identiques partagent le même fichier temporaire si le volume le permet. Il faut Playwright, Chrome, NumPy et OpenCV.
 
-Pour conserver les captures des deux flancs, lancer le serveur puis exécuter `node tests/cycle.mjs http://127.0.0.1:8000/ ../controle-portes --deux-cotes`. Choisir un dossier neuf. Le test écrit 1 510 images à 25 images par seconde et compare les 61 positions de chaque ouverture au trajet inverse. Prévoir Playwright, Chrome et au moins 2 Go libres. Les tests de regroupement et d’éclairage utilisent `module.registerHooks` et ont été vérifiés avec Node 25.2.1.
+Pour conserver les captures des deux flancs, lancer le serveur puis exécuter `node tests/cycle.mjs http://127.0.0.1:8000/ ../controle-portes --deux-cotes`. Choisir un dossier neuf. Le test écrit 1 510 images à 25 images par seconde et compare les 61 positions de chaque ouverture au trajet inverse. Prévoir Playwright, Chrome et au moins 2 Go libres. Pour isoler la porte de service de la voiture-bar de l’Atlantique, utiliser `node tests/cycle.mjs http://127.0.0.1:8000/ ../controle-bar atlantique --voiture=4 --deux-cotes`. Les tests de regroupement et d’éclairage utilisent `module.registerHooks` et ont été vérifiés avec Node 25.2.1.
 
 La commande `python3 -B tests/controle_images.py ../controle-portes` vérifie aussi les zones immobiles et suit les poignées, les boutons et les afficheurs. Elle recherche les éclats isolés et les filets verticaux sur la porte. Elle demande NumPy et OpenCV. Le seuil de revue complète l’examen visuel.
 
@@ -192,7 +241,7 @@ python3 -B forge/laque.py mobiles rames-animees m oceane duplex reseau atlantiqu
 python3 -B forge/controle_portes.py rames-animees baies.json
 ```
 
-Pour recréer les USDZ à partir des 43 GLB du dépôt, utiliser le Python de Blender 5.2 avec NumPy, OpenUSD et OpenImageIO. L’option `--verifier` lance aussi `usdcat` et `usdchecker --arkit` sur Mac.
+Pour recréer les USDZ à partir des 43 GLB du dossier `glb/`, utiliser le Python de Blender 5.2 avec NumPy, OpenUSD et OpenImageIO. L’option `--verifier` lance aussi `usdcat` et `usdchecker --arkit` sur Mac.
 
 ```sh
 python3 -B forge/serie_usdz.py --glb glb --sortie paquets --verifier
